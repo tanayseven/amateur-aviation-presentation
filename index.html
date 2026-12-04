@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amateur Aviation</title>
+<link rel="stylesheet" href="lib/reveal.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ground-school lecture — one idea per slide, plain words.
+   IDEA: a hangar display stand; the same aircraft stays on stage while each slide swings the camera to the next part.
+   PICTURE: one live 3D model behind every slide; the part being taught lights up, the rest fade.
+   COLOUR and TYPE: night-hangar blue stage, five part colours, yellow accent; Barlow Condensed titles, Barlow body.
+   LAYOUT: text column left, model on the right; title and finale slides centre the model. */
+html,body{margin:0;height:100%;background:#071524;overflow:hidden}
+#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 62% 40%,#1b4a73 0%,#0c2238 55%,#071524 100%)}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}
+#gl:active{cursor:grabbing}
+.reveal{position:fixed;inset:0;pointer-events:none;color:#e8eef5;font-family:Barlow,system-ui,sans-serif;font-size:30px}
+.reveal .slides section .box,.reveal .controls,.reveal .progress,.reveal .slide-number{pointer-events:auto}
+.reveal .slides{text-align:left}
+.reveal .slides section{height:100%}
+.box{width:470px;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.center .box{left:50%;transform:translateX(-50%);top:auto;bottom:40px;width:900px;text-align:center}
+.kicker{display:flex;align-items:center;gap:12px;font:600 22px Barlow,sans-serif;color:#9fbad6;margin:0 0 10px}
+.kicker i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(255,255,255,.4)}
+.reveal h1,.reveal h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1.02;margin:0 0 18px;color:#fff;text-wrap:balance}
+.reveal h1{font-size:96px}
+.reveal h2{font-size:66px}
+.reveal p{margin:0 0 16px;line-height:1.4;color:#d4e0ec}
+.reveal ul{margin:0;padding-left:1.1em}
+.reveal li{margin:0 0 10px;line-height:1.35}
+.reveal li::marker{color:var(--c,#f3c94b)}
+.reveal li b{color:#fff}
+.legend{display:grid;grid-template-columns:1fr;gap:10px;list-style:none;padding:0!important}
+.legend li{display:flex;align-items:center;gap:14px;font-size:30px}
+.legend i{width:22px;height:22px;border-radius:6px;flex:none;border:1px solid rgba(255,255,255,.35)}
+.small{font-size:20px;color:#9fbad6!important}
+.reveal .controls{color:#f3c94b}
+.reveal .progress{color:#f3c94b;height:4px}
+.reveal .slide-number{background:rgba(6,16,28,.6);font:600 16px Barlow,sans-serif;border-radius:6px;right:12px;bottom:12px}
+.hint{position:fixed;left:18px;bottom:14px;font:500 14px Barlow,sans-serif;color:#9fbad6;opacity:.8;pointer-events:none;z-index:5}
+.eng-k{position:absolute;left:0;top:6px}
+.card{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:1140px;background:#fff;border-radius:22px;padding:14px 20px 6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card img{display:block;width:100%;height:auto}
+.intro{position:absolute;inset:0;text-align:center}
+.intro h1{margin-top:40px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.thumbs figure{margin:0;background:#fff;border-radius:12px;padding:6px}
+.thumbs img{display:block;width:100%;height:auto}
+#aptags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.aptag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 13px 6px 8px;border-radius:999px;background:rgba(8,20,34,.82);color:#fff;
+  font:600 17px Barlow,sans-serif;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.4);transition:opacity .3s}
+.aptag i{width:13px;height:13px;border-radius:50%;border:2px solid #fff}
+.aptag::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:rgba(255,255,255,.8);transform:translateX(-50%)}
+.reveal section[data-scene=airport] .box{background:rgba(7,21,36,.86);padding:26px 30px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.reveal section.center[data-scene=airport] .box{bottom:24px;width:980px;padding:18px 30px}
+.reveal section.center[data-scene=airport] h1{font-size:72px;margin-bottom:8px}
+.yes{color:#7ee081}.no{color:#ff7a7a}
+.reveal h2 .yes,.reveal h2 .no{font:600 26px Barlow,sans-serif;vertical-align:middle;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+.reveal section[data-cs] .box{background:rgba(7,21,36,.82);padding:24px 28px;border-radius:18px}
+.reveal section.center[data-cs] .box{background:rgba(7,21,36,.7)}
+.box.wide{width:700px}
+.reveal .sum th,.reveal .sum td{font-size:26px!important;line-height:1.3;padding:7px 10px}
+.reveal .sum th{font-size:19px!important}
+.reveal .sum td:first-child{white-space:nowrap}
+.sum i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:middle}
+.sum{border-collapse:collapse;width:100%;font-size:22px}
+.sum th{text-align:left;color:#9fbad6;font-weight:600;font-size:18px;padding:6px 10px;border-bottom:1px solid #2c4562}
+.sum td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sum td:first-child{color:#fff;font-weight:600}
+.ck-fig{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:440px;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.ck-fig.wide{width:660px}
+.ck-fig.stack{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ck-fig.stack img{width:100%}
+.ck .box.wide{width:720px}
+.ck .box.wide~.ck-fig{width:420px}
+.ck-hero{width:640px;margin-top:10px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.reveal .ck .intro h1{margin:20px 0 6px}
+.reveal .vs td,.reveal .vs th{font-size:21px!important;padding:6px 8px}
+.reveal .vs td:first-child{white-space:nowrap}
+.err{position:fixed;right:5vw;top:45%;color:#fff;font:500 18px Barlow,sans-serif;display:none;max-width:34ch}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl"></canvas>
+<div id="aptags"></div>
+<div class="err" id="err">The 3D model needs WebGL, which this browser could not start. The slide text still works.</div>
+<div class="hint">← → to change slides · drag the aircraft to look around · S for speaker notes</div>
+
+<div class="reveal"><div class="slides">
+
+  <section class="center" data-part="" data-view="hero" data-rotate="1" data-explode="0" data-offset="0">
+    <div class="box">
+      <h1>Amateur Aviation</h1>
+      <p>Every pilot started by looking up</p>
+      <p class="small">by Tanay PrabhuDesai</p>
+    </div>
+    <aside class="notes">Welcome. A beginner's tour: engines, the parts of an airplane, control surfaces, the cockpit, and the airport.</aside>
+  </section>
+
+  <section class="center eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="intro">
+      <h1>Aerospace engines</h1>
+      <p>Eight ways to make thrust or shaft power</p>
+      <div class="thumbs"><figure><img src="engines/turboshaft.svg" alt="Turboshaft diagram"></figure><figure><img src="engines/turboprop.svg" alt="Turboprop diagram"></figure><figure><img src="engines/turbofan.svg" alt="Turbofan diagram"></figure><figure><img src="engines/turbojet.svg" alt="Turbojet diagram"></figure><figure><img src="engines/ramjet.svg" alt="Ramjet diagram"></figure><figure><img src="engines/scramjet.svg" alt="Scramjet diagram"></figure><figure><img src="engines/rocket.svg" alt="Rocket diagram"></figure><figure><img src="engines/gas-turbine.svg" alt="Gas Turbine diagram"></figure></div>
+    </div>
+    <aside class="notes">Before the airframe, a tour of the engine types: five air-breathing turbine engines, two ram engines with no compressor, and the rocket.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 1 of 8</p>
+    <div class="card"><img src="engines/turboshaft.svg" alt="Turboshaft cutaway diagram with labelled parts"></div>
+    <aside class="notes">Almost all the energy comes out as shaft power, as in helicopters, through a free power turbine.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 2 of 8</p>
+    <div class="card"><img src="engines/turboprop.svg" alt="Turboprop cutaway diagram with labelled parts"></div>
+    <aside class="notes">A gas turbine geared down to turn a propeller; the propeller gives about 90% of the thrust.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 3 of 8</p>
+    <div class="card"><img src="engines/turbofan.svg" alt="Turbofan cutaway diagram with labelled parts"></div>
+    <aside class="notes">A big ducted fan pushes cold air around a small hot core. Used by most airliners.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 4 of 8</p>
+    <div class="card"><img src="engines/turbojet.svg" alt="Turbojet cutaway diagram with labelled parts"></div>
+    <aside class="notes">All the thrust comes from the hot jet leaving the nozzle. The simplest jet engine.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 5 of 8</p>
+    <div class="card"><img src="engines/ramjet.svg" alt="Ramjet cutaway diagram with labelled parts"></div>
+    <aside class="notes">No moving parts: forward speed squeezes the air, so it needs a boost before it can start.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 6 of 8</p>
+    <div class="card"><img src="engines/scramjet.svg" alt="Scramjet cutaway diagram with labelled parts"></div>
+    <aside class="notes">A supersonic-combustion ramjet. Air stays faster than sound all the way through.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 7 of 8</p>
+    <div class="card"><img src="engines/rocket.svg" alt="Rocket cutaway diagram with labelled parts"></div>
+    <aside class="notes">Carries its own oxidizer, so it needs no air and works in space.</aside>
+  </section>
+
+  <section class="eng" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <p class="kicker eng-k">Engine 8 of 8</p>
+    <div class="card"><img src="engines/gas-turbine.svg" alt="Gas Turbine cutaway diagram with labelled parts"></div>
+    <aside class="notes">A ground-based gas turbine that drives an electric generator in a power station.</aside>
+  </section>
+
+  <section class="center" data-part="" data-view="hero" data-rotate="1" data-explode="0" data-offset="0">
+    <div class="box">
+      <h1>Parts of an airplane</h1>
+      <p>The five major components of a light aircraft · Cessna 172P Skyhawk</p>
+    </div>
+    <aside class="notes">Most single-engine light aircraft share the same five building blocks. We'll walk through each one.</aside>
+  </section>
+
+  <section data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Overview</p>
+      <h2>Five major parts</h2>
+      <ul class="legend">
+        <li><i style="background:#e6ebf1"></i>Fuselage</li>
+        <li><i style="background:#f3c94b"></i>Wing</li>
+        <li><i style="background:#9b7fd1"></i>Empennage</li>
+        <li><i style="background:#d0524a"></i>Powerplant</li>
+        <li><i style="background:#4fae5c"></i>Landing gear</li>
+      </ul>
+    </div>
+    <aside class="notes">The model is a Cessna 172P Skyhawk built to published dimensions: 11.0 m span, 8.2 m long, 75-inch propeller. Colours mark the part groups, not a real paint scheme.</aside>
+  </section>
+
+  <section data-part="fuselage" data-view="side" data-rotate="0" data-explode="0" data-offset="1" style="--c:#e6ebf1">
+    <div class="box">
+      <p class="kicker"><i style="background:#e6ebf1"></i>Part 1 of 5</p>
+      <h2>Fuselage</h2>
+      <p>The main body. Every other part attaches to it.</p>
+      <ul>
+        <li>Cabin for crew and passengers</li>
+        <li>Cargo or baggage space</li>
+        <li>Windshield, windows and doors</li>
+      </ul>
+    </div>
+    <aside class="notes">Think of the fuselage as the backbone: wing, tail, engine and landing gear are all mounted to it.</aside>
+  </section>
+
+  <section data-part="wing" data-view="wing" data-rotate="0" data-explode="0" data-offset="1" style="--c:#f3c94b">
+    <div class="box">
+      <p class="kicker"><i style="background:#f3c94b"></i>Part 2 of 5</p>
+      <h2>Wing</h2>
+      <p>Airfoils that produce the lift that holds the aircraft up.</p>
+      <ul>
+        <li><b>Ailerons</b> on the outer trailing edge control roll</li>
+        <li><b>Flaps</b> on the inner trailing edge add lift at low speed</li>
+        <li><b>Struts</b> brace this high wing to the fuselage</li>
+      </ul>
+    </div>
+    <aside class="notes">The darker strips along the back edge are the movable surfaces: flaps inboard, ailerons outboard.</aside>
+  </section>
+
+  <section data-part="empennage" data-view="tail" data-rotate="0" data-explode="0" data-offset="1" style="--c:#9b7fd1">
+    <div class="box">
+      <p class="kicker"><i style="background:#9b7fd1"></i>Part 3 of 5</p>
+      <h2>Empennage</h2>
+      <p>The tail assembly, which keeps the aircraft stable and steers it.</p>
+      <ul>
+        <li><b>Vertical stabilizer</b> with the <b>rudder</b> for yaw</li>
+        <li><b>Horizontal stabilizer</b> with the <b>elevator</b> for pitch</li>
+      </ul>
+    </div>
+    <aside class="notes">The fixed stabilizers keep the aircraft pointed straight; the hinged rudder and elevator steer it.</aside>
+  </section>
+
+  <section data-part="powerplant" data-view="nose" data-rotate="0" data-explode="0" data-offset="1" style="--c:#d0524a">
+    <div class="box">
+      <p class="kicker"><i style="background:#d0524a"></i>Part 4 of 5</p>
+      <h2>Powerplant</h2>
+      <p>The engine and propeller that pull the aircraft forward.</p>
+      <ul>
+        <li>Engine inside the <b>cowling</b></li>
+        <li><b>Propeller</b> turns engine power into thrust</li>
+        <li>Also drives electrical and other systems</li>
+      </ul>
+    </div>
+    <aside class="notes">On a light single the engine is usually a piston engine at the nose, driving the propeller directly.</aside>
+  </section>
+
+  <section data-part="gear" data-view="gear" data-rotate="0" data-explode="0" data-offset="1" style="--c:#4fae5c">
+    <div class="box">
+      <p class="kicker"><i style="background:#4fae5c"></i>Part 5 of 5</p>
+      <h2>Landing gear</h2>
+      <p>Supports the aircraft on the ground for taxi, takeoff and landing.</p>
+      <ul>
+        <li>Two <b>main wheels</b> on spring-steel legs</li>
+        <li>Steerable <b>nose wheel</b> (tricycle layout)</li>
+      </ul>
+    </div>
+    <aside class="notes">Tricycle gear puts a wheel under the nose; older tailwheel aircraft have it under the tail instead.</aside>
+  </section>
+
+  <section class="center" data-part="" data-view="explode" data-rotate="1" data-explode="1" data-offset="0">
+    <div class="box">
+      <h2>All five, pulled apart</h2>
+      <p class="small">Fuselage · Wing · Empennage · Powerplant · Landing gear</p>
+    </div>
+    <aside class="notes">Exploded view: wing lifted, engine forward, tail back, gear lowered. Drag to look around before closing.</aside>
+  </section>
+
+  <section class="center" data-scene="plane" data-cs="all" data-anim="all" data-part="" data-view="cs-hero" data-rotate="1" data-explode="0" data-offset="0">
+    <div class="box">
+      <h1>Flight control surfaces</h1>
+      <p>Cessna 172P Skyhawk · <span style="color:#fff">Primary:</span> ailerons, elevator, rudder · <span style="color:#fff">Secondary:</span> flaps, slats, spoilers, trim tabs</p>
+    </div>
+    <aside class="notes">Primary controls are required to fly the aircraft safely. Secondary controls improve performance or take load off the pilot. The model is the same Cessna 172P built to published dimensions.</aside>
+  </section>
+  <section data-scene="plane" data-cs="ailerons" data-anim="ail" data-part="" data-view="cs-ail" data-rotate="0" data-explode="0" data-offset="1"  style="--c:#ff5d73">
+    <div class="box">
+      <p class="kicker"><i style="background:#ff5d73"></i>Primary control · 1 of 3</p>
+      <h2>Ailerons</h2>
+      <p>Control <b>roll</b> about the longitudinal axis.</p>
+      <ul><li>On the trailing edge, near each wingtip</li><li>Turn the control wheel: one aileron goes up, the other goes down</li><li>The wing with the lowered aileron gains lift and rises</li></ul>
+    </div>
+    <aside class="notes">Turning the wheel left raises the left aileron and lowers the right, so the aircraft banks left.</aside>
+  </section>
+  <section data-scene="plane" data-cs="elevator" data-anim="elev" data-part="" data-view="cs-elev" data-rotate="0" data-explode="0" data-offset="1"  style="--c:#4fc3ff">
+    <div class="box">
+      <p class="kicker"><i style="background:#4fc3ff"></i>Primary control · 2 of 3</p>
+      <h2>Elevator</h2>
+      <p>Controls <b>pitch</b> about the lateral axis.</p>
+      <ul><li>Hinged to the back of the horizontal stabilizer, on both sides</li><li>Pull the wheel: elevator up, tail down, nose up</li><li>Push the wheel: elevator down, nose down</li><li>The 172 has an elevator, not an all-moving stabilator</li></ul>
+    </div>
+    <aside class="notes">Back pressure raises the elevator; the tail is pushed down and the nose pitches up.</aside>
+  </section>
+  <section data-scene="plane" data-cs="rudder" data-anim="rud" data-part="" data-view="cs-rud" data-rotate="0" data-explode="0" data-offset="1"  style="--c:#ffb347">
+    <div class="box">
+      <p class="kicker"><i style="background:#ffb347"></i>Primary control · 3 of 3</p>
+      <h2>Rudder</h2>
+      <p>Controls <b>yaw</b> about the vertical axis.</p>
+      <ul><li>Hinged to the back of the vertical stabilizer</li><li>Left pedal: rudder left, nose yaws left</li><li>Used with the ailerons to keep turns coordinated</li><li>The pedals also steer the nose wheel on the ground</li></ul>
+    </div>
+    <aside class="notes">Rudder keeps the nose aligned in turns and counters adverse yaw; on the ground the pedals steer.</aside>
+  </section>
+  <section data-scene="plane" data-cs="flaps" data-anim="flap" data-part="" data-view="cs-flap" data-rotate="0" data-explode="0" data-offset="1"  style="--c:#7ee081">
+    <div class="box">
+      <p class="kicker"><i style="background:#7ee081"></i>Secondary control · 1 of 4</p>
+      <h2>Flaps &nbsp;<span class="yes">Fitted</span></h2>
+      <p>Single-slot flaps on the inner trailing edge add lift and drag, so the aircraft can fly slower and descend more steeply.</p>
+      <ul><li>Electric flap switch with stops at <b>10°</b> and <b>20°</b></li><li>Maximum <b>30°</b> on the 172P (earlier 172s went to 40°)</li><li>Used mainly for approach and landing</li></ul>
+    </div>
+    <aside class="notes">Watch the flaps step through 10, 20 and 30 degrees. The 172P limited full flap to 30 degrees.</aside>
+  </section>
+  <section data-scene="plane" data-cs="" data-anim="none" data-part="wing" data-view="cs-slat" data-rotate="0" data-explode="0" data-offset="1" data-ghost="slat" style="--c:#ff4d4d">
+    <div class="box">
+      <p class="kicker"><i style="background:#ff4d4d"></i>Secondary control · 2 of 4</p>
+      <h2>Slats &nbsp;<span class="no">Not fitted</span></h2>
+      <p>Slats are movable panels on the wing&#39;s leading edge that open a slot to delay the stall at low speed.</p>
+      <ul><li>The 172P wing has a fixed leading edge</li><li>Its only high-lift devices are the flaps</li><li><span style="color:#ff8a8a">Red outline</span>: where slats sit on aircraft that have them</li></ul>
+    </div>
+    <aside class="notes">No slats on the Skyhawk. The red outline is only to show where they would be on an aircraft that has them.</aside>
+  </section>
+  <section data-scene="plane" data-cs="" data-anim="none" data-part="wing" data-view="cs-spoil" data-rotate="0" data-explode="0" data-offset="1" data-ghost="spoiler" style="--c:#ff4d4d">
+    <div class="box">
+      <p class="kicker"><i style="background:#ff4d4d"></i>Secondary control · 3 of 4</p>
+      <h2>Spoilers &nbsp;<span class="no">Not fitted</span></h2>
+      <p>Spoilers rise from the top of the wing to spoil lift and add drag, for steep descents or roll control.</p>
+      <ul><li>Common on gliders and airliners</li><li>The 172P rolls with ailerons alone and uses flaps for extra drag</li><li><span style="color:#ff8a8a">Red outline</span>: where spoilers sit on aircraft that have them</li></ul>
+    </div>
+    <aside class="notes">No spoilers on the Skyhawk. The outline shows deployed spoilers on an aircraft that has them.</aside>
+  </section>
+  <section data-scene="plane" data-cs="trim elevator" data-anim="trim" data-part="" data-view="cs-trim" data-rotate="0" data-explode="0" data-offset="1"  style="--c:#e879f9">
+    <div class="box">
+      <p class="kicker"><i style="background:#e879f9"></i>Secondary control · 4 of 4</p>
+      <h2>Trim tabs &nbsp;<span class="yes">Fitted</span></h2>
+      <p>A trim tab holds a control surface in place so the pilot doesn&#39;t have to.</p>
+      <ul><li>One <b>elevator trim tab</b>, on the right elevator</li><li>Trim wheel: forward for nose down, aft for nose up</li><li>The tab moves <b>opposite</b> to the elevator it holds</li><li>Plus a small fixed tab on the rudder, adjusted on the ground</li></ul>
+    </div>
+    <aside class="notes">Rolling in nose-down trim raises the tab, which pushes the elevator down. Watch the tab and elevator move in opposite directions.</aside>
+  </section>
+  <section data-scene="plane" data-cs="all" data-anim="all" data-part="" data-view="cs-sum" data-rotate="0" data-explode="0" data-offset="1.45">
+    <div class="box wide">
+      <p class="kicker">Summary</p>
+      <h2>Cessna 172P control surfaces</h2>
+      <table class="sum"><thead><tr><th>Surface</th><th>Controls</th><th>On the 172P</th></tr></thead><tbody><tr><td><i style="background:#ff5d73"></i>Ailerons</td><td>Roll</td><td class="yes">✓</td></tr><tr><td><i style="background:#4fc3ff"></i>Elevator</td><td>Pitch</td><td class="yes">✓</td></tr><tr><td><i style="background:#ffb347"></i>Rudder</td><td>Yaw</td><td class="yes">✓</td></tr><tr><td><i style="background:#7ee081"></i>Flaps</td><td>Lift and drag</td><td class="yes">✓ single-slot, 30° max</td></tr><tr><td><i style="background:transparent"></i>Slats</td><td>Low-speed lift</td><td class="no">✗</td></tr><tr><td><i style="background:transparent"></i>Spoilers</td><td>Dump lift, add drag</td><td class="no">✗</td></tr><tr><td><i style="background:#e879f9"></i>Trim tabs</td><td>Relieve control pressure</td><td class="yes">✓ right elevator</td></tr></tbody></table>
+    </div>
+    <aside class="notes">Three primary controls, plus flaps and an elevator trim tab. No slats or spoilers on this aircraft.</aside>
+  </section>
+
+  <section class="center ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="intro">
+      <h1>Inside the cockpit</h1>
+      <p>The Cessna 172 panel: instruments, engine controls, switches, radios and autopilot</p>
+      <img class="ck-hero" src="cockpit/sixpack.svg" alt="The six primary flight instruments in two rows of three">
+    </div>
+    <aside class="notes">The flight instruments and controls of the Cessna 172. Figures are for the 172SP, the fuel-injected model with an autopilot. Based on the Aerofly FS C172 cockpit tutorial.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Overview</p>
+      <h2>The six-pack</h2>
+      <p>Six flight instruments in two rows, read the same way in almost every light aircraft.</p>
+      <ul><li><b>Top row:</b> airspeed, attitude, altimeter</li><li><b>Bottom row:</b> turn coordinator, heading, vertical speed</li><li>The <b>yoke</b> steers in the air; the <b>rudder pedals</b> steer on the ground</li></ul>
+    </div>
+    <img class="ck-fig wide" src="cockpit/sixpack.svg" alt="Six-pack of flight instruments with labels">
+    <aside class="notes">The attitude indicator sits in the middle of the top row because it is the instrument the pilot looks at most.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box wide">
+      <p class="kicker">Flight instrument · 1 of 6</p>
+      <h2>Airspeed indicator</h2>
+      <p>Compares pitot and static pressure to show indicated airspeed in knots.</p>
+      <table class="sum vs"><tr><th>Speed</th><th>Meaning</th><th>KIAS</th><th>Marking</th></tr>
+        <tr><td>V<sub>S0</sub></td><td>Stall, flaps down</td><td>40</td><td>White arc starts</td></tr>
+        <tr><td>V<sub>S1</sub></td><td>Stall, clean</td><td>48</td><td>Green arc starts</td></tr>
+        <tr><td>V<sub>R</sub> · V<sub>X</sub> · V<sub>Y</sub></td><td>Rotate · best angle · best rate</td><td>55 · 62 · 74</td><td>—</td></tr>
+        <tr><td>V<sub>FE</sub></td><td>Max with flaps over 10°</td><td>85</td><td>White arc ends</td></tr>
+        <tr><td>V<sub>NO</sub></td><td>Max structural cruise</td><td>129</td><td>Yellow arc starts</td></tr>
+        <tr><td>V<sub>NE</sub></td><td>Never exceed</td><td>163</td><td>Red line</td></tr></table>
+    </div>
+    <img class="ck-fig" src="cockpit/asi.svg" alt="Airspeed indicator with white, green and yellow arcs and a red line at 163 knots">
+    <aside class="notes">Typical cruise is 90 to 120 knots, maneuvering speed is 105, and flaps up to 10 degrees are allowed to 110 knots. Airspeed alone does not prevent a stall: the wing stalls at too high an angle of attack.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Flight instrument · 2 of 6</p>
+      <h2>Attitude indicator</h2>
+      <p>A vacuum-driven gyro shows the aircraft against an artificial horizon: blue sky, brown ground.</p>
+      <ul><li><b>Pitch:</b> lines every 5°, nose up above the horizon</li><li><b>Bank:</b> marks at 10°, 20°, 30°, 60° and 90°</li><li>Shown here: 5° nose up, 20° right bank</li></ul>
+    </div>
+    <img class="ck-fig" src="cockpit/ai.svg" alt="Attitude indicator showing a climbing right turn">
+    <aside class="notes">The yellow symbol is the aircraft; the horizon moves behind it. This is the one instrument that shows pitch and bank directly.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Flight instrument · 3 of 6</p>
+      <h2>Altimeter</h2>
+      <p>Reads height from air pressure. Set local pressure in the window; standard is 1013 hPa (29.92 inHg).</p>
+      <ul><li><b>Long needle:</b> hundreds of feet</li><li><b>Short needle:</b> thousands of feet</li><li><b>Thin needle:</b> ten-thousands</li><li>Shown here: <b>3,820 ft</b></li></ul>
+    </div>
+    <img class="ck-fig" src="cockpit/alt.svg" alt="Altimeter reading 3,820 feet">
+    <aside class="notes">Local pressure comes from ATIS, AWOS or the tower. The short needle is between 3 and 4, the long needle on 8.2: 3,000 plus 820 feet.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Flight instrument · 4 of 6</p>
+      <h2>Turn coordinator</h2>
+      <p>Shows rate of turn and whether the turn is balanced.</p>
+      <ul><li>Wingtip on the mark: <b>standard-rate turn</b>, 360° in 2 minutes</li><li>The <b>ball</b> shows slip or skid</li><li>Ball off centre: <b>step on the ball</b> with rudder</li></ul>
+    </div>
+    <img class="ck-fig" src="cockpit/tc.svg" alt="Turn coordinator in a standard-rate left turn with the ball centred">
+    <aside class="notes">A standard-rate turn takes 60 seconds for 180 degrees and 30 seconds for 90. It does not show bank or pitch; that is the attitude indicator above it.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Flight instrument · 5 of 6</p>
+      <h2>Heading indicator</h2>
+      <p>A gyro compass card. The card turns; the aircraft symbol stays pointing up.</p>
+      <ul><li>Set it to the <b>runway heading</b> before take-off</li><li>Re-check it against the <b>magnetic compass</b> in flight</li><li>The orange <b>heading bug</b> marks a target for you or the autopilot</li></ul>
+    </div>
+    <img class="ck-fig" src="cockpit/hdg.svg" alt="Heading indicator on 030 with the heading bug on 060">
+    <aside class="notes">Gyros drift, so the heading indicator needs resetting every so often. The knob at the bottom right sets the bug.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Flight instrument · 6 of 6</p>
+      <h2>Vertical speed</h2>
+      <p>Climb or descent rate in hundreds of feet per minute. Needle on 0 means level.</p>
+      <ul><li>Shown here: <b>500 ft/min climb</b></li><li>3° approach rule: <b>speed ÷ 2</b> gives sink rate</li><li>70 kt → about <b>350 ft/min</b> down</li></ul>
+    </div>
+    <img class="ck-fig" src="cockpit/vsi.svg" alt="Vertical speed indicator showing a 500 feet per minute climb">
+    <aside class="notes">The rule of thumb is for still air; a headwind lowers ground speed and so the sink rate needed.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Engine</p>
+      <h2>Engine controls</h2>
+      <ul><li><b>Tachometer:</b> red line at 2,700 RPM; keep above 1,000 on the ground</li><li><b>Throttle</b> (black): push in for power</li><li><b>Mixture</b> (red): push in for rich, pull to lean or stop the engine</li><li><b>Magnetos:</b> OFF, R, L, BOTH, START. Fly on BOTH</li></ul>
+    </div>
+    <div class="ck-fig wide stack"><img src="cockpit/tach.svg" alt="Tachometer at 2,400 RPM with the red line at 2,700" style="width:240px"><img src="cockpit/engine.svg" alt="Throttle, mixture and magneto key set to BOTH"></div>
+    <aside class="notes">A fixed-pitch two-blade propeller is bolted to the engine, so RPM shows power. Shut down by pulling the mixture first, then magnetos OFF. The two magnetos are independent, so one can fail and the engine keeps running.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box wide">
+      <p class="kicker">Controls</p>
+      <h2>Flaps, trim, brakes and fuel</h2>
+      <table class="sum"><tr><th>Control</th><th>What it does</th></tr>
+        <tr><td>Flap lever</td><td>Up, 10°, 20°, 30°. More flap: slower, more drag</td></tr>
+        <tr><td>Trim wheel</td><td>Roll it the way you want the nose to go</td></tr>
+        <tr><td>Parking brake</td><td>Lever under the panel; holds the aircraft parked</td></tr>
+        <tr><td>Fuel pump</td><td>On for take-off and landing</td></tr>
+        <tr><td>Fuel selector</td><td>LEFT, BOTH or RIGHT tank. Normally BOTH</td></tr>
+        <tr><td>Fuel shut-off</td><td>Pull out to stop fuel to the engine</td></tr></table>
+    </div>
+    <aside class="notes">Re-trim after every change of speed or power. Unused fuel returns to the right tank only, so the left tank empties faster; select one tank briefly to even them out.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Electrics</p>
+      <h2>Switches and lights</h2>
+      <ul><li><b>MASTER BAT / ALT:</b> battery and alternator</li><li><b>AVIONICS:</b> radios and autopilot</li><li><b>PITOT heat:</b> on in visible moisture below 10 °C</li><li><b>BCN</b> on before start; <b>STROBE</b> on when entering the runway</li></ul>
+    </div>
+    <img class="ck-fig wide" src="cockpit/switches.svg" alt="Row of rocker switches for master, avionics, pitot heat and external lights">
+    <aside class="notes">The beacon warns that the propeller may turn. Nav lights are red on the left wing, green on the right and white on the tail. Taxi lights are dimmer than landing lights.</aside>
+  </section>
+
+  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Avionics</p>
+      <h2>Radios and autopilot</h2>
+      <ul><li><b>COM / NAV:</b> dial standby, then swap to active</li><li><b>Transponder:</b> squawk code, <b>1200</b> or <b>7000</b> for VFR</li><li><b>Autopilot:</b> HDG, NAV, APR, ALT, plus vertical speed</li><li>Disconnects past 60° bank or 45° pitch</li></ul>
+    </div>
+    <img class="ck-fig wide" src="cockpit/autopilot.svg" alt="Autopilot panel in heading and altitude hold, and transponder set to 1200">
+    <aside class="notes">NAV1 and NAV2 receive VOR and ILS; DME gives distance and ADF gives bearing to a beacon. The autopilot also disconnects below 1.2 times stall speed and on the ground. APR follows both the localizer and the glide slope.</aside>
+  </section>
+
+  <section class="center" data-scene="airport" data-apart="" data-tags="runway taxiway apron terminal tower hangars freight fuel fire heli rail deck" data-view="ap-hero" data-rotate="1" data-explode="0" data-offset="0">
+    <div class="box">
+      <h1>Parts of an airport</h1>
+      <p>Based on a typical airport site layout: airside at the top, landside at the bottom.</p>
+    </div>
+    <aside class="notes">A full airport site: runway and taxiways airside, terminal, freight and services in the middle, and road and rail access landside.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="runway" data-tags="runway designator threshold centreline rwyedge" data-view="ap-runway" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 1 of 13</p>
+      <h2>Runway</h2>
+      <p>The paved strip aircraft use to take off and land.</p>
+      <ul><li><b>Designator:</b> the magnetic heading divided by ten, so 09 points east and 27 points west</li><li><b>Threshold:</b> striped bars marking where the landing runway begins</li><li><b>Centre line</b> and white <b>edge markings</b> guide the pilot</li></ul>
+    </div>
+    <aside class="notes">Runway numbers come from the magnetic heading: 090 degrees becomes 09, 270 becomes 27.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="runway" data-tags="tdz aiming prethr stopway threshold" data-view="ap-markings" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 2 of 13</p>
+      <h2>Runway markings</h2>
+      <p>Painted patterns tell pilots where they are along the runway.</p>
+      <ul><li><b>Touchdown zone:</b> bars that count down distance from the threshold</li><li><b>Aiming point:</b> two large blocks the pilot aims for on approach</li><li><b>Pre-threshold area:</b> paving before the threshold, marked with arrows, not for landing</li><li><b>Stopway:</b> beyond the runway end, yellow chevrons, only for stopping</li></ul>
+    </div>
+    <aside class="notes">The pre-threshold arrows point toward the threshold; the stopway chevrons at the far end are for an aborted take-off only.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="rwylights" data-keep="runway" data-tags="approach edgelights papi thrlights" data-view="ap-lights" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 3 of 13</p>
+      <h2>Runway lighting</h2>
+      <p>Leads pilots in and outlines the runway at night.</p>
+      <ul><li><b>Approach lights:</b> a flash runs toward the runway</li><li>White <b>edge</b>, green <b>threshold</b>, red <b>end</b> lights</li><li><b>PAPI:</b> two white, two red = on glide path</li></ul>
+    </div>
+    <aside class="notes">Watch the flashing sequence run toward the threshold. More white on the PAPI means too high, more red means too low.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="taxiways holding" data-keep="runway" data-tags="taxiway twyedge holding" data-view="ap-taxiways" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 4 of 13</p>
+      <h2>Taxiways and holding positions</h2>
+      <p>Taxiways connect the runway with the apron, terminals and hangars.</p>
+      <ul><li>Yellow centre line and <b>edge markings</b>; blue edge lights, green centre lights</li><li><b>Holding position:</b> solid and dashed yellow lines where aircraft stop before the runway</li><li>The solid lines face the waiting aircraft; red stop-bar lights back them up</li></ul>
+    </div>
+    <aside class="notes">Aircraft wait on the solid-line side of the holding position until cleared onto the runway.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="hst" data-keep="runway taxiways" data-tags="hst" data-view="ap-hst" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 5 of 13</p>
+      <h2>High-speed taxiway</h2>
+      <p>An angled exit that lets landing aircraft leave the runway without slowing right down.</p>
+      <ul><li>Also called a rapid exit taxiway</li><li>Joins the runway at a shallow angle</li><li>Frees the runway sooner, so more aircraft can land each hour</li></ul>
+    </div>
+    <aside class="notes">The shallow angle lets an aircraft turn off at speed instead of braking to walking pace.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="deice" data-tags="deice" data-view="ap-deice" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 6 of 13</p>
+      <h2>De-icing area</h2>
+      <p>A pad near the runway end where aircraft are sprayed before take-off in icy weather.</p>
+      <ul><li>Trucks spray heated fluid to remove ice, frost and snow</li><li>Sited close to the runway so the fluid is still working at take-off</li><li>Fluid run-off is collected rather than left on the grass</li></ul>
+    </div>
+    <aside class="notes">De-icing close to the runway keeps the time between spraying and take-off short.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="apron stands ga" data-tags="apron ramp stands" data-view="ap-apron" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airside · 7 of 13</p>
+      <h2>Apron, ramp and aircraft stands</h2>
+      <p>Where aircraft park to board, refuel and be serviced.</p>
+      <ul><li><b>Aircraft stands:</b> marked parking spots, each with a yellow lead-in line</li><li><b>Contact stands</b> at the terminal use jet bridges; <b>remote stands</b> on the ramp use buses and stairs</li><li>Separate stands for cargo aircraft and small general aviation aircraft</li></ul>
+    </div>
+    <aside class="notes">The ramp is the part of the apron used for remote parking and servicing.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="terminal ga airline" data-tags="terminal ga airline" data-view="ap-terminal" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Buildings · 8 of 13</p>
+      <h2>Terminal buildings</h2>
+      <p>Where passengers meet the air transport system.</p>
+      <ul><li><b>Terminal:</b> check-in, security, gates and arrivals for airline passengers</li><li><b>General aviation terminal:</b> a small building for private and business flights</li><li><b>Airline service:</b> offices and support for the airlines operating there</li></ul>
+    </div>
+    <aside class="notes">Airside faces the apron; landside faces the roads, parking and public transport.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="tower" data-tags="tower" data-view="ap-tower" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Buildings · 9 of 13</p>
+      <h2>Control tower</h2>
+      <p>Raised high for a clear view of the runway, taxiways and apron.</p>
+      <ul><li>Controllers give taxi, take-off and landing clearances by radio</li><li>Ground and surface radar track traffic in all weather</li><li>A rotating radar antenna sits on the tower roof</li></ul>
+    </div>
+    <aside class="notes">Tower controllers handle the runway and the air close to the airport; ground controllers handle taxiing.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="hangars maint" data-tags="hangars maint" data-view="ap-hangars" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Buildings · 10 of 13</p>
+      <h2>Hangars and maintenance</h2>
+      <p>Where aircraft are sheltered, inspected and repaired.</p>
+      <ul><li><b>Hangars:</b> large-span buildings with wide doors facing the ramp</li><li><b>Maintenance:</b> workshops, parts stores and engineering offices</li><li>An aircraft is being towed into the hangar</li></ul>
+    </div>
+    <aside class="notes">Hangars need direct taxiway access, fire protection and services like power and compressed air.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="freight fuel" data-tags="freight fuel" data-view="ap-freight" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Buildings · 11 of 13</p>
+      <h2>Freight and fuel depot</h2>
+      <p>Cargo handling and aircraft fuel storage.</p>
+      <ul><li><b>Freight:</b> a cargo terminal with loading docks, ULD containers and its own aircraft stands</li><li>Trucks collect and deliver cargo on the landside</li><li><b>Fuel depot:</b> storage tanks inside a protective berm; fuel trucks supply the apron</li></ul>
+    </div>
+    <aside class="notes">Freight and fuel are kept to the side of the passenger area, each with its own access.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="fire heli" data-tags="fire heli" data-view="ap-fire" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Services · 12 of 13</p>
+      <h2>Fire station and helicopter stand</h2>
+      <p>Emergency cover and a place for helicopters to land.</p>
+      <ul><li><b>Fire station:</b> crash tenders with a direct link to the taxiway, placed to reach the runway fast</li><li><b>Helicopter stand:</b> a marked pad with an H, kept clear of aeroplane traffic</li></ul>
+    </div>
+    <aside class="notes">Airport fire services must reach any point on the runway within a set response time.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="parking deck rail bus taxi airline" data-tags="parking deck rail bus taxistand" data-view="ap-landside" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Landside · 13 of 13</p>
+      <h2>Getting to the airport</h2>
+      <p>Ground transport links on the landside.</p>
+      <ul><li><b>Parking</b> and a multi-level <b>parking deck</b></li><li><b>Railway station</b> on a line passing the airport</li><li><b>Bus stop</b> and <b>taxi stands</b> beside the station forecourt</li></ul>
+    </div>
+    <aside class="notes">Good landside links matter as much as runways; passengers arrive by car, train, bus and taxi.</aside>
+  </section>
+</div></div>
+
+<script src="lib/reveal.js"></script>
+<script src="lib/notes.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+{
+const PARTS = [
+  {id:'fuselage', name:'Fuselage', color:'#e6ebf1', explode:[0,0,0], anchor:[-1.2,0.1,0.38],
+   desc:'The main body. Every other part attaches to it.', items:['Cabin for crew and passengers','Cargo or baggage space','Windshield, windows and doors']},
+  {id:'wing', name:'Wing', color:'#f3c94b', explode:[0,1.1,0], anchor:[0.8,0.72,3.9],
+   desc:'Airfoils that produce the lift that holds the aircraft up.', items:['Ailerons on the outer trailing edge control roll','Flaps on the inner trailing edge add lift at low speed','Struts brace this high wing to the fuselage']},
+  {id:'empennage', name:'Empennage', color:'#9b7fd1', explode:[-1.4,0.3,0], anchor:[-3.45,1.15,0.05],
+   desc:'The tail assembly, which keeps the aircraft stable and steers it.', items:['Vertical stabilizer with the rudder for yaw','Horizontal stabilizer with the elevator for pitch']},
+  {id:'powerplant', name:'Powerplant', color:'#d0524a', explode:[1.4,0,0], anchor:[3.0,0.02,0.5],
+   desc:'The engine and propeller that pull the aircraft forward.', items:['Engine inside the cowling','Propeller turns engine power into thrust','Also drives electrical and other systems']},
+  {id:'gear', name:'Landing gear', color:'#4fae5c', explode:[0,-0.8,0], anchor:[0.2,-1.28,1.45],
+   desc:'Supports the aircraft on the ground for taxi, takeoff and landing.', items:['Two main wheels on spring-steel legs','Steerable nose wheel (tricycle layout)']},
+];
+
+// Cessna 172P Skyhawk, built to published dimensions in metres:
+// span 11.0 (36 ft 1 in), length 8.2, height 2.7, 75 in (1.9 m) two-blade propeller, 6.00-6 main wheels.
+// Built with the ground at y = 0, then lowered so the wheels sit on the scene floor (y = -1.52).
+function buildPlane(T){
+  const V3 = (x,y,z) => new T.Vector3(x,y,z);
+  const NOSE = 3.9;                        // world x of the spinner tip; station s is metres aft of it
+  const X = s => NOSE - s;
+  const root = new T.Group(); root.position.y = -1.52;
+  const groups = {}, mats = {}, surf = {};
+  for (const p of PARTS){ const g = new T.Group(); g.userData.part = p.id; root.add(g); groups[p.id] = g; mats[p.id] = []; }
+  const mat = (id, color, o={}) => { const m = new T.MeshStandardMaterial(Object.assign({color, roughness:.42, metalness:.08}, o)); mats[id].push(m); return m; };
+  const smat = (id, color) => { const m = new T.MeshStandardMaterial({color, roughness:.42, metalness:.08}); (surf[id] = surf[id] || {mats:[], pivots:[]}).mats.push(m); return m; };
+  const mesh = (id, geo, m, parent) => { const o = new T.Mesh(geo, m); o.castShadow = true; o.receiveShadow = true; o.userData.part = id; (parent || groups[id]).add(o); return o; };
+  const shade = (hex, l) => { const c = new T.Color(hex); c.offsetHSL(0, 0, l); return c; };
+  const rod = (id, a, b, r, m, flat=1) => {
+    const A = V3(...a), B = V3(...b), o = mesh(id, new T.CylinderGeometry(r, r, A.distanceTo(B), 12), m);
+    o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(V3(0,1,0), B.clone().sub(A).normalize()); o.scale.x = flat; return o;
+  };
+
+  // ---------- lofting helpers ------------------------------------------------
+  const geoFrom = (pos, idx) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+  function loftRings(rings, capStart=true, capEnd=true, flip=true){
+    const M = rings[0].length, pos = [], idx = [];
+    rings.forEach(r => r.forEach(p => pos.push(p[0], p[1], p[2])));
+    for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < M; j++){
+      const a = i*M + j, b = i*M + (j+1)%M, c = (i+1)*M + j, d = (i+1)*M + (j+1)%M;
+      flip ? idx.push(a, b, c, b, d, c) : idx.push(a, c, b, b, c, d);
+    }
+    const cap = (i, fl) => {
+      const r = rings[i], cx = r.reduce((s,p)=>s+p[0],0)/M, cy = r.reduce((s,p)=>s+p[1],0)/M, cz = r.reduce((s,p)=>s+p[2],0)/M;
+      const ci = pos.length/3; pos.push(cx, cy, cz);
+      for (let j = 0; j < M; j++){ const a = i*M + j, b = i*M + (j+1)%M; (fl !== flip) ? idx.push(ci, b, a) : idx.push(ci, a, b); }
+    };
+    if (capStart) cap(0, true); if (capEnd) cap(rings.length - 1, false);
+    return geoFrom(pos, idx);
+  }
+  // fuselage cross-section: superellipse between bottom b and top t, half-width w, squareness n
+  const RN = 40;
+  const ring = (x, b, t, w, n, phi0=0, phi1=360, steps=RN) => {
+    const yc = (b+t)/2, hh = (t-b)/2, out = [];
+    for (let k = 0; k < steps; k++){
+      const f = (phi0 + (phi1-phi0)*k/(phi1 === 360 && phi0 === 0 ? steps : steps-1))*Math.PI/180, c = Math.cos(f), s = Math.sin(f);
+      out.push([x, yc + hh*Math.sign(s)*Math.abs(s)**(2/n), w*Math.sign(c)*Math.abs(c)**(2/n)]);
+    }
+    return out;
+  };
+  const lerpKeys = (keys, s) => {        // keys: [s, b, t, w, n]
+    for (let i = 0; i < keys.length - 1; i++){ const A = keys[i], B = keys[i+1];
+      if (s >= A[0] && s <= B[0]){ const f = (s - A[0])/(B[0] - A[0]); return A.map((v,k) => v + (B[k]-v)*f); } }
+    return keys[keys.length-1];
+  };
+  // a skin patch laid just outside the fuselage between stations s0..s1 and angles phi0..phi1 (degrees)
+  const skinPatch = (keys, s0, s1, phi0, phi1, off) => {
+    const rings = [];
+    for (let s = s0; s <= s1 + 1e-6; s += (s1 - s0)/10){
+      const [, b, t, w, n] = lerpKeys(keys, s);
+      rings.push(ring(X(s), b - off, t + off, w + off, n, phi0, phi1, 9));
+    }
+    const pos = [], idx = [], M = 9;
+    rings.forEach(r => r.forEach(p => pos.push(...p)));
+    for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < M - 1; j++){ const a = i*M+j, b = a+1, c = a+M, d = c+1; idx.push(a, b, c, b, d, c); }
+    return geoFrom(pos, idx);
+  };
+  // NACA 4-digit section between chord fractions u0..u1 -> closed loop of [u, v]
+  const naca = (u0, u1, t, m=0, p=.4, K=14) => {
+    const pt = u => { const yt = 5*t*(0.2969*Math.sqrt(u) - 0.126*u - 0.3516*u*u + 0.2843*u**3 - 0.1036*u**4);
+      const yc = m ? (u < p ? m/(p*p)*(2*p*u - u*u) : m/((1-p)**2)*((1-2*p) + 2*p*u - u*u)) : 0; return [yc + yt, yc - yt]; };
+    const us = []; for (let k = 0; k <= K; k++) us.push(u0 + (u1-u0)*(1 - Math.cos(Math.PI*k/K))/2);
+    const up = us.map(u => [u, pt(u)[0]]), lo = us.slice(1, -1).reverse().map(u => [u, pt(u)[1]]);
+    return up.concat(lo);
+  };
+  // loft lifting-surface sections. axis 'z': span along z (wing, stabilizer). axis 'y': span along y (fin).
+  const surface = (secs, axis, cap=true) => loftRings(secs.map(S => naca(S.u0 ?? 0, S.u1 ?? 1, S.t, S.m || 0).map(([u, v]) =>
+    axis === 'z' ? [S.le[0] - u*S.c, S.le[1] + v*S.c, S.le[2]] : [S.le[0] - u*S.c, S.le[1], S.le[2] + v*S.c])), cap, cap, axis === 'z');
+  // hinged control surface: geometry is built in world space, then moved into a pivot whose local axis runs along the hinge
+  const hinged = (id, parent, geo, A, B, axis, m, side=1) => {
+    const outer = new T.Group(), inner = new T.Group(), dir = B.clone().sub(A).normalize();
+    outer.position.copy(A); outer.quaternion.setFromUnitVectors(axis === 'z' ? V3(0,0,1) : V3(0,1,0), dir);
+    geo.translate(-A.x, -A.y, -A.z); geo.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(outer.quaternion.clone().invert()));
+    outer.add(inner); groups[parent].add(outer); mesh(parent, geo, m, inner);
+    inner.userData.side = side; inner.userData.cur = 0; (surf[id] = surf[id] || {mats:[], pivots:[]}).pivots.push(inner);
+    return inner;
+  };
+
+  // ---------- FUSELAGE ------------------------------------------------------
+  // [station, bottom, top, half-width, squareness]
+  const FK = [
+    [0.33,0.99,1.43,0.30,2.4],[0.45,0.86,1.52,0.40,2.6],[0.70,0.74,1.58,0.47,2.8],[1.00,0.66,1.62,0.51,3.0],
+    [1.35,0.60,1.64,0.53,3.2],[1.62,0.57,1.68,0.535,3.4],[1.90,0.56,1.82,0.54,3.4],[2.10,0.55,1.93,0.545,3.4],
+    [2.33,0.55,2.00,0.55,3.4],[2.80,0.55,2.02,0.55,3.4],[3.35,0.57,2.02,0.54,3.4],[3.90,0.62,1.99,0.51,3.2],
+    [4.30,0.70,1.92,0.45,3.0],[4.70,0.78,1.82,0.38,2.8],[5.30,0.90,1.67,0.29,2.6],[6.00,1.02,1.53,0.20,2.4],
+    [6.70,1.12,1.43,0.13,2.3],[7.30,1.18,1.37,0.08,2.2],[7.78,1.22,1.32,0.035,2.0]];
+  const fus = [];
+  for (let s = 1.35; s <= 7.781; s += 0.1){ const [, b, t, w, n] = lerpKeys(FK, s); fus.push(ring(X(s), b, t, w, n)); }
+  const white = mat('fuselage', '#e9edf2');
+  mesh('fuselage', loftRings(fus, true, true), white);
+  const glass = mat('fuselage', '#24527d', {roughness:.06, metalness:.55});
+  mesh('fuselage', skinPatch(FK, 1.68, 2.30, 22, 158, .006), glass);                         // windshield
+  for (const [a, b] of [[8, 46], [134, 172]]){
+    mesh('fuselage', skinPatch(FK, 2.44, 3.28, a, b, .006), glass);                          // door windows
+    mesh('fuselage', skinPatch(FK, 3.42, 3.92, a + 4, b - 4, .006), glass);                  // rear side windows
+  }
+  mesh('fuselage', skinPatch(FK, 3.98, 4.52, 42, 138, .006), glass);                          // "Omni-Vision" rear window
+  const stripe = mat('fuselage', '#2f5d8a', {side:T.DoubleSide});
+  for (const [a, b] of [[-14, -5], [185, 194]]) mesh('fuselage', skinPatch(FK, 1.4, 7.6, a, b, .005), stripe);
+  const seam = mat('fuselage', '#9aa3ad');
+  for (const z of [0.548, -0.548]){                                                            // door outlines
+    for (const s of [2.38, 3.34]) { const o = mesh('fuselage', new T.BoxGeometry(.012, 1.25, .008), seam); o.position.set(X(s), 1.24, z); }
+    const h = mesh('fuselage', new T.BoxGeometry(.12, .025, .02), mat('fuselage', '#7d8590', {metalness:.6})); h.position.set(X(3.1), 1.35, z*1.01);
+  }
+  const ant = mesh('fuselage', new T.BoxGeometry(.03, .38, .09), mat('fuselage', '#3a4250')); ant.position.set(X(4.35), 2.1, 0); ant.rotation.z = .5;   // VHF antenna
+  const tie = mesh('fuselage', new T.TorusGeometry(.04, .01, 6, 12), seam); tie.position.set(X(7.4), 1.13, 0);
+
+  // ---------- POWERPLANT: cowling, inlets, exhaust, spinner, McCauley 75 in prop ----------
+  const red = mat('powerplant', '#d0524a'), dark = mat('powerplant', '#22262d', {roughness:.7});
+  const cowl = []; for (let s = 0.33; s <= 1.351; s += 0.06){ const [, b, t, w, n] = lerpKeys(FK, s); cowl.push(ring(X(s), b, t, w, n)); }
+  mesh('powerplant', loftRings(cowl, true, false), red);
+  for (const z of [0.235, -0.235]){ const g = mesh('powerplant', new T.CylinderGeometry(.075, .075, .02, 20), dark); g.rotation.z = Math.PI/2; g.position.set(X(0.34), 1.14, z); g.scale.set(.8, 1, .8); }
+  rod('powerplant', [X(1.05), .62, .2], [X(1.25), .55, .2], .028, mat('powerplant', '#8a8f96', {metalness:.7}));
+  const sp = new T.LatheGeometry([[0.205,0],[0.2,0.08],[0.165,0.18],[0.1,0.26],[0.035,0.31],[0,0.32]].map(([r,a]) => new T.Vector2(r, a)), 28);
+  sp.rotateZ(-Math.PI/2);
+  mesh('powerplant', sp, mat('powerplant', '#c0c6ce', {metalness:.65, roughness:.25})).position.set(X(0.33), 1.21, 0);
+  const prop = new T.Group(); prop.position.set(X(0.30), 1.21, 0); prop.userData.part = 'powerplant'; groups.powerplant.add(prop);
+  const bladeShape = new T.Shape();
+  const bp = [[0.10,.11],[0.30,.16],[0.55,.15],[0.75,.13],[0.90,.10],[0.95,.05]];
+  bladeShape.moveTo(-bp[0][1]*.6, bp[0][0]); bp.forEach(([r,c]) => bladeShape.lineTo(-c*.6, r)); bp.slice().reverse().forEach(([r,c]) => bladeShape.lineTo(c*.4, r));
+  const bladeGeo = new T.ExtrudeGeometry(bladeShape, {depth:.022, bevelEnabled:false}); bladeGeo.translate(0, 0, -.011); bladeGeo.rotateY(Math.PI/2);
+  const tipShape = new T.Shape(); tipShape.moveTo(-.078, .86); tipShape.lineTo(-.06, .95); tipShape.lineTo(.02, .95); tipShape.lineTo(.052, .86); tipShape.lineTo(-.078, .86);
+  const tipGeo = new T.ExtrudeGeometry(tipShape, {depth:.024, bevelEnabled:false}); tipGeo.translate(0, 0, -.012); tipGeo.rotateY(Math.PI/2);
+  for (const k of [0, 1]){
+    const b = new T.Group(); b.rotation.x = k*Math.PI; prop.add(b);
+    const bl = new T.Mesh(bladeGeo, dark); bl.rotation.y = .32; bl.castShadow = true; bl.userData.part = 'powerplant'; b.add(bl);
+    const tp = new T.Mesh(tipGeo, mat('powerplant', '#f2c230')); tp.rotation.y = .32; tp.userData.part = 'powerplant'; b.add(tp);
+  }
+
+  // ---------- WING: constant chord inboard, tapered outboard, 1.73 deg dihedral, NACA 2412 ----------
+  const yellow = '#f3c94b', wm = mat('wing', yellow), dih = Math.tan(1.73*Math.PI/180);
+  const HX = X(3.50);                                 // hinge line of flaps and ailerons (straight, spanwise)
+  const wsec = z => {                                 // leading edge, chord at span z
+    const a = Math.abs(z), y = 2.06 + a*dih;
+    if (a <= 2.6) return {le:[X(2.27), y, z], c:1.63};
+    if (a <= 5.3) { const f = (a - 2.6)/2.7; return {le:[X(2.27 + .5*f), y, z], c:1.63 - .5*f}; }
+    return {le:[X(2.85), y + .01, z], c:.98};
+  };
+  const W = (z, o) => Object.assign(wsec(z), {t:.12, m:.02}, o);
+  const cutU = z => { const S = wsec(z); return (S.le[0] - HX)/S.c; };
+  const spanZ = [-5.45, -5.3, -2.6, 0, 2.6, 5.3, 5.45];
+  mesh('wing', surface(spanZ.map(z => W(z, {u1: cutU(z), t: Math.abs(z) > 5.31 ? .07 : .12})), 'z'), wm);
+  mesh('wing', surface([-0.6, 0, 0.6].map(z => W(z, {u0: cutU(z)})), 'z'), wm);                       // fixed trailing edge over the cabin
+  for (const s of [1, -1]){
+    mesh('wing', surface([5.18, 5.3, 5.45].map(z => W(s*z, {u0: cutU(s*z), t: z > 5.31 ? .07 : .12})).sort((a,b) => a.le[2]-b.le[2]), 'z'), wm);
+    const hingeA = z => V3(HX, wsec(z).le[1] + .005, z);
+    const piece = (z0, z1) => surface([z0, z1].map(z => W(s*z, {u0: cutU(s*z) + .01})).sort((a,b) => a.le[2]-b.le[2]), 'z');
+    const zz = (a, b) => s > 0 ? [hingeA(a), hingeA(b)] : [hingeA(-b), hingeA(-a)];
+    hinged('flaps', 'wing', piece(0.62, 2.62), ...zz(0.62, 2.62), 'z', smat('flaps', shade(yellow, -.12)), s);
+    hinged('ailerons', 'wing', piece(2.68, 5.16), ...zz(2.68, 5.16), 'z', smat('ailerons', shade(yellow, -.12)), s);
+    rod('wing', [X(3.0), .72, s*.53], [X(3.03), 2.06 + 2.55*dih - .05, s*2.55], .035, mat('wing', '#c9ced6', {metalness:.45}), 2.4);   // strut
+    const nav = mesh('wing', new T.SphereGeometry(.045, 12, 8), mat('wing', s > 0 ? '#3fd36a' : '#ff4a4a', {emissive: s > 0 ? '#1f8a3a' : '#a01818'}));
+    nav.position.set(X(2.95), 2.06 + 5.45*dih + .01, s*5.47);
+    const cap = mesh('wing', new T.CylinderGeometry(.04, .04, .012, 16), mat('wing', '#8a8f96', {metalness:.6})); cap.position.set(X(2.7), 2.06 + 1.4*dih + .12, s*1.4);   // fuel cap
+  }
+  for (const z of [-2.95, -3.2]){ const l = mesh('wing', new T.BoxGeometry(.03, .06, .2), mat('wing', '#f5f7fa', {emissive:'#bfc6cf', roughness:.1})); l.position.set(X(2.27) + .005 + .0, 2.06 + 2.95*dih + .005, z); }   // landing & taxi lights, left wing LE
+  rod('wing', [X(2.2), 2.0, -3.8], [X(2.6), 2.0, -3.8], .012, mat('wing', '#8a8f96', {metalness:.7}));                  // pitot tube
+  // slats & spoilers are not fitted: ghost outlines, shown only on those slides
+  const ghost = (geo, x, y, z, rz) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.z = rz || 0;
+    g.add(new T.Mesh(geo, new T.MeshBasicMaterial({color:'#ff4d4d', transparent:true, opacity:.35, depthWrite:false})));
+    g.add(new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({color:'#ff6b6b'}))); return g; };
+  const ghosts = {slat: new T.Group(), spoiler: new T.Group()};
+  for (const s of [1, -1]){
+    ghosts.slat.add(ghost(new T.BoxGeometry(.2, .07, 2.4), X(2.42) + .2, 2.06 + 3.9*dih - .02, s*3.9, -.25));
+    ghosts.spoiler.add(ghost(new T.BoxGeometry(.34, .022, 1.3), X(3.05), 2.06 + 1.7*dih + .17, s*1.7, .55));
+  }
+  for (const g of Object.values(ghosts)){ g.visible = false; groups.wing.add(g); }
+
+  // ---------- EMPENNAGE: swept fin + rudder, stabilizer + elevator, right-elevator trim tab ----------
+  const purple = '#9b7fd1', em = mat('empennage', purple), ed = shade(purple, -.12);
+  const TY = 1.26, EH = X(7.56);                                         // stabilizer height, elevator hinge line
+  const hs = z => { const a = Math.abs(z), f = a/1.73; return {le:[X(6.75 + .35*f), TY, z], c:1.45 - .43*f, t:.1}; };
+  const eu = z => { const S = hs(z); return (S.le[0] - EH)/S.c; };
+  mesh('empennage', surface([-1.73, 0, 1.73].map(z => Object.assign(hs(z), {u1: eu(z)})), 'z'), em);
+  const elevPiece = (z0, z1, u1) => surface([z0, z1].map(z => Object.assign(hs(z), {u0: eu(z) + .01, u1: u1 ? u1(z) : 1})), 'z');
+  const TABX = X(8.06), tabU = z => { const S = hs(z); return (S.le[0] - TABX)/S.c; };
+  const parts = [elevPiece(-1.73, -0.02), elevPiece(0.02, 0.36), elevPiece(0.36, 0.96, tabU), elevPiece(0.96, 1.73)];
+  const elevInner = hinged('elevator', 'empennage', mergeGeos(parts), V3(EH, TY, -1.73), V3(EH, TY, 1.73), 'z', smat('elevator', ed));
+  { // trim tab, carried by the elevator and hinged at its own leading edge
+    const tg = surface([0.38, 0.94].map(z => Object.assign(hs(z), {u0: tabU(z) + .01})), 'z');
+    const tp = new T.Group(); tp.position.set(TABX - EH, 0, 0); tp.userData.cur = 0; elevInner.add(tp);
+    tg.translate(-TABX, -TY, 0); mesh('empennage', tg, smat('trim', '#c9b6f2'), tp);
+    (surf.trim = surf.trim || {mats:[], pivots:[]}).pivots.push(tp);
+  }
+  const fy0 = 1.3, fy1 = 2.70;
+  const fs = y => { const f = (y - fy0)/(fy1 - fy0); return {le:[X(5.95 + 1.35*f), y, 0], c:2.3 - 1.38*f, t:.12}; };
+  const RA = V3(X(7.55), 1.24, 0), RB = V3(X(7.68), 2.66, 0);
+  const ru = y => { const S = fs(y), hx = RA.x + (RB.x - RA.x)*(y - RA.y)/(RB.y - RA.y); return (S.le[0] - hx)/S.c; };
+  mesh('empennage', surface([fy0, fy1].map(y => Object.assign(fs(y), {u1: ru(y)})).concat([{le:[X(7.32), fy1 + .04, 0], c:.36, t:.08}]), 'y'), em);
+  const rg = surface([1.24, fy1 - .01].map(y => Object.assign(fs(Math.max(y, fy0)), {le:[fs(Math.max(y, fy0)).le[0], y, 0], u0: ru(y) + .01})), 'y');
+  const rudInner = hinged('rudder', 'empennage', rg, RA, RB, 'y', smat('rudder', ed));
+  { // small fixed (ground-adjustable) tab at the bottom of the rudder's trailing edge
+    const ft = new T.Mesh(new T.BoxGeometry(.12, .12, .012), smat('trim', '#c9b6f2')); ft.position.copy(V3(X(8.24), 1.36, 0).sub(RA)); rudInner.add(ft);
+    ft.position.applyQuaternion(rudInner.parent.quaternion.clone().invert());
+  }
+  const dorsal = new T.Shape([[X(4.9), 1.79], [X(6.42), 1.97], [X(6.42), 1.45]].map(([x, y]) => new T.Vector2(x, y)));
+  const dg = new T.ExtrudeGeometry(dorsal, {depth:.05, bevelEnabled:false}); dg.translate(0, 0, -.025); mesh('empennage', dg, em);
+  const beacon = mesh('empennage', new T.SphereGeometry(.05, 12, 8), mat('empennage', '#ff3030', {emissive:'#b01010'})); beacon.position.set(X(7.36), fy1 + .09, 0);
+
+  // ---------- LANDING GEAR: spring-steel main legs, oleo nose strut, 6.00-6 / 5.00-5 tyres, speed fairings ----------
+  const green = '#4fae5c', gm = mat('gear', green), steel = mat('gear', '#3c8a48', {metalness:.35, roughness:.35}), tyre = mat('gear', '#1e2329', {roughness:.9});
+  const chrome = mat('gear', '#d4d9df', {metalness:.85, roughness:.2});
+  const wheel = (x, y, z, r, w) => { const t = mesh('gear', new T.CylinderGeometry(r, r, w, 28), tyre); t.rotation.x = Math.PI/2; t.position.set(x, y, z);
+    const hub = mesh('gear', new T.CylinderGeometry(r*.45, r*.45, w + .01, 16), chrome); hub.rotation.x = Math.PI/2; hub.position.set(x, y, z); };
+  const fairing = (x, y, z, L, H, Wd) => { const f = mesh('gear', new T.SphereGeometry(1, 28, 18), gm); f.scale.set(L, H, Wd); f.position.set(x, y, z);
+    const tail = mesh('gear', new T.ConeGeometry(H*.8, L*.9, 20), gm); tail.rotation.z = Math.PI/2; tail.scale.z = Wd/H; tail.position.set(x - L*1.05, y + H*.15, z); };
+  for (const s of [1, -1]){
+    rod('gear', [X(3.62), .60, s*.42], [X(3.65), .24, s*1.21], .045, steel, 2.2);
+    wheel(X(3.68), .22, s*1.27, .22, .14);
+    fairing(X(3.6), .25, s*1.27, .36, .2, .13);
+    const step = mesh('gear', new T.BoxGeometry(.12, .015, .08), chrome); step.position.set(X(3.5), .52, s*.62);
+  }
+  rod('gear', [X(0.95), .66, 0], [X(0.88), .34, 0], .032, chrome);
+  rod('gear', [X(0.95), .70, 0], [X(0.94), .52, 0], .05, steel);
+  wheel(X(0.86), .19, 0, .19, .12);
+  fairing(X(0.82), .22, 0, .3, .17, .11);
+
+  return {root, groups, mats, prop, surf, ghosts};
+
+  function mergeGeos(list){
+    const pos = [], idx = []; let off = 0;
+    for (const g of list){ const p = g.attributes.position.array, ix = g.index.array; for (const v of p) pos.push(v); for (const i of ix) idx.push(i + off); off += p.length/3; }
+    return geoFrom(pos, idx);
+  }
+}
+
+
+// Airport site model, laid out after a typical airport site-layout diagram.
+// Groups can be highlighted; tags are labels anchored in the scene.
+const AGROUPS = [
+  {id:'runway',   color:'#ffffff'}, {id:'rwylights', color:'#fff3a0'}, {id:'taxiways', color:'#f3c94b'},
+  {id:'holding',  color:'#ffd23f'}, {id:'hst',       color:'#ffb000'}, {id:'deice',    color:'#7fdcff'},
+  {id:'apron',    color:'#4fd1a5'}, {id:'stands',    color:'#3ee0c0'}, {id:'terminal', color:'#5db7ff'},
+  {id:'ga',       color:'#8fc6ff'}, {id:'airline',   color:'#9fa8ff'}, {id:'tower',    color:'#ff7a59'},
+  {id:'hangars',  color:'#b08cff'}, {id:'maint',     color:'#d0a8ff'}, {id:'freight',  color:'#ffa94d'},
+  {id:'fuel',     color:'#ffd166'}, {id:'fire',      color:'#ff4d4d'}, {id:'heli',     color:'#ffe066'},
+  {id:'parking',  color:'#c3e88d'}, {id:'deck',      color:'#a5d6a7'}, {id:'rail',     color:'#f78fb3'},
+  {id:'bus',      color:'#f6c177'}, {id:'taxi',      color:'#ffe14d'},
+];
+const ATAGS = [
+  {id:'runway',    name:'Runway',              group:'runway',    anchor:[0, .1, -8]},
+  {id:'designator',name:'Runway designator',   group:'runway',    anchor:[-16.6, .1, -8]},
+  {id:'threshold', name:'Threshold',           group:'runway',    anchor:[-17.55, .1, -8.5]},
+  {id:'centreline',name:'Centre line',         group:'runway',    anchor:[-6, .1, -8]},
+  {id:'rwyedge',   name:'Edge marking',        group:'runway',    anchor:[-9, .1, -8.72]},
+  {id:'tdz',       name:'Touchdown zone',      group:'runway',    anchor:[-15.2, .1, -7.6]},
+  {id:'aiming',    name:'Aiming point',        group:'runway',    anchor:[-13.1, .1, -8.4]},
+  {id:'prethr',    name:'Pre-threshold',       group:'runway',    anchor:[-18.8, .1, -8]},
+  {id:'stopway',   name:'Stopway',             group:'runway',    anchor:[18.9, .1, -8]},
+  {id:'approach',  name:'Approach lighting',   group:'rwylights', anchor:[-22, .35, -8]},
+  {id:'edgelights',name:'Runway edge lights',  group:'rwylights', anchor:[-12.6, .15, -7.14]},
+  {id:'papi',      name:'PAPI',                group:'rwylights', anchor:[-13.1, .2, -9.65]},
+  {id:'thrlights', name:'Threshold lights',    group:'rwylights', anchor:[-18.1, .15, -7.5]},
+  {id:'taxiway',   name:'Taxiway',             group:'taxiways',  anchor:[-8, .1, -5]},
+  {id:'twyedge',   name:'Edge marking',        group:'taxiways',  anchor:[3, .1, -4.63]},
+  {id:'holding',   name:'Holding position',    group:'holding',   anchor:[-6, .1, -6.6]},
+  {id:'hst',       name:'High-speed taxiway',  group:'hst',       anchor:[4, .1, -6.25]},
+  {id:'deice',     name:'De-icing area',       group:'deice',     anchor:[-19.4, .3, -5]},
+  {id:'apron',     name:'Apron',               group:'apron',     anchor:[2, .1, -0.2]},
+  {id:'ramp',      name:'Ramp',                group:'apron',     anchor:[-8, .1, -0.2]},
+  {id:'stands',    name:'Aircraft stands',     group:'stands',    anchor:[-6, .6, 3.75]},
+  {id:'terminal',  name:'Terminal',            group:'terminal',  anchor:[-7.5, 1.6, 6.4]},
+  {id:'ga',        name:'General aviation terminal', group:'ga',  anchor:[-0.4, .8, 6.2]},
+  {id:'airline',   name:'Airline service',     group:'airline',   anchor:[5.4, 1.0, 9.6]},
+  {id:'tower',     name:'Control tower',       group:'tower',     anchor:[2.2, 4.4, 6.6]},
+  {id:'hangars',   name:'Hangars',             group:'hangars',   anchor:[-16.5, 1.9, 1.7]},
+  {id:'maint',     name:'Maintenance',         group:'maint',     anchor:[-16.5, .9, 5.0]},
+  {id:'freight',   name:'Freight',             group:'freight',   anchor:[7.1, 1.2, 6.4]},
+  {id:'fuel',      name:'Fuel depot',          group:'fuel',      anchor:[13.2, 1.0, 7.2]},
+  {id:'fire',      name:'Fire station',        group:'fire',      anchor:[12.5, .9, 0.6]},
+  {id:'heli',      name:'Helicopter stand',    group:'heli',      anchor:[12.8, .5, 3.4]},
+  {id:'parking',   name:'Parking',             group:'parking',   anchor:[-15.5, .3, 9.9]},
+  {id:'deck',      name:'Parking deck',        group:'deck',      anchor:[1, 1.3, 9.7]},
+  {id:'rail',      name:'Railway station',     group:'rail',      anchor:[-8, .9, 12.1]},
+  {id:'bus',       name:'Bus stop',            group:'bus',       anchor:[-3.6, .5, 11.6]},
+  {id:'taxistand', name:'Taxi stands',         group:'taxi',      anchor:[-1.2, .3, 11.4]},
+];
+
+function buildAirport(T, aniso){
+  const root = new T.Group(), groups = {}, mats = {};
+  for (const g of AGROUPS){ const o = new T.Group(); root.add(o); groups[g.id] = o; mats[g.id] = []; }
+  const mat = (id, color, o={}, keep=false) => {
+    const m = new T.MeshStandardMaterial(Object.assign({color, roughness:.75, metalness:.05}, o));
+    m.userData.keep = keep; if (id) mats[id].push(m); return m;
+  };
+  const add = (id, geo, m, x, y, z, parent) => {
+    const mesh = new T.Mesh(geo, m); mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true;
+    (parent || (id ? groups[id] : root)).add(mesh); return mesh;
+  };
+  const box = (w, h, d) => new T.BoxGeometry(w, h, d);
+  const slab = (id, m, x0, x1, z0, z1, y, h) => add(id, box(x1-x0, h, z1-z0), m, (x0+x1)/2, y - h/2, (z0+z1)/2);
+  const dot = new T.SphereGeometry(0.045, 8, 6);
+  const light = (id, color, i=1.3) => mat(id, color, {emissive: color, emissiveIntensity: i, roughness:.3}, true);
+  const canvasTex = (w, h, draw) => {
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(cv); t.anisotropy = aniso || 1; return t;
+  };
+  const topTex = (id, tex, sideColor, x0, x1, z0, z1, y, h) => {
+    const side = mat(id, sideColor), top = mat(id, '#ffffff', {map: tex, roughness:.85});
+    return add(id, box(x1-x0, h, z1-z0), [side, side, top, side, side, side], (x0+x1)/2, y - h/2, (z0+z1)/2);
+  };
+
+  // ---------- base: grass, perimeter trees (never dimmed)
+  const grass = new T.Mesh(new T.PlaneGeometry(56, 34), new T.MeshStandardMaterial({color:'#4f7538', roughness:1}));
+  grass.rotation.x = -Math.PI/2; grass.position.set(0, 0, 1.5); grass.receiveShadow = true; root.add(grass);
+  const trunk = new T.MeshStandardMaterial({color:'#6b4a2f'}), leaf = new T.MeshStandardMaterial({color:'#3f7a3a', roughness:.9});
+  const treeSpots = [];
+  for (let x = -26; x <= 26; x += 2.6) treeSpots.push([x, 16.6], [x, -13.6]);
+  for (let z = -11; z <= 15; z += 2.6) treeSpots.push([-26.5, z], [26.5, z]);
+  for (const [x, z] of treeSpots){
+    if (Math.abs(z + 8) < 2.2) continue;                         // keep the approach paths clear
+    const s = 0.8 + ((x*7 + z*13) % 5 + 5) % 5 * 0.08;
+    add(null, new T.CylinderGeometry(.06,.08,.4,6), trunk, x, .2, z);
+    add(null, new T.ConeGeometry(.45*s, 1.2*s, 8), leaf, x, .4 + .6*s, z);
+  }
+
+  // ---------- RUNWAY 09/27 with painted markings
+  const RZ = -8, RL = 36, RW = 1.6, PX = 4096/RL, PY = 192/RW;
+  const rtex = canvasTex(4096, 192, (g) => {
+    const X = u => (u + RL/2)*PX, Y = v => (v + RW/2)*PY, W = u => u*PX, H = v => v*PY;
+    g.fillStyle = '#383c42'; g.fillRect(0, 0, 4096, 192);
+    g.fillStyle = '#f4f4f4';
+    g.fillRect(0, Y(-0.74), 4096, H(0.035)); g.fillRect(0, Y(0.705), 4096, H(0.035));          // edge marking
+    for (let u = -15.4; u < 15.4; u += 1.0) g.fillRect(X(u), Y(-0.022), W(0.6), H(0.044));        // centre line
+    for (const s of [1, -1]){
+      const ux = u => s > 0 ? X(u) : X(-u) - 0;   // mirror helper
+      const bar = (u, len, v, w) => { const a = s > 0 ? X(u) : X(-u - len); g.fillRect(a, Y(v), W(len), H(w)); };
+      for (let i = 0; i < 4; i++){ bar(-17.9, 0.65, -0.64 + i*0.15, 0.09); bar(-17.9, 0.65, 0.10 + i*0.15, 0.09); } // threshold
+      bar(-13.6, 1.0, -0.5, 0.14); bar(-13.6, 1.0, 0.36, 0.14);                                    // aiming point
+      const tdz = [[-15.4,3],[-11.6,2],[-10.6,2],[-9.6,1],[-8.6,1]];
+      for (const [u, n] of tdz) for (let k = 0; k < n; k++){ bar(u, 0.5, -0.56 + k*0.09, 0.045); bar(u, 0.5, 0.515 - k*0.09, 0.045); }
+    }
+    g.font = 'bold 76px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.save(); g.translate(X(-16.6), Y(0)); g.rotate(Math.PI/2); g.fillText('09', 0, 0); g.restore();
+    g.save(); g.translate(X(16.6), Y(0)); g.rotate(-Math.PI/2); g.fillText('27', 0, 0); g.restore();
+  });
+  topTex('runway', rtex, '#2f3237', -RL/2, RL/2, RZ - RW/2, RZ + RW/2, .045, .045);
+  // pre-threshold area (white arrows) and stopway (yellow chevrons)
+  const pre = canvasTex(256, 192, (g, w, h) => {
+    g.fillStyle = '#3d4147'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4f4f4';
+    for (const y of [48, 96, 144]){ g.fillRect(30, y - 4, 150, 8); g.beginPath(); g.moveTo(230, y); g.lineTo(180, y - 18); g.lineTo(180, y + 18); g.fill(); }
+  });
+  topTex('runway', pre, '#2f3237', -19.6, -18, RZ - RW/2, RZ + RW/2, .043, .043);
+  const stop = canvasTex(256, 192, (g, w, h) => {
+    g.fillStyle = '#3d4147'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f2c230'; g.lineWidth = 14;
+    for (const x of [70, 150, 230]){ g.beginPath(); g.moveTo(x, 8); g.lineTo(x - 60, h/2); g.lineTo(x, h - 8); g.stroke(); }
+  });
+  topTex('runway', stop, '#2f3237', 18, 19.8, RZ - RW/2, RZ + RW/2, .043, .043);
+
+  // ---------- RUNWAY LIGHTING: edge, threshold/end, approach lighting with sequenced flashers, PAPI
+  const wl = light('rwylights', '#fff6d8'), gl = light('rwylights', '#38e070'), rl = light('rwylights', '#ff3b3b'), post = mat('rwylights', '#8a8f96');
+  for (let x = -17.4; x <= 17.4; x += 1.2) for (const z of [RZ - .86, RZ + .86]) add('rwylights', dot, wl, x, .08, z);
+  for (let z = RZ - .7; z <= RZ + .71; z += .2){ add('rwylights', dot, gl, -18.06, .08, z); add('rwylights', dot, rl, -17.96, .08, z);
+                                                  add('rwylights', dot, gl, 18.06, .08, z);  add('rwylights', dot, rl, 17.96, .08, z); }
+  const flashers = [];
+  for (const s of [-1, 1]){
+    for (let i = 0; i < 9; i++){
+      const x = s * (20.1 + i*0.55), n = i === 3 ? 11 : 5, hgt = 0.12 + i*0.025;
+      add('rwylights', new T.CylinderGeometry(.02,.02,hgt,5), post, x, hgt/2, RZ);
+      add('rwylights', box(.03, .03, (n-1)*.1 + .06), post, x, hgt, RZ);
+      for (let k = 0; k < n; k++) add('rwylights', dot, wl, x, hgt + .03, RZ - (n-1)*.05 + k*.1);
+      const fm = new T.MeshStandardMaterial({color:'#ffffff', emissive:'#ffffff', emissiveIntensity:0}); fm.userData.keep = true; mats.rwylights.push(fm);
+      const f = add('rwylights', new T.SphereGeometry(.07, 10, 8), fm, x, hgt + .08, RZ); flashers.push({mesh:f, m:fm, i, s});
+    }
+  }
+  const papi = (x, zs) => zs.forEach((z, k) => {
+    add('rwylights', box(.2, .12, .14), mat('rwylights', '#d9dde3'), x, .06, z);
+    const lm = light('rwylights', k < 2 ? '#ff3b3b' : '#ffffff', 1.6);
+    add('rwylights', box(.02, .07, .09), lm, x + (x < 0 ? -.11 : .11), .07, z);
+  });
+  papi(-13.1, [RZ - 1.25, RZ - 1.5, RZ - 1.75, RZ - 2.0]);
+  papi(13.1,  [RZ + 1.25, RZ + 1.5, RZ + 1.75, RZ + 2.0]);
+
+  // ---------- TAXIWAYS: parallel A, inner B, links, edge markings, lights
+  const tw = mat('taxiways', '#4a4f57'), yl = mat('taxiways', '#f2c230', {roughness:.6});
+  const bl = light('taxiways', '#3d7bff'), gc = light('taxiways', '#38e070');
+  const twyX = (x0, x1, z, withEdge) => {
+    add('taxiways', box(x1-x0, .03, .8), tw, (x0+x1)/2, .015, z);
+    add('taxiways', box(x1-x0, .004, .045), yl, (x0+x1)/2, .032, z);
+    if (withEdge) for (const e of [-.37, .37]) add('taxiways', box(x1-x0, .004, .025), yl, (x0+x1)/2, .032, z + e);
+    for (let x = x0 + .4; x < x1; x += 1.5) for (const e of [-.44, .44]) add('taxiways', dot, bl, x, .06, z + e);
+  };
+  const twyZ = (x, z0, z1) => {
+    add('taxiways', box(.8, .03, z1-z0), tw, x, .015, (z0+z1)/2);
+    add('taxiways', box(.045, .004, z1-z0), yl, x, .032, (z0+z1)/2);
+    for (let z = z0 + .15; z < z1; z += .3) add('taxiways', dot, gc, x, .055, z);
+  };
+  twyX(-18.4, 17.4, -5, true);           // taxiway A
+  twyX(-15.4, 15.4, -2.2, true);         // taxiway B
+  for (const x of [-17, -6, 17]) twyZ(x, -7.2, -5);
+  for (const x of [-15, -1, 15]) twyZ(x, -5, -2.2);
+  for (const x of [-9, 4]) twyZ(x, -2.2, -0.8);
+  twyZ(12.2, -2.2, -0.1);                // fire station link
+
+  // ---------- HOLDING POSITIONS (solid lines on the holding side, dashed on the runway side) + stop bars
+  const hy = mat('holding', '#ffd23f', {roughness:.5}), stopL = light('holding', '#ff3b3b', 1.6);
+  for (const x of [-17, -6, 17]){
+    for (const dz of [0, .06]) add('holding', box(.8, .006, .025), hy, x, .036, -6.45 - dz);
+    for (const dz of [.16, .22]) for (let k = -3; k <= 3; k += 2) add('holding', box(.09, .006, .025), hy, x + k*.055, .036, -6.45 - dz);
+    for (let k = -3; k <= 3; k++) add('holding', dot, stopL, x + k*.11, .06, -6.3);
+    const sign = add('holding', box(.28, .14, .03), mat('holding', '#c8202a'), x - .62, .14, -6.45);
+    add('holding', new T.CylinderGeometry(.012,.012,.08,5), mat('holding', '#555'), x - .62, .04, -6.45);
+  }
+
+  // ---------- HIGH-SPEED (rapid exit) TAXIWAY
+  const hstM = mat('hst', '#4a4f57'), hstY = mat('hst', '#f2c230', {roughness:.6}), hstG = light('hst', '#38e070');
+  {
+    const a = new T.Vector3(1.0, 0, -7.25), b = new T.Vector3(6.6, 0, -5.15), len = a.distanceTo(b), ang = -Math.atan2(b.z - a.z, b.x - a.x);
+    const p = add('hst', box(len, .03, .8), hstM, (a.x+b.x)/2, .016, (a.z+b.z)/2); p.rotation.y = ang;
+    const c = add('hst', box(len, .004, .045), hstY, (a.x+b.x)/2, .034, (a.z+b.z)/2); c.rotation.y = ang;
+    for (let t = .05; t < 1; t += .07){ const q = a.clone().lerp(b, t); add('hst', dot, hstG, q.x, .058, q.z); }
+  }
+
+  // ---------- DE-ICING AREA with de-icing trucks
+  const di = mat('deice', '#7d858f'), diL = mat('deice', '#5ec8f2');
+  slab('deice', di, -20.6, -18.2, -6.3, -3.7, .028, .028);
+  add('deice', box(2.2, .004, .05), diL, -19.4, .03, -6.15); add('deice', box(2.2, .004, .05), diL, -19.4, .03, -3.85);
+  add('deice', box(.05, .004, 2.5), diL, -20.5, .03, -5);
+  for (const z of [-5.8, -4.2]){
+    add('deice', box(.45, .22, .22), mat('deice', '#ff8a3d'), -20.1, .13, z);
+    const boom = add('deice', box(.05, .05, .6), mat('deice', '#dfe3e8'), -20.1, .42, z + (z < -5 ? .25 : -.25)); boom.rotation.x = z < -5 ? -.6 : .6;
+  }
+
+  // ---------- APRON + RAMP (ramp = west part of the apron)
+  const apM = mat('apron', '#9ea2a7', {roughness:.9}), rampM = mat('apron', '#8f949a', {roughness:.9}), apLine = mat('apron', '#f2c230', {roughness:.6});
+  slab('apron', apM, -3.2, 10.6, -0.8, 5.3, .024, .024);
+  slab('apron', rampM, -14.2, -3.2, -0.8, 5.3, .024, .024);
+  add('apron', box(24.8, .004, .04), apLine, -1.8, .028, -0.62);             // apron edge line
+
+  // ---------- airliner / GA builders
+  const airliner = (id, x, z, heading, tail, scale=1) => {
+    const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = heading; p.scale.setScalar(scale); groups[id].add(p);
+    const white = mat(id, '#f4f6f8', {roughness:.4}), tl = mat(id, tail, {roughness:.5}), gy = mat(id, '#9aa3ad');
+    const f = add(id, new T.CylinderGeometry(.13, .13, 2.0, 14), white, 0, .3, 0, p); f.rotation.x = Math.PI/2;
+    const n = add(id, new T.SphereGeometry(.13, 14, 10), white, 0, .3, 1.0, p); n.scale.z = 1.6;
+    const tc = add(id, new T.ConeGeometry(.13, .45, 14), white, 0, .34, -1.2, p); tc.rotation.x = -Math.PI/2;
+    add(id, box(2.2, .035, .42), white, 0, .24, .05, p);
+    add(id, box(.8, .03, .22), white, 0, .38, -1.18, p);
+    add(id, box(.03, .45, .32), tl, 0, .58, -1.18, p);
+    for (const s of [-.5, .5]){ const e = add(id, new T.CylinderGeometry(.06, .06, .28, 10), gy, s, .16, .15, p); e.rotation.x = Math.PI/2; }
+    return p;
+  };
+  const gaPlane = (id, x, z, heading, col) => {     // tiny high-wing single
+    const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = heading; groups[id].add(p);
+    const w = mat(id, '#f4f6f8', {roughness:.4}), c = mat(id, col);
+    add(id, box(.16, .16, .75), w, 0, .16, 0, p);
+    add(id, box(.95, .025, .17), w, 0, .26, .06, p);
+    add(id, box(.36, .02, .1), w, 0, .2, -.34, p);
+    add(id, box(.02, .16, .12), c, 0, .27, -.34, p);
+    add(id, box(.17, .03, .78), c, 0, .12, 0, p);
+  };
+  const leadIn = (id, x, z0, z1) => { add(id, box(.04, .005, z1-z0), mat(id, '#f2c230', {roughness:.6}), x, .03, (z0+z1)/2); add(id, box(.5, .005, .05), mat(id, '#f2c230'), x, .03, z1); };
+
+  // ---------- AIRCRAFT STANDS: contact stands at the terminal, remote stands on the ramp, cargo stands, GA parking
+  const tails = ['#d0524a', '#2f6e9e', '#4fae5c', '#f2c230', '#9b7fd1', '#e8743b'];
+  [-11, -8.5, -6, -3.8].forEach((x, i) => { leadIn('stands', x, -0.6, 5.1); airliner('stands', x, 3.75, 0, tails[i]); });
+  [-11.6, -8.6, -5.6].forEach((x, i) => { airliner('stands', x, 0.75, 0, tails[i + 3], .95); });
+  [3.6, 6.3, 9.0].forEach((x, i) => { leadIn('stands', x, -0.6, 3.9); airliner('stands', x, 2.3, 0, ['#ffa94d', '#5a6272', '#ffa94d'][i]); });
+  [-1.9, -1.0, -0.1, 0.8].forEach((x, i) => gaPlane('ga', x, 3.9, 0, ['#2f6e9e', '#c9302c', '#2f6e9e', '#4fae5c'][i]));
+
+  // ---------- TERMINAL (jet bridges) + GA TERMINAL + AIRLINE SERVICE
+  const tWall = mat('terminal', '#d8d4cc'), tGl = mat('terminal', '#5d8fb8', {roughness:.15, metalness:.4}), tRoof = mat('terminal', '#8d939b');
+  slab('terminal', tWall, -12.4, -3.0, 5.4, 7.4, 1.3, 1.3);
+  add('terminal', box(9.3, .8, .02), tGl, -7.7, .78, 5.39); add('terminal', box(9.3, .8, .02), tGl, -7.7, .78, 7.41);
+  slab('terminal', tRoof, -12.7, -2.7, 5.2, 7.6, 1.42, .12);
+  slab('terminal', tWall, -9.2, -6.2, 5.9, 6.9, 1.85, .45);
+  const jb = mat('terminal', '#c9ced6', {metalness:.3});
+  for (const x of [-11, -8.5, -6, -3.8]){
+    add('terminal', box(.25, .25, .75), jb, x - .45, .45, 5.0);
+    add('terminal', new T.CylinderGeometry(.04,.04,.35,8), jb, x - .45, .17, 4.75);
+  }
+  const gaW = mat('ga', '#e9e4da'), gaR = mat('ga', '#4f6b8a');
+  slab('ga', gaW, -2.6, 0.9, 5.6, 6.8, .62, .62); slab('ga', gaR, -2.75, 1.05, 5.5, 6.9, .7, .08);
+  add('ga', box(3.2, .3, .02), mat('ga', '#5d8fb8', {roughness:.15, metalness:.4}), -.85, .38, 5.59);
+  const alW = mat('airline', '#e4e7ee'), alG = mat('airline', '#3e6f9e', {roughness:.15, metalness:.5});
+  slab('airline', alW, 4.3, 6.5, 8.9, 10.3, .95, .95);
+  for (const y of [.25, .55, .85]) add('airline', box(2.22, .14, 1.42), alG, 5.4, y, 9.6);
+
+  // ---------- CONTROL TOWER with rotating beacon and radar
+  const tc = mat('tower', '#d9d6cf'), tg = mat('tower', '#4f86b5', {roughness:.1, metalness:.5}), td = mat('tower', '#3a4250');
+  add('tower', box(1.4, .5, 1.0), tc, 2.2, .25, 7.1);
+  add('tower', new T.CylinderGeometry(.28, .38, 3.4, 16), tc, 2.2, 1.9, 6.6);
+  add('tower', new T.CylinderGeometry(.55, .45, .18, 8), td, 2.2, 3.68, 6.6);
+  add('tower', new T.CylinderGeometry(.76, .55, .55, 8), tg, 2.2, 4.04, 6.6);
+  add('tower', new T.CylinderGeometry(.82, .82, .09, 8), td, 2.2, 4.36, 6.6);
+  add('tower', new T.CylinderGeometry(.018, .018, .7, 6), td, 2.2, 4.75, 6.6);
+  add('tower', new T.CylinderGeometry(.05, .06, .2, 8), td, 2.65, 4.505, 6.6);
+  const radar = new T.Group(); radar.position.set(2.65, 4.68, 6.6); groups.tower.add(radar);
+  add('tower', box(.6, .18, .04), td, 0, 0, 0, radar);
+
+  // ---------- HANGARS + MAINTENANCE
+  const hW = mat('hangars', '#c9ced6'), hR = mat('hangars', '#9aa3ad', {metalness:.35, roughness:.5}), hD = mat('hangars', '#6b7480', {metalness:.3});
+  for (const zc of [0.6, 3.0]){
+    add('hangars', box(2.8, 1.0, 2.1), hW, -16.4, .5, zc);
+    const r = add('hangars', new T.CylinderGeometry(1.05, 1.05, 2.8, 24, 1, false, 0, Math.PI), hR, -16.4, 1.0, zc);
+    r.rotation.z = Math.PI/2; r.scale.set(.5, 1, 1);
+    for (let k = 0; k < 4; k++) add('hangars', box(.04, .9, .5), hD, -14.98, .46, zc - .78 + k*.52);
+  }
+  airliner('hangars', -14.2, 3.0, Math.PI/2, '#c0c6ce', .7);
+  const mW = mat('maint', '#bfb6a5'), mR = mat('maint', '#7d6f5a');
+  slab('maint', mW, -18.0, -14.8, 4.5, 6.0, .6, .6);
+  for (let k = 0; k < 5; k++){ const s = add('maint', box(.64, .05, 1.5), mR, -17.68 + k*.64, .72, 5.25); s.rotation.z = .35; }
+
+  // ---------- FREIGHT terminal with ULD containers and trucks
+  const fW = mat('freight', '#d6c7a8'), fD = mat('freight', '#7a6a4c');
+  slab('freight', fW, 4.3, 10.2, 5.6, 7.3, .95, .95);
+  for (let k = 0; k < 6; k++) add('freight', box(.6, .55, .03), fD, 4.9 + k*.95, .3, 5.58);
+  for (let k = 0; k < 8; k++) add('freight', box(.28, .22, .28), mat('freight', k % 2 ? '#c0c6ce' : '#9aa3ad', {metalness:.4}), 4.8 + k*.62, .12, 4.9);
+  for (const x of [5.5, 8.4]){ add('freight', box(.9, .35, .3), mat('freight', '#e8e8e8'), x, .2, 7.75); add('freight', box(.25, .3, .3), mat('freight', '#2f6e9e'), x + .58, .17, 7.75); }
+
+  // ---------- FUEL DEPOT
+  const fu = mat('fuel', '#eef0f2', {metalness:.3, roughness:.4}), berm = mat('fuel', '#8a8f72');
+  slab('fuel', berm, 11.6, 14.9, 5.9, 8.5, .12, .12);
+  for (const [x, z] of [[12.5, 7.2], [14.0, 7.2]]){ add('fuel', new T.CylinderGeometry(.6, .6, .8, 24), fu, x, .52, z); add('fuel', new T.CylinderGeometry(.62, .62, .04, 24), mat('fuel', '#c9302c'), x, .93, z); }
+  add('fuel', box(.6, .25, .25), mat('fuel', '#ffd166'), 9.9, .15, 4.6);
+
+  // ---------- FIRE STATION with crash tenders
+  const fsW = mat('fire', '#b9544b'), fsR = mat('fire', '#5a2a26'), fsD = mat('fire', '#e23b3b');
+  slab('fire', fsW, 11.3, 13.8, 0.1, 1.4, .62, .62); slab('fire', fsR, 11.2, 13.9, 0.0, 1.5, .68, .06);
+  for (let k = 0; k < 3; k++) add('fire', box(.6, .45, .03), fsD, 11.8 + k*.75, .23, 0.08);
+  for (const x of [11.8, 12.55]) add('fire', box(.36, .26, .62), mat('fire', '#ff2a2a', {roughness:.4}), x, .15, -0.45);
+
+  // ---------- HELICOPTER STAND with helicopter
+  const hp = mat('heli', '#a3a7ac'), hpY = mat('heli', '#ffe066'), hpW = mat('heli', '#ffffff');
+  add('heli', new T.CylinderGeometry(.95, .95, .03, 40), hp, 12.8, .015, 3.4);
+  const ring = add('heli', new T.RingGeometry(.78, .84, 40), hpY, 12.8, .032, 3.4); ring.rotation.x = -Math.PI/2;
+  add('heli', box(.08, .006, .5), hpW, 12.62, .033, 3.4); add('heli', box(.08, .006, .5), hpW, 12.98, .033, 3.4); add('heli', box(.36, .006, .08), hpW, 12.8, .033, 3.4);
+  const heli = new T.Group(); heli.position.set(13.9, 0, 3.4); heli.rotation.y = -Math.PI/2; groups.heli.add(heli);
+  const hb = mat('heli', '#d64545', {roughness:.4});
+  add('heli', new T.SphereGeometry(.2, 14, 10), hb, 0, .25, .05, heli).scale.set(1, .9, 1.4);
+  add('heli', box(.05, .05, .6), hb, 0, .28, -.45, heli);
+  add('heli', box(.02, .14, .08), hb, 0, .34, -.74, heli);
+  const rotor = add('heli', box(1.1, .01, .05), mat('heli', '#333840'), 0, .48, .05, heli);
+  add('heli', box(.02, .04, .6), mat('heli', '#333840'), -.12, .05, .05, heli); add('heli', box(.02, .04, .6), mat('heli', '#333840'), .12, .05, .05, heli);
+
+  // ---------- LANDSIDE: roads, parking, parking deck, railway station, bus stop, taxi stands
+  const road = new T.MeshStandardMaterial({color:'#4b5058', roughness:.95});
+  const rd = (x0, x1, z0, z1) => add(null, box(x1-x0, .02, z1-z0), road, (x0+x1)/2, .01, (z0+z1)/2);
+  rd(-22, 16, 7.9, 8.6); rd(-13, 5, 10.75, 11.25); rd(-13, -12.4, 8.6, 10.75); rd(3.75, 4.2, 8.6, 10.75);
+  const carC = ['#d0524a','#e8e8e8','#2f6e9e','#333840','#f2c230','#9aa3ad','#4fae5c'];
+  const pkM = mat('parking', '#5a5f66', {roughness:.95}), pkL = mat('parking', '#e8e8e8');
+  slab('parking', pkM, -19, -13.4, 8.9, 11.2, .02, .02);
+  for (let x = -18.8; x <= -13.6; x += .45) for (const z of [9.45, 10.65]) add('parking', box(.025, .004, .6), pkL, x, .024, z);
+  for (let i = 0; i < 20; i++){ const x = -18.58 + (i % 11)*.45, z = i < 11 ? 9.45 : 10.65; if ((i*7) % 5 === 0) continue; add('parking', box(.22, .14, .42), mat('parking', carC[i % carC.length], {roughness:.4}), x, .09, z); }
+  const dk = mat('deck', '#bfc3c8'), dkC = mat('deck', '#8d939b');
+  for (let l = 0; l < 4; l++) slab('deck', dk, -1.6, 3.6, 8.9, 10.5, .06 + l*.42, .06);
+  for (const x of [-1.5, 0.5, 2.5, 3.5]) for (const z of [9.0, 10.4]) add('deck', box(.08, 1.26, .08), dkC, x, .63, z);
+  for (let i = 0; i < 18; i++){ const l = i % 3, x = -1.3 + (i*0.77 % 4.6); add('deck', box(.22, .13, .4), mat('deck', carC[i % carC.length], {roughness:.4}), x, .48 + l*.42 - .42 + .02, 9.3 + (i % 2)*.8); }
+  const stW = mat('rail', '#c8b8a6'), stR = mat('rail', '#6f4e4e'), ballast = mat('rail', '#7a7268'), railM = mat('rail', '#3a3d42', {metalness:.6});
+  slab('rail', stW, -11.2, -4.8, 11.5, 12.6, .7, .7); slab('rail', stR, -11.4, -4.6, 11.4, 12.7, .78, .08);
+  slab('rail', ballast, -26, 26, 12.85, 13.75, .04, .04);
+  for (const z of [13.12, 13.48]) add('rail', box(52, .03, .04), railM, 0, .055, z);
+  slab('rail', mat('rail', '#a7a29a'), -11, -5, 12.6, 12.9, .1, .1);
+  for (let k = 0; k < 3; k++){ add('rail', box(1.9, .36, .34), mat('rail', k === 0 ? '#c9302c' : '#e8e8e8', {roughness:.4}), -9.8 + k*2.0, .25, 13.3); add('rail', box(1.6, .1, .345), mat('rail', '#2c4a6e'), -9.8 + k*2.0, .3, 13.3); }
+  const bsM = mat('bus', '#7d8590'), bsG = mat('bus', '#9cc7e8', {roughness:.1, metalness:.3, transparent:true, opacity:.7});
+  add('bus', box(.9, .03, .35), bsM, -3.6, .42, 11.6); add('bus', box(.9, .38, .02), bsG, -3.6, .22, 11.76);
+  add('bus', box(.03, .4, .3), bsM, -4.03, .21, 11.6); add('bus', box(.03, .4, .3), bsM, -3.17, .21, 11.6);
+  add('bus', box(1.4, .36, .34), mat('bus', '#f6c177', {roughness:.4}), -4.3, .2, 11.0); add('bus', box(1.3, .1, .345), mat('bus', '#2c4a6e'), -4.3, .27, 11.0);
+  const tx = mat('taxi', '#ffe14d', {roughness:.4});
+  add('taxi', box(2.4, .004, .4), mat('taxi', '#f2c230'), -1.2, .024, 11.0);
+  for (let k = 0; k < 4; k++) add('taxi', box(.42, .14, .22), tx, -2.1 + k*.6, .09, 11.0);
+  add('taxi', box(.3, .3, .03), mat('taxi', '#2a2f38'), -2.55, .3, 11.32);
+
+  return {root, groups, mats, radar, rotor, flashers};
+}
+
+function animateAirport(A, t, dt, reduce){
+  if (reduce) return;
+  A.radar.rotation.y += dt * 1.6;
+  A.rotor.rotation.y += dt * 2.0;
+  const step = Math.floor(t * 12) % 12;                 // approach "rabbit": one flash runs toward each threshold
+  for (const f of A.flashers){ f.m.emissiveIntensity = (8 - f.i) === step ? 3 : 0; }
+}
+
+
+const VIEWS = {            // camera position, look-at target
+  hero:   [[9.5, 3.4, 10.0], [0, -1.3, 0]],
+  three:  [[7.6, 4.2, 8.2],  [0, -0.2, 0]],
+  side:   [[0.6, 1.4, 11.5], [0, -0.1, 0]],
+  wing:   [[4.0, 12.5, 11.0],[0.4, 0.5, 0]],
+  tail:   [[-9.0, 3.0, 6.5], [-3.4, 0.6, 0]],
+  nose:   [[8.0, 1.6, 4.8],  [2.6, 0, 0]],
+  gear:   [[5.5, -0.5, 8.0], [1.2, -1.0, 0]],
+  explode:[[11.0, 5.2, 12.0],[0, -1.5, 0]],
+  'ap-hero':     [[22, 24, 30],   [0, -3.5, 1.5]],
+  'ap-runway': [[-25, 7, -2],  [-11, 0, -8.5]],
+  'ap-markings': [[-24.5, 3.6, -8.4],[-14.5, 0, -8]],
+  'ap-lights': [[-31, 7.5, 1.5],[-18.5, 0, -8.4]],
+  'ap-taxiways': [[-4, 7, 1.5],   [-8, 0, -5.2]],
+  'ap-hst':      [[8, 6, -0.5],   [4, 0, -6]],
+  'ap-deice':    [[-15.5, 4.5, -0.5],[-19.2, 0, -5]],
+  'ap-apron': [[-2, 20, -14],[-2, 0, 2]],
+  'ap-terminal': [[4, 10, 22],[-3.5, 0.6, 7]],
+  'ap-tower': [[11, 6, 17],  [2.2, 2.4, 6.6]],
+  'ap-hangars': [[-10, 9, 1.5], [-16.2, 0.5, 2.8]],
+  'ap-freight': [[15.5, 6.5, 0.5],[10.5, 0.4, 6.8]],
+  'ap-fire':     [[17, 5, -3.5],  [12.8, 0.3, 1.8]],
+  'ap-landside': [[0, 14, 25],[-5.5, 0, 10.6]],
+  'cs-hero':     [[9, 4.2, 10],   [0, -0.9, 0]],
+  'cs-ail':      [[-10, 7, 6.5], [0, 0.4, 1.4]],
+  'cs-elev': [[-8.5, 2.6, 4.5], [-3.7, -0.25, 0]],
+  'cs-rud': [[-7.5, 1.8, 5.2],[-3.9, 0.35, 0]],
+  'cs-flap':     [[-6, 4.8, 8],   [0.3, 0.7, 2]],
+  'cs-slat':     [[7.5, 3.4, 8.5],[1, 0.7, 2.2]],
+  'cs-spoil':    [[4.5, 9.5, 11.5],    [0.2, 0.8, 1.6]],
+  'cs-trim': [[-6.6, 1.3, 3.3],[-4.05, -0.25, 0.55]],
+  'cs-sum':      [[10.5, 5, 11.5], [0, -0.3, 0]],
+};
+
+const deck = new Reveal({width:1280, height:720, margin:0.06, hash:false, controls:true, progress:true, slideNumber:'c/t',
+  transition:'fade', backgroundTransition:'none', center:false, plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : []});
+deck.initialize();
+
+let renderer = null;
+try { if (typeof THREE !== 'undefined' && THREE.OrbitControls) renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), antialias:true, alpha:true}); } catch(e) { renderer = null; }
+if (!renderer){ document.getElementById('err').style.display = 'block'; }
+else {
+  const T = THREE;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(34, 1, 0.1, 200);
+  camera.position.set(...VIEWS.hero[0]);
+  const hemi = new T.HemisphereLight('#dbe9ff', '#1b2a3a', 0.85); scene.add(hemi);
+  const sun = new T.DirectionalLight('#ffffff', 1.05); sun.position.set(6, 12, 7); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left:-9,right:9,top:9,bottom:-9,near:1,far:40}); sun.shadow.bias = -0.0005;
+  scene.add(sun);
+  const rim = new T.DirectionalLight('#7fb6ff', 0.35); rim.position.set(-8, 4, -6); scene.add(rim);
+  const ground = new T.Mesh(new T.CircleGeometry(9, 64), new T.ShadowMaterial({opacity:.35}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -1.52; ground.receiveShadow = true; scene.add(ground);
+  const ring = new T.Mesh(new T.RingGeometry(7.2, 7.26, 96), new T.MeshBasicMaterial({color:'#5d8fbf', transparent:true, opacity:.35}));
+  ring.rotation.x = -Math.PI/2; ring.position.y = -1.51; scene.add(ring);
+
+  const plane = buildPlane(T); scene.add(plane.root);
+  const airport = buildAirport(T, renderer.capabilities.getMaxAnisotropy()); scene.add(airport.root); airport.root.visible = false;
+  const tagLayer = document.getElementById('aptags');
+  const GCOL = Object.fromEntries(AGROUPS.map(g => [g.id, g.color]));
+  tagLayer.innerHTML = ATAGS.map(p => `<div class="aptag"><i style="background:${GCOL[p.group]}"></i>${p.name}</div>`).join('');
+  const apTags = [...tagLayer.children];
+  let sceneName = 'plane', focusAp = null, tagsOn = new Set();
+  const afade = {}, afadeGoal = {};
+  for (const p of AGROUPS){ afade[p.id] = 1; afadeGoal[p.id] = 1; }
+  const setShadow = big => {
+    const c = sun.shadow.camera, s = big ? 28 : 9;
+    Object.assign(c, {left:-s, right:s, top:s, bottom:-s, far: big ? 110 : 40}); c.updateProjectionMatrix();
+    sun.position.set(...(big ? [16, 34, 14] : [6, 12, 7]));
+  };
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.minDistance = 5; controls.maxDistance = 28; controls.target.set(...VIEWS.hero[1]);
+  controls.enableKeys = false; controls.autoRotateSpeed = 0.8;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // per-slide state
+  let focusCS = null, focusSet = null, anim = 'none';
+  const CSCOL = {"ailerons": "#ff5d73", "elevator": "#4fc3ff", "rudder": "#ffb347", "flaps": "#7ee081", "trim": "#e879f9"}, CSPARENT = {ailerons:'wing', flaps:'wing', elevator:'empennage', rudder:'empennage', trim:'empennage'};
+  const sfade = {}; for (const k in CSCOL) sfade[k] = 1;
+  let explode = 0, offsetK = 0, offsetGoal = 0, fade = {};
+  for (const p of PARTS) fade[p.id] = 1;
+  let fadeGoal = Object.assign({}, fade), tween = null;
+  const apply = slide => {
+    const d = slide.dataset;
+    sceneName = d.scene || (d.hide === '1' ? 'none' : 'plane');
+    const isPlane = sceneName === 'plane', isAp = sceneName === 'airport';
+    plane.root.visible = isPlane; ground.visible = isPlane; ring.visible = isPlane; airport.root.visible = isAp;
+    controls.enabled = sceneName !== 'none'; controls.maxDistance = isAp ? 70 : 28;
+    renderer.domElement.style.visibility = sceneName === 'none' ? 'hidden' : 'visible';
+    tagLayer.style.display = isAp ? '' : 'none';
+    setShadow(isAp); hemi.intensity = isAp ? 0.5 : 0.85; sun.intensity = isAp ? 0.95 : 1.05;
+    focusAp = d.apart ? new Set(d.apart.split(' ')) : null;
+    tagsOn = new Set((d.tags || '').split(' ').filter(Boolean));
+    const keepAp = new Set((d.keep || '').split(' ').filter(Boolean));
+    for (const p of AGROUPS) afadeGoal[p.id] = (!focusAp || focusAp.has(p.id) || keepAp.has(p.id)) ? 1 : 0.2;
+    for (const p of PARTS) fadeGoal[p.id] = (!d.part || d.part === p.id) ? 1 : 0.12;
+    explode = +d.explode || 0;
+    focusCS = d.cs || null; anim = d.anim || 'none'; focusSet = focusCS && focusCS !== 'all' ? new Set(focusCS.split(' ')) : null;
+    if (focusCS && focusCS !== 'all') for (const p of PARTS) fadeGoal[p.id] = 0.18;
+    plane.ghosts.slat.visible = d.ghost === 'slat'; plane.ghosts.spoiler.visible = d.ghost === 'spoiler';
+    offsetGoal = +d.offset || 0;
+    controls.autoRotate = d.rotate === '1' && !reduce;
+    const v = VIEWS[d.view] || VIEWS.three;
+    tween = {from: camera.position.clone(), to: new T.Vector3(...v[0]), tf: controls.target.clone(), tt: new T.Vector3(...v[1]), t0: performance.now()};
+  };
+  deck.on('ready', e => apply(e.currentSlide));
+  deck.on('slidechanged', e => apply(e.currentSlide));
+
+  const setFade = (id, a) => {
+    const dim = a < 0.99;
+    for (const m of plane.mats[id]){ m.transparent = dim; m.opacity = a; m.depthWrite = !dim; }
+    plane.groups[id].traverse(o => { if (o.isMesh) o.castShadow = a > 0.5; });
+  };
+
+  const size = () => {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+  };
+  addEventListener('resize', size); size();
+
+  const v3 = new T.Vector3();
+  let last = performance.now();
+  const loop = now => {
+    const dt = Math.min(0.05, (now-last)/1000); last = now;
+    if (tween){
+      const k = Math.min(1, (now - tween.t0)/(reduce ? 1 : 1100)), e = k<.5 ? 4*k*k*k : 1-(-2*k+2)**3/2;
+      camera.position.lerpVectors(tween.from, tween.to, e); controls.target.lerpVectors(tween.tf, tween.tt, e);
+      if (k === 1) tween = null;
+    }
+    for (const p of PARTS){
+      const g = plane.groups[p.id], tgt = p.explode.map(n => n*explode);
+      g.position.x += (tgt[0]-g.position.x)*0.08; g.position.y += (tgt[1]-g.position.y)*0.08; g.position.z += (tgt[2]-g.position.z)*0.08;
+      const a = fade[p.id] + (fadeGoal[p.id] - fade[p.id]) * 0.12;
+      if (Math.abs(a - fade[p.id]) > 0.001 || a < 0.99){ fade[p.id] = Math.abs(a - fadeGoal[p.id]) < 0.002 ? fadeGoal[p.id] : a; setFade(p.id, fade[p.id]); }
+    }
+    if (sceneName === 'airport'){
+      const pulse = 0.2 + 0.14*Math.sin(now/1000*3.2);
+      for (const p of AGROUPS){
+        const a = afade[p.id] + (afadeGoal[p.id] - afade[p.id]) * 0.12;
+        afade[p.id] = Math.abs(a - afadeGoal[p.id]) < 0.002 ? afadeGoal[p.id] : a;
+        const dim = afade[p.id] < 0.99, glow = !!focusAp && focusAp.has(p.id);
+        for (const m of airport.mats[p.id]){
+          m.transparent = dim; m.opacity = afade[p.id]; m.depthWrite = !dim;
+          if (!m.userData.keep){ if (glow) m.emissive.set(p.color).multiplyScalar(pulse); else m.emissive.setRGB(0,0,0); }
+        }
+      }
+      animateAirport(airport, now/1000, dt, reduce);
+    }
+    // control surfaces: deflection, fade, glow
+    {
+      const s = now/1000, deg = Math.PI/180, tgt = {ailerons:0, elevator:0, rudder:0, flaps:0, trim:0};
+      const all = anim === 'all';
+      if (anim === 'ail' || all) tgt.ailerons = 20*deg*Math.sin(s*1.6);
+      if (anim === 'elev' || all) tgt.elevator = 22*deg*Math.sin(s*1.3 + (all ? 1 : 0));
+      if (anim === 'rud' || all) tgt.rudder = 22*deg*Math.sin(s*1.1 + (all ? 2 : 0));
+      if (anim === 'flap' || all){ const steps = [0,10,20,30,30,20,10,0]; tgt.flaps = steps[Math.floor(s/1.3) % steps.length]*deg; }
+      if (anim === 'trim'){ const w = Math.sin(s*0.9); tgt.trim = -24*deg*w; tgt.elevator = 9*deg*w; }
+      if (reduce) for (const k in tgt) tgt[k] = k === 'flaps' && (anim === 'flap' || all) ? 20*deg : 0;
+      const pulse = 0.25 + 0.2*Math.sin(s*3.2);
+      for (const k in plane.surf){
+        const S = plane.surf[k];
+        for (const p of S.pivots){
+          p.userData.cur += (tgt[k] - p.userData.cur) * 0.12;
+          const a = p.userData.cur * (k === 'ailerons' ? p.userData.side : 1);
+          if (k === 'rudder') p.rotation.y = a;
+          else if (k === 'flaps'){ p.rotation.z = a; }
+          else p.rotation.z = -a;
+        }
+        const goal = (focusSet) ? (focusSet.has(k) ? 1 : 0.18) : fadeGoal[CSPARENT[k]];
+        sfade[k] += (goal - sfade[k]) * 0.12; if (Math.abs(goal - sfade[k]) < 0.002) sfade[k] = goal;
+        const dim = sfade[k] < 0.99, glow = focusCS === 'all' || (focusSet && focusSet.has(k));
+        for (const m of S.mats){ if (!m.userData.base) m.userData.base = m.color.clone(); m.transparent = dim; m.opacity = sfade[k]; m.depthWrite = !dim; if (glow){ m.color.set(CSCOL[k]); m.emissive.set(CSCOL[k]).multiplyScalar(pulse*0.6); } else { m.color.copy(m.userData.base); m.emissive.setRGB(0,0,0); } }
+      }
+    }
+    // shift the model right on text slides so the text column stays clear
+    offsetK += (offsetGoal - offsetK) * 0.08;
+    const w = innerWidth, h = innerHeight;
+    camera.setViewOffset(w, h, -w * 0.2 * offsetK, 0, w, h);
+    if (!reduce) plane.prop.rotation.x += dt * 22;
+    controls.update();
+    renderer.render(scene, camera);
+    if (sceneName === 'airport'){
+      ATAGS.forEach((p, i) => {
+        const el = apTags[i], show = tagsOn.has(p.id);
+        v3.set(...p.anchor).project(camera);
+        el.style.opacity = show && v3.z < 1 ? 1 : 0;
+        el.style.transform = `translate(${(v3.x*0.5+0.5)*innerWidth}px, ${(-v3.y*0.5+0.5)*innerHeight}px) translate(-50%, calc(-100% - 26px))`;
+      });
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
