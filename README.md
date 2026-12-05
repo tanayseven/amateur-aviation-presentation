@@ -20,8 +20,11 @@ Open `index.html` through any local web server, for example:
 
     python3 -m http.server 8000
 
-then visit http://localhost:8000. Reveal.js 5.1.0 and three.js r128 are in `lib/`, so no internet is needed
+then visit http://localhost:8000 (slide numbers show in the URL, e.g. `#/28`). Reveal.js 5.1.0 and three.js r128 are in `lib/`, so no internet is needed
 (only the Barlow web font loads from Google Fonts; it falls back to a system font offline).
 
 ## Keys
 Arrow keys: change slide · S: speaker notes · F: fullscreen · Esc: overview · drag: orbit the 3D model
+
+## Files
+`index.html` holds the slides, the 3D airplane and the 3D airport. `cockpit.js` builds the 3D Cessna 172 instrument panel and the small flight model that animates its dials.

@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
 .small{font-size:20px;color:#9fbad6!important}
 .reveal .controls{color:#f3c94b}
 .reveal .progress{color:#f3c94b;height:4px}
-.reveal .slide-number{background:rgba(6,16,28,.6);font:600 16px Barlow,sans-serif;border-radius:6px;right:12px;bottom:12px}
+.reveal .slide-number{background:rgba(6,16,28,.6);font:600 16px Barlow,sans-serif;border-radius:6px;right:12px;top:12px;bottom:auto}
 .hint{position:fixed;left:18px;bottom:14px;font:500 14px Barlow,sans-serif;color:#9fbad6;opacity:.8;pointer-events:none;z-index:5}
 .eng-k{position:absolute;left:0;top:6px}
 .card{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:1140px;background:#fff;border-radius:22px;padding:14px 20px 6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -70,14 +70,10 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
 .sum th{text-align:left;color:#9fbad6;font-weight:600;font-size:18px;padding:6px 10px;border-bottom:1px solid #2c4562}
 .sum td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
 .sum td:first-child{color:#fff;font-weight:600}
-.ck-fig{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:440px;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
-.ck-fig.wide{width:660px}
-.ck-fig.stack{display:flex;flex-direction:column;align-items:center;gap:18px}
-.ck-fig.stack img{width:100%}
-.ck .box.wide{width:720px}
-.ck .box.wide~.ck-fig{width:420px}
-.ck-hero{width:640px;margin-top:10px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
-.reveal .ck .intro h1{margin:20px 0 6px}
+.reveal section[data-scene=cockpit] .box{background:rgba(7,21,36,.94);padding:26px 30px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.reveal section.center[data-scene=cockpit] .box{bottom:24px;width:980px;padding:18px 30px}
+.reveal section.center[data-scene=cockpit] h1{font-size:72px;margin-bottom:8px}
+.ck .box.wide{width:680px}
 .reveal .vs td,.reveal .vs th{font-size:21px!important;padding:6px 8px}
 .reveal .vs td:first-child{white-space:nowrap}
 .err{position:fixed;right:5vw;top:45%;color:#fff;font:500 18px Barlow,sans-serif;display:none;max-width:34ch}
@@ -336,27 +332,25 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
     <aside class="notes">Three primary controls, plus flaps and an elevator trim tab. No slats or spoilers on this aircraft.</aside>
   </section>
 
-  <section class="center ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
-    <div class="intro">
+  <section class="center ck" data-scene="cockpit" data-view="ck-hero" data-part="" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
       <h1>Inside the cockpit</h1>
       <p>The Cessna 172 panel: instruments, engine controls, switches, radios and autopilot</p>
-      <img class="ck-hero" src="cockpit/sixpack.svg" alt="The six primary flight instruments in two rows of three">
     </div>
     <aside class="notes">The flight instruments and controls of the Cessna 172. Figures are for the 172SP, the fuel-injected model with an autopilot. Based on the Aerofly FS C172 cockpit tutorial.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-panel" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Overview</p>
       <h2>The six-pack</h2>
       <p>Six flight instruments in two rows, read the same way in almost every light aircraft.</p>
       <ul><li><b>Top row:</b> airspeed, attitude, altimeter</li><li><b>Bottom row:</b> turn coordinator, heading, vertical speed</li><li>The <b>yoke</b> steers in the air; the <b>rudder pedals</b> steer on the ground</li></ul>
     </div>
-    <img class="ck-fig wide" src="cockpit/sixpack.svg" alt="Six-pack of flight instruments with labels">
     <aside class="notes">The attitude indicator sits in the middle of the top row because it is the instrument the pilot looks at most.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-asi" data-part="" data-rotate="0" data-explode="0" data-offset="1.25">
     <div class="box wide">
       <p class="kicker">Flight instrument · 1 of 6</p>
       <h2>Airspeed indicator</h2>
@@ -369,72 +363,65 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
         <tr><td>V<sub>NO</sub></td><td>Max structural cruise</td><td>129</td><td>Yellow arc starts</td></tr>
         <tr><td>V<sub>NE</sub></td><td>Never exceed</td><td>163</td><td>Red line</td></tr></table>
     </div>
-    <img class="ck-fig" src="cockpit/asi.svg" alt="Airspeed indicator with white, green and yellow arcs and a red line at 163 knots">
     <aside class="notes">Typical cruise is 90 to 120 knots, maneuvering speed is 105, and flaps up to 10 degrees are allowed to 110 knots. Airspeed alone does not prevent a stall: the wing stalls at too high an angle of attack.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-ai" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Flight instrument · 2 of 6</p>
       <h2>Attitude indicator</h2>
       <p>A vacuum-driven gyro shows the aircraft against an artificial horizon: blue sky, brown ground.</p>
-      <ul><li><b>Pitch:</b> lines every 5°, nose up above the horizon</li><li><b>Bank:</b> marks at 10°, 20°, 30°, 60° and 90°</li><li>Shown here: 5° nose up, 20° right bank</li></ul>
+      <ul><li><b>Pitch:</b> lines every 5°, nose up above the horizon</li><li><b>Bank:</b> marks at 10°, 20°, 30°, 60° and 90°</li><li>The card moves as the aircraft climbs, descends and turns</li></ul>
     </div>
-    <img class="ck-fig" src="cockpit/ai.svg" alt="Attitude indicator showing a climbing right turn">
     <aside class="notes">The yellow symbol is the aircraft; the horizon moves behind it. This is the one instrument that shows pitch and bank directly.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-alt" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Flight instrument · 3 of 6</p>
       <h2>Altimeter</h2>
       <p>Reads height from air pressure. Set local pressure in the window; standard is 1013 hPa (29.92 inHg).</p>
-      <ul><li><b>Long needle:</b> hundreds of feet</li><li><b>Short needle:</b> thousands of feet</li><li><b>Thin needle:</b> ten-thousands</li><li>Shown here: <b>3,820 ft</b></li></ul>
+      <ul><li><b>Long needle:</b> hundreds of feet</li><li><b>Short needle:</b> thousands of feet</li><li><b>Thin needle</b> with a triangle: ten-thousands</li><li>Here: about <b>3,800 ft</b>, rising and falling</li></ul>
     </div>
-    <img class="ck-fig" src="cockpit/alt.svg" alt="Altimeter reading 3,820 feet">
-    <aside class="notes">Local pressure comes from ATIS, AWOS or the tower. The short needle is between 3 and 4, the long needle on 8.2: 3,000 plus 820 feet.</aside>
+    <aside class="notes">Local pressure comes from ATIS, AWOS or the tower. Read the short needle for thousands, then the long one for hundreds: short needle past 3, long needle on 8.2 means 3,820 ft.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-tc" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Flight instrument · 4 of 6</p>
       <h2>Turn coordinator</h2>
       <p>Shows rate of turn and whether the turn is balanced.</p>
       <ul><li>Wingtip on the mark: <b>standard-rate turn</b>, 360° in 2 minutes</li><li>The <b>ball</b> shows slip or skid</li><li>Ball off centre: <b>step on the ball</b> with rudder</li></ul>
     </div>
-    <img class="ck-fig" src="cockpit/tc.svg" alt="Turn coordinator in a standard-rate left turn with the ball centred">
     <aside class="notes">A standard-rate turn takes 60 seconds for 180 degrees and 30 seconds for 90. It does not show bank or pitch; that is the attitude indicator above it.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-hdg" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Flight instrument · 5 of 6</p>
       <h2>Heading indicator</h2>
       <p>A gyro compass card. The card turns; the aircraft symbol stays pointing up.</p>
       <ul><li>Set it to the <b>runway heading</b> before take-off</li><li>Re-check it against the <b>magnetic compass</b> in flight</li><li>The orange <b>heading bug</b> marks a target for you or the autopilot</li></ul>
     </div>
-    <img class="ck-fig" src="cockpit/hdg.svg" alt="Heading indicator on 030 with the heading bug on 060">
     <aside class="notes">Gyros drift, so the heading indicator needs resetting every so often. The knob at the bottom right sets the bug.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-vsi" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Flight instrument · 6 of 6</p>
       <h2>Vertical speed</h2>
       <p>Climb or descent rate in hundreds of feet per minute. Needle on 0 means level.</p>
-      <ul><li>Shown here: <b>500 ft/min climb</b></li><li>3° approach rule: <b>speed ÷ 2</b> gives sink rate</li><li>70 kt → about <b>350 ft/min</b> down</li></ul>
+      <ul><li>Needle up: climbing; down: descending</li><li>3° approach rule: <b>speed ÷ 2</b> gives sink rate</li><li>70 kt → about <b>350 ft/min</b> down</li></ul>
     </div>
-    <img class="ck-fig" src="cockpit/vsi.svg" alt="Vertical speed indicator showing a 500 feet per minute climb">
     <aside class="notes">The rule of thumb is for still air; a headwind lowers ground speed and so the sink rate needed.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-eng" data-ckanim="engine" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Engine</p>
       <h2>Engine controls</h2>
       <ul><li><b>Tachometer:</b> red line at 2,700 RPM; keep above 1,000 on the ground</li><li><b>Throttle</b> (black): push in for power</li><li><b>Mixture</b> (red): push in for rich, pull to lean or stop the engine</li><li><b>Magnetos:</b> OFF, R, L, BOTH, START. Fly on BOTH</li></ul>
     </div>
-    <div class="ck-fig wide stack"><img src="cockpit/tach.svg" alt="Tachometer at 2,400 RPM with the red line at 2,700" style="width:240px"><img src="cockpit/engine.svg" alt="Throttle, mixture and magneto key set to BOTH"></div>
     <aside class="notes">A fixed-pitch two-blade propeller is bolted to the engine, so RPM shows power. Shut down by pulling the mixture first, then magnetos OFF. The two magnetos are independent, so one can fail and the engine keeps running.</aside>
   </section>
 
@@ -453,23 +440,21 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
     <aside class="notes">Re-trim after every change of speed or power. Unused fuel returns to the right tank only, so the left tank empties faster; select one tank briefly to even them out.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-sw" data-ckanim="switches" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Electrics</p>
       <h2>Switches and lights</h2>
       <ul><li><b>MASTER BAT / ALT:</b> battery and alternator</li><li><b>AVIONICS:</b> radios and autopilot</li><li><b>PITOT heat:</b> on in visible moisture below 10 °C</li><li><b>BCN</b> on before start; <b>STROBE</b> on when entering the runway</li></ul>
     </div>
-    <img class="ck-fig wide" src="cockpit/switches.svg" alt="Row of rocker switches for master, avionics, pitot heat and external lights">
     <aside class="notes">The beacon warns that the propeller may turn. Nav lights are red on the left wing, green on the right and white on the tail. Taxi lights are dimmer than landing lights.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-avn" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Avionics</p>
       <h2>Radios and autopilot</h2>
       <ul><li><b>COM / NAV:</b> dial standby, then swap to active</li><li><b>Transponder:</b> squawk code, <b>1200</b> or <b>7000</b> for VFR</li><li><b>Autopilot:</b> HDG, NAV, APR, ALT, plus vertical speed</li><li>Disconnects past 60° bank or 45° pitch</li></ul>
     </div>
-    <img class="ck-fig wide" src="cockpit/autopilot.svg" alt="Autopilot panel in heading and altitude hold, and transponder set to 1200">
     <aside class="notes">NAV1 and NAV2 receive VOR and ILS; DME gives distance and ADF gives bearing to a beacon. The autopilot also disconnects below 1.2 times stall speed and on the ground. APR follows both the localizer and the glide slope.</aside>
   </section>
 
@@ -616,6 +601,8 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
 <script src="lib/notes.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
+<script src="cockpit.js"></script>
+<script src="traffic.js"></script>
 <script>
 {
 const PARTS = [
@@ -922,14 +909,31 @@ function buildAirport(T, aniso){
     const m = new T.MeshStandardMaterial(Object.assign({color, roughness:.75, metalness:.05}, o));
     m.userData.keep = keep; if (id) mats[id].push(m); return m;
   };
+  // soft additive halo so every runway and taxiway light looks switched on
+  const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(cv); })();
+  const glowMats = {};
+  const glowFor = (id, m) => {
+    const k = id + m.emissive.getHexString();
+    if (!glowMats[k]){ const gm = new T.SpriteMaterial({map: glowTex, color: m.emissive, blending: T.AdditiveBlending, transparent: true, depthWrite: false});
+      gm.userData.keep = true; if (id) mats[id].push(gm); glowMats[k] = gm; }
+    return glowMats[k];
+  };
   const add = (id, geo, m, x, y, z, parent) => {
     const mesh = new T.Mesh(geo, m); mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true;
-    (parent || (id ? groups[id] : root)).add(mesh); return mesh;
+    const into = parent || (id ? groups[id] : root); into.add(mesh);
+    if ((geo === dot || geo === tdot) && m.userData.keep && m.emissive){
+      mesh.castShadow = false;
+      const halo = new T.Sprite(glowFor(id, m)); halo.scale.setScalar(geo === dot ? .26 : .18); halo.position.set(x, y, z); into.add(halo);
+    }
+    return mesh;
   };
   const box = (w, h, d) => new T.BoxGeometry(w, h, d);
   const slab = (id, m, x0, x1, z0, z1, y, h) => add(id, box(x1-x0, h, z1-z0), m, (x0+x1)/2, y - h/2, (z0+z1)/2);
-  const dot = new T.SphereGeometry(0.045, 8, 6);
-  const light = (id, color, i=1.3) => mat(id, color, {emissive: color, emissiveIntensity: i, roughness:.3}, true);
+  const dot = new T.SphereGeometry(0.045, 16, 12);
+  const tdot = new T.SphereGeometry(0.026, 14, 10);           // taxiway lights are smaller than runway lights
+  const light = (id, color, i=1.6) => mat(id, color, {emissive: color, emissiveIntensity: i, roughness:.3}, true);
   const canvasTex = (w, h, draw) => {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h);
     const t = new T.CanvasTexture(cv); t.anisotropy = aniso || 1; return t;
@@ -1013,30 +1017,98 @@ function buildAirport(T, aniso){
   // ---------- TAXIWAYS: parallel A, inner B, links, edge markings, lights
   const tw = mat('taxiways', '#4a4f57'), yl = mat('taxiways', '#f2c230', {roughness:.6});
   const bl = light('taxiways', '#3d7bff'), gc = light('taxiways', '#38e070');
-  const twyX = (x0, x1, z, withEdge) => {
+  // Junctions: pavement fillets fill the corners, yellow edge lines and centrelines follow quarter-circle curves.
+  const HW = .4, EO = .37, FIL = .9;   // half width, edge-line offset, fillet radius
+  const twF = mat('taxiways', '#4a4f57', {side: T.DoubleSide});
+  const line = (pts, w = .045, y = .032) => {
+    for (let i = 0; i < pts.length - 1; i++){
+      const [x0, z0] = pts[i], [x1, z1] = pts[i+1], len = Math.hypot(x1-x0, z1-z0);
+      const s = add('taxiways', box(len + .012, .004, w), yl, (x0+x1)/2, y, (z0+z1)/2);
+      s.rotation.y = -Math.atan2(z1-z0, x1-x0); s.castShadow = false;
+    }
+  };
+  // quarter circle centred (cx, cz): starts at (cx, cz - dir*r) heading -s in x, ends at (cx - s*r, cz) heading dir in z
+  const quarter = (cx, cz, r, s, dir, n = 20) => Array.from({length: n + 1}, (_, i) => {
+    const t = i/n*Math.PI/2; return [cx - s*r*Math.sin(t), cz - dir*r*Math.cos(t)];
+  });
+  const fillet = pts => {
+    const sh = new T.Shape(); sh.moveTo(pts[0][0], -pts[0][1]); for (const p of pts.slice(1)) sh.lineTo(p[0], -p[1]);
+    const m = new T.Mesh(new T.ShapeGeometry(sh), twF); m.rotation.x = -Math.PI/2; m.position.y = .0298; m.receiveShadow = true; groups.taxiways.add(m);
+  };
+  // a link taxiway at x meets a wider pavement whose centreline is zMain and whose edge is zEdge; the link lies on side dir
+  const TRC = 1.1;                                   // centreline turn radius between taxiways
+  const junction = (x, zMain, zEdge, dir, lead = [-1, 1], sides = [-1, 1]) => {
+    for (const s of sides){
+      const cx = x + s*(HW + FIL), cz = zEdge + dir*FIL;
+      fillet([[x + s*HW, zEdge], ...quarter(cx, cz, FIL, s, dir)]);
+      line(quarter(cx, cz, FIL + (HW - EO), s, dir), .025, .033);
+      quarter(cx, cz, FIL - .04, s, dir, 4).slice(1, 4).forEach(([lx, lz]) => add('taxiways', tdot, bl, lx, .046, lz));   // blue edge lights round the curve
+    }
+    const onRunway = zMain === RZ, rc = onRunway ? RW/2 : TRC;
+    for (const s of lead){
+      line(quarter(x + s*rc, zMain + dir*rc, rc, s, dir), .045, onRunway ? .049 : .033);
+      const n = Math.round(Math.PI/2*rc/.3);                        // green centre lights follow the curve
+      quarter(x + s*rc, zMain + dir*rc, rc, s, dir, n).slice(0, n).forEach(([lx, lz]) => add('taxiways', tdot, gc, lx, onRunway ? .06 : .046, lz));
+    }
+  };
+  // L-shaped end of a taxiway (it ends where the link turns off): round the outer corner of pavement and edge line
+  const corner = (x, zMain, o, linkDir) => {
+    const arc = r => Array.from({length: 17}, (_, i) => { const a = i/16*Math.PI/2; return [x + o*r*Math.cos(a), zMain - linkDir*r*Math.sin(a)]; });
+    fillet([[x, zMain], ...arc(HW)]);
+    line(arc(EO), .025, .033);
+    const [lx, lz] = arc(.44)[8]; add('taxiways', tdot, bl, lx, .046, lz);
+  };
+  const twyX = (x0, x1, z, gaps, cl = [x0, x1]) => {   // gaps: [{x, dir}] junctions; cl: extent of the straight centreline
     add('taxiways', box(x1-x0, .03, .8), tw, (x0+x1)/2, .015, z);
-    add('taxiways', box(x1-x0, .004, .045), yl, (x0+x1)/2, .032, z);
-    if (withEdge) for (const e of [-.37, .37]) add('taxiways', box(x1-x0, .004, .025), yl, (x0+x1)/2, .032, z + e);
-    for (let x = x0 + .4; x < x1; x += 1.5) for (const e of [-.44, .44]) add('taxiways', dot, bl, x, .06, z + e);
+    add('taxiways', box(cl[1]-cl[0], .004, .045), yl, (cl[0]+cl[1])/2, .032, z);
+    for (const side of [-1, 1]){
+      const cuts = gaps.filter(g => g.dir === side).map(g => [g.x - HW - FIL, g.x + HW + FIL]).sort((a, b) => a[0] - b[0]);
+      let a = x0;
+      for (const [c0, c1] of [...cuts, [x1, x1]]){ if (c0 > a) line([[a, z + side*EO], [c0, z + side*EO]], .025); a = Math.max(a, c1); }
+      for (let x = x0 + .4; x < x1; x += 1.5){ if (!cuts.some(([c0, c1]) => x > c0 - .1 && x < c1 + .1)) add('taxiways', tdot, bl, x, .046, z + side*.44); }
+    }
   };
-  const twyZ = (x, z0, z1) => {
+  // a link along z from z0 to z1; end0/end1: 'T' (fillets both sides), {L: o} (taxiway ends here, outer side o) or null
+  const twyZ = (x, z0, z1, end0, end1) => {
+    const trim1 = end1 && end1.L ? TRC : 0;
     add('taxiways', box(.8, .03, z1-z0), tw, x, .015, (z0+z1)/2);
-    add('taxiways', box(.045, .004, z1-z0), yl, x, .032, (z0+z1)/2);
-    for (let z = z0 + .15; z < z1; z += .3) add('taxiways', dot, gc, x, .055, z);
+    add('taxiways', box(.045, .004, z1-z0-trim1), yl, x, .032, (z0+z1-trim1)/2);
+    const e0 = z0 + (end0 ? FIL + (z0 === RZ + RW/2 ? 0 : HW) : 0);
+    for (const e of [-EO, EO]){
+      const e1 = end1 && end1.L === Math.sign(e) ? z1 : z1 - (end1 ? FIL + HW : 0);
+      if (e1 > e0) line([[x + e, e0], [x + e, e1]], .025);
+      for (let z = e0 + .25; z < e1 - .1; z += .5) add('taxiways', tdot, bl, x + Math.sign(e)*.44, .046, z);
+    }
+    for (let z = z0 + .15; z < z1 - trim1; z += .3) add('taxiways', tdot, gc, x, .046, z);
   };
-  twyX(-18.4, 17.4, -5, true);           // taxiway A
-  twyX(-15.4, 15.4, -2.2, true);         // taxiway B
-  for (const x of [-17, -6, 17]) twyZ(x, -7.2, -5);
-  for (const x of [-15, -1, 15]) twyZ(x, -5, -2.2);
-  for (const x of [-9, 4]) twyZ(x, -2.2, -0.8);
-  twyZ(12.2, -2.2, -0.1);                // fire station link
+  const A = -5, B = -2.2, RE = RZ + RW/2;          // taxiway centrelines, runway edge on the taxiway side
+  const toRunway = [-17, -6, 17], AB = [-15, -1, 15], toApron = [-9, 4];
+  twyX(-18.4, 17, A, [...toRunway.map(x => ({x, dir: -1})), ...AB.map(x => ({x, dir: 1}))], [-18.4, 17 - TRC]);
+  twyX(-15, 15, B, [...AB.map(x => ({x, dir: -1})), ...toApron.map(x => ({x, dir: 1})), {x: 12.2, dir: 1}], [-15 + TRC, 15 - TRC]);
+  twyZ(-17, RE, A, 'T', 'T'); twyZ(-6, RE, A, 'T', 'T'); twyZ(17, RE, A, 'T', {L: 1});
+  twyZ(-15, A, B, 'T', {L: -1}); twyZ(-1, A, B, 'T', 'T'); twyZ(15, A, B, 'T', {L: 1});
+  for (const x of toApron) twyZ(x, B, -0.8, 'T', null);
+  twyZ(12.2, B, -0.1, 'T', null);                  // fire station link
+  // runway junctions: lead-on lines curve onto the runway centreline
+  junction(-17, RZ, RE, 1, [1]); junction(-6, RZ, RE, 1, [-1, 1]); junction(17, RZ, RE, 1, [-1]);
+  junction(-17, A, A - HW, -1); junction(-6, A, A - HW, -1); junction(17, A, A - HW, -1, [-1], [-1]); corner(17, A, 1, -1);
+  for (const x of AB) junction(x, A, A + HW, 1);
+  junction(-15, B, B - HW, -1, [1], [1]); corner(-15, B, -1, -1);
+  junction(-1, B, B - HW, -1);
+  junction(15, B, B - HW, -1, [-1], [-1]); corner(15, B, 1, -1);
+  for (const x of [...toApron, 12.2]) junction(x, B, B + HW, 1);
+  {                                       // high-speed exit: curve off the centreline into the exit
+    const P0 = [-2.6, RZ], P1 = [-1.0, RZ], P2 = [1.0, -7.25];
+    line(Array.from({length: 13}, (_, i) => { const t = i/12, u = 1 - t;
+      return [u*u*P0[0] + 2*u*t*P1[0] + t*t*P2[0], u*u*P0[1] + 2*u*t*P1[1] + t*t*P2[1]]; }), .045, .049);
+  }
 
   // ---------- HOLDING POSITIONS (solid lines on the holding side, dashed on the runway side) + stop bars
   const hy = mat('holding', '#ffd23f', {roughness:.5}), stopL = light('holding', '#ff3b3b', 1.6);
   for (const x of [-17, -6, 17]){
     for (const dz of [0, .06]) add('holding', box(.8, .006, .025), hy, x, .036, -6.45 - dz);
     for (const dz of [.16, .22]) for (let k = -3; k <= 3; k += 2) add('holding', box(.09, .006, .025), hy, x + k*.055, .036, -6.45 - dz);
-    for (let k = -3; k <= 3; k++) add('holding', dot, stopL, x + k*.11, .06, -6.3);
+    for (let k = -3; k <= 3; k++) add('holding', tdot, stopL, x + k*.11, .046, -6.3);
     const sign = add('holding', box(.28, .14, .03), mat('holding', '#c8202a'), x - .62, .14, -6.45);
     add('holding', new T.CylinderGeometry(.012,.012,.08,5), mat('holding', '#555'), x - .62, .04, -6.45);
   }
@@ -1047,7 +1119,7 @@ function buildAirport(T, aniso){
     const a = new T.Vector3(1.0, 0, -7.25), b = new T.Vector3(6.6, 0, -5.15), len = a.distanceTo(b), ang = -Math.atan2(b.z - a.z, b.x - a.x);
     const p = add('hst', box(len, .03, .8), hstM, (a.x+b.x)/2, .016, (a.z+b.z)/2); p.rotation.y = ang;
     const c = add('hst', box(len, .004, .045), hstY, (a.x+b.x)/2, .034, (a.z+b.z)/2); c.rotation.y = ang;
-    for (let t = .05; t < 1; t += .07){ const q = a.clone().lerp(b, t); add('hst', dot, hstG, q.x, .058, q.z); }
+    for (let t = .05; t < 1; t += .07){ const q = a.clone().lerp(b, t); add('hst', tdot, hstG, q.x, .046, q.z); }
   }
 
   // ---------- DE-ICING AREA with de-icing trucks
@@ -1068,7 +1140,7 @@ function buildAirport(T, aniso){
 
   // ---------- airliner / GA builders
   const airliner = (id, x, z, heading, tail, scale=1) => {
-    const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = heading; p.scale.setScalar(scale); groups[id].add(p);
+    const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = heading; p.scale.setScalar(scale); (groups[id] || root).add(p);
     const white = mat(id, '#f4f6f8', {roughness:.4}), tl = mat(id, tail, {roughness:.5}), gy = mat(id, '#9aa3ad');
     const f = add(id, new T.CylinderGeometry(.13, .13, 2.0, 14), white, 0, .3, 0, p); f.rotation.x = Math.PI/2;
     const n = add(id, new T.SphereGeometry(.13, 14, 10), white, 0, .3, 1.0, p); n.scale.z = 1.6;
@@ -1080,13 +1152,14 @@ function buildAirport(T, aniso){
     return p;
   };
   const gaPlane = (id, x, z, heading, col) => {     // tiny high-wing single
-    const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = heading; groups[id].add(p);
+    const p = new T.Group(); p.position.set(x, 0, z); p.rotation.y = heading; (groups[id] || root).add(p);
     const w = mat(id, '#f4f6f8', {roughness:.4}), c = mat(id, col);
     add(id, box(.16, .16, .75), w, 0, .16, 0, p);
     add(id, box(.95, .025, .17), w, 0, .26, .06, p);
     add(id, box(.36, .02, .1), w, 0, .2, -.34, p);
     add(id, box(.02, .16, .12), c, 0, .27, -.34, p);
     add(id, box(.17, .03, .78), c, 0, .12, 0, p);
+    return p;
   };
   const leadIn = (id, x, z0, z1) => { add(id, box(.04, .005, z1-z0), mat(id, '#f2c230', {roughness:.6}), x, .03, (z0+z1)/2); add(id, box(.5, .005, .05), mat(id, '#f2c230'), x, .03, z1); };
 
@@ -1094,8 +1167,11 @@ function buildAirport(T, aniso){
   const tails = ['#d0524a', '#2f6e9e', '#4fae5c', '#f2c230', '#9b7fd1', '#e8743b'];
   [-11, -8.5, -6, -3.8].forEach((x, i) => { leadIn('stands', x, -0.6, 5.1); airliner('stands', x, 3.75, 0, tails[i]); });
   [-11.6, -8.6, -5.6].forEach((x, i) => { airliner('stands', x, 0.75, 0, tails[i + 3], .95); });
-  [3.6, 6.3, 9.0].forEach((x, i) => { leadIn('stands', x, -0.6, 3.9); airliner('stands', x, 2.3, 0, ['#ffa94d', '#5a6272', '#ffa94d'][i]); });
-  [-1.9, -1.0, -0.1, 0.8].forEach((x, i) => gaPlane('ga', x, 3.9, 0, ['#2f6e9e', '#c9302c', '#2f6e9e', '#4fae5c'][i]));
+  [3.6, 6.3, 9.0].forEach((x, i) => { leadIn('stands', x, -0.6, 3.9); if (i) airliner('stands', x, 2.3, 0, ['#ffa94d', '#5a6272', '#ffa94d'][i]); });   // 3.6 is left free for the moving airliner
+  [-1.9, -1.0, -0.1].forEach((x, i) => gaPlane('ga', x, 3.9, 0, ['#2f6e9e', '#c9302c', '#2f6e9e'][i]));               // 0.8 belongs to the moving light aircraft
+
+  // ---------- TRAFFIC (never dimmed): see traffic.js
+  const traffic = typeof buildTraffic === 'function' ? buildTraffic(T, {airliner: airliner(null, 0, 0, 0, '#ffa94d'), ga: gaPlane(null, 0, 0, 0, '#4fae5c')}) : null;
 
   // ---------- TERMINAL (jet bridges) + GA TERMINAL + AIRLINE SERVICE
   const tWall = mat('terminal', '#d8d4cc'), tGl = mat('terminal', '#5d8fb8', {roughness:.15, metalness:.4}), tRoof = mat('terminal', '#8d939b');
@@ -1169,7 +1245,14 @@ function buildAirport(T, aniso){
   add('heli', new T.SphereGeometry(.2, 14, 10), hb, 0, .25, .05, heli).scale.set(1, .9, 1.4);
   add('heli', box(.05, .05, .6), hb, 0, .28, -.45, heli);
   add('heli', box(.02, .14, .08), hb, 0, .34, -.74, heli);
-  const rotor = add('heli', box(1.1, .01, .05), mat('heli', '#333840'), 0, .48, .05, heli);
+  const rm = mat('heli', '#333840');
+  add('heli', new T.CylinderGeometry(.018, .022, .14, 8), rm, 0, .41, .05, heli);        // rotor mast
+  const rotor = new T.Group(); rotor.position.set(0, .48, .05); heli.add(rotor);            // 3-blade main rotor
+  add('heli', new T.CylinderGeometry(.04, .04, .03, 12), rm, 0, 0, 0, rotor);              // hub
+  for (let k = 0; k < 3; k++){
+    const arm = new T.Group(); arm.rotation.y = k * 2*Math.PI/3; rotor.add(arm);
+    add('heli', box(.55, .008, .045), rm, .3, 0, 0, arm);
+  }
   add('heli', box(.02, .04, .6), mat('heli', '#333840'), -.12, .05, .05, heli); add('heli', box(.02, .04, .6), mat('heli', '#333840'), .12, .05, .05, heli);
 
   // ---------- LANDSIDE: roads, parking, parking deck, railway station, bus stop, taxi stands
@@ -1200,13 +1283,14 @@ function buildAirport(T, aniso){
   for (let k = 0; k < 4; k++) add('taxi', box(.42, .14, .22), tx, -2.1 + k*.6, .09, 11.0);
   add('taxi', box(.3, .3, .03), mat('taxi', '#2a2f38'), -2.55, .3, 11.32);
 
-  return {root, groups, mats, radar, rotor, flashers};
+  return {root, groups, mats, radar, rotor, flashers, traffic};
 }
 
 function animateAirport(A, t, dt, reduce){
+  if (A.traffic) A.traffic.update(reduce ? 30 : t, reduce ? 0 : dt);
   if (reduce) return;
   A.radar.rotation.y += dt * 1.6;
-  A.rotor.rotation.y += dt * 2.0;
+  A.rotor.rotation.y += dt * 9.0;
   const step = Math.floor(t * 12) % 12;                 // approach "rabbit": one flash runs toward each threshold
   for (const f of A.flashers){ f.m.emissiveIntensity = (8 - f.i) === step ? 3 : 0; }
 }
@@ -1246,7 +1330,7 @@ const VIEWS = {            // camera position, look-at target
   'cs-sum':      [[10.5, 5, 11.5], [0, -0.3, 0]],
 };
 
-const deck = new Reveal({width:1280, height:720, margin:0.06, hash:false, controls:true, progress:true, slideNumber:'c/t',
+const deck = new Reveal({width:1280, height:720, margin:0.06, hash:true, hashOneBasedIndex:true, respondToHashChanges:true, controls:true, progress:true, slideNumber:'c/t',
   transition:'fade', backgroundTransition:'none', center:false, plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : []});
 deck.initialize();
 
@@ -1272,6 +1356,8 @@ else {
 
   const plane = buildPlane(T); scene.add(plane.root);
   const airport = buildAirport(T, renderer.capabilities.getMaxAnisotropy()); scene.add(airport.root); airport.root.visible = false;
+  const cockpit = buildCockpit(T, renderer.capabilities.getMaxAnisotropy()); scene.add(cockpit.root); cockpit.root.visible = false;
+  let ckMode = '';
   const tagLayer = document.getElementById('aptags');
   const GCOL = Object.fromEntries(AGROUPS.map(g => [g.id, g.color]));
   tagLayer.innerHTML = ATAGS.map(p => `<div class="aptag"><i style="background:${GCOL[p.group]}"></i>${p.name}</div>`).join('');
@@ -1279,10 +1365,11 @@ else {
   let sceneName = 'plane', focusAp = null, tagsOn = new Set();
   const afade = {}, afadeGoal = {};
   for (const p of AGROUPS){ afade[p.id] = 1; afadeGoal[p.id] = 1; }
-  const setShadow = big => {
-    const c = sun.shadow.camera, s = big ? 28 : 9;
-    Object.assign(c, {left:-s, right:s, top:s, bottom:-s, far: big ? 110 : 40}); c.updateProjectionMatrix();
-    sun.position.set(...(big ? [16, 34, 14] : [6, 12, 7]));
+  const setShadow = mode => {
+    const c = sun.shadow.camera, s = mode === 'airport' ? 28 : mode === 'cockpit' ? 12 : 9;
+    Object.assign(c, {left:-s, right:s, top:s, bottom:-s, far: mode === 'airport' ? 110 : 40}); c.updateProjectionMatrix();
+    sun.position.set(...(mode === 'airport' ? [16, 34, 14] : mode === 'cockpit' ? [4, 9, 16] : [6, 12, 7]));
+    sun.target.position.set(mode === 'cockpit' ? 2 : 0, 0, 0); sun.target.updateMatrixWorld();
   };
   const controls = new T.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.minDistance = 5; controls.maxDistance = 28; controls.target.set(...VIEWS.hero[1]);
@@ -1299,12 +1386,13 @@ else {
   const apply = slide => {
     const d = slide.dataset;
     sceneName = d.scene || (d.hide === '1' ? 'none' : 'plane');
-    const isPlane = sceneName === 'plane', isAp = sceneName === 'airport';
-    plane.root.visible = isPlane; ground.visible = isPlane; ring.visible = isPlane; airport.root.visible = isAp;
-    controls.enabled = sceneName !== 'none'; controls.maxDistance = isAp ? 70 : 28;
+    const isPlane = sceneName === 'plane', isAp = sceneName === 'airport', isCk = sceneName === 'cockpit';
+    plane.root.visible = isPlane; ground.visible = isPlane; ring.visible = isPlane; airport.root.visible = isAp; cockpit.root.visible = isCk;
+    controls.enabled = sceneName !== 'none'; controls.maxDistance = isAp ? 70 : isCk ? 30 : 28; controls.minDistance = isCk ? 2.5 : 5;
+    ckMode = d.ckanim || '';
     renderer.domElement.style.visibility = sceneName === 'none' ? 'hidden' : 'visible';
     tagLayer.style.display = isAp ? '' : 'none';
-    setShadow(isAp); hemi.intensity = isAp ? 0.5 : 0.85; sun.intensity = isAp ? 0.95 : 1.05;
+    setShadow(sceneName); hemi.intensity = isAp ? 0.5 : isCk ? 0.7 : 0.85; sun.intensity = isAp ? 0.95 : isCk ? 0.9 : 1.05;
     focusAp = d.apart ? new Set(d.apart.split(' ')) : null;
     tagsOn = new Set((d.tags || '').split(' ').filter(Boolean));
     const keepAp = new Set((d.keep || '').split(' ').filter(Boolean));
@@ -1316,7 +1404,7 @@ else {
     plane.ghosts.slat.visible = d.ghost === 'slat'; plane.ghosts.spoiler.visible = d.ghost === 'spoiler';
     offsetGoal = +d.offset || 0;
     controls.autoRotate = d.rotate === '1' && !reduce;
-    const v = VIEWS[d.view] || VIEWS.three;
+    const v = VIEWS[d.view] || COCKPIT_VIEWS[d.view] || VIEWS.three;
     tween = {from: camera.position.clone(), to: new T.Vector3(...v[0]), tf: controls.target.clone(), tt: new T.Vector3(...v[1]), t0: performance.now()};
   };
   deck.on('ready', e => apply(e.currentSlide));
@@ -1362,6 +1450,7 @@ else {
       }
       animateAirport(airport, now/1000, dt, reduce);
     }
+    if (sceneName === 'cockpit') cockpit.update(now/1000, dt, ckMode, reduce);
     // control surfaces: deflection, fade, glow
     {
       const s = now/1000, deg = Math.PI/180, tgt = {ailerons:0, elevator:0, rudder:0, flaps:0, trim:0};
