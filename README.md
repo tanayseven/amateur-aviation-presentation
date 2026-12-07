@@ -13,7 +13,7 @@ Live at: https://tanay.tech/amateur-aviation-presentation/
 [![pages-build-deployment](https://github.com/tanayseven/amateur-aviation-presentation/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/tanayseven/amateur-aviation-presentation/actions/workflows/pages/pages-build-deployment)
 [![Last commit](https://img.shields.io/github/last-commit/tanayseven/amateur-aviation-presentation?style=flat)](https://github.com/tanayseven/amateur-aviation-presentation/commits/main)
 
-53 slides: title, aerospace engines, parts of an airplane (3D Cessna 172P), flight control surfaces, the Cessna 172 cockpit, parts of an airport (3D).
+78 slides: title, aerospace engines (3D cutaways), parts of an airplane (3D Cessna 172P), how a plane flies, flight control surfaces, the Cessna 172 cockpit (3D), parts of an airport (3D, with live traffic and a night view), and learning to fly: a flight start to finish, radio, weather, navigation, airspace and rules, performance, emergencies, human factors and the licence path.
 
 ## Run
 Open `index.html` through any local web server, for example:
@@ -27,4 +27,7 @@ then visit http://localhost:8000 (slide numbers show in the URL, e.g. `#/28`). R
 Arrow keys: change slide · S: speaker notes · F: fullscreen · Esc: overview · drag: orbit the 3D model
 
 ## Files
-`index.html` holds the slides, the 3D airplane and the 3D airport. `cockpit.js` builds the 3D Cessna 172 instrument panel and the small flight model that animates its dials.
+`index.html` holds the slides, the 3D airplane and the 3D airport. `cockpit.js` builds the 3D Cessna 172 instrument panel and the small flight model that animates its dials. `engines3d.js` builds the eight cutaway engine models. `traffic.js` moves the aircraft around the airport. `lessons.js` draws the animated diagrams on the learning-to-fly slides.
+
+## Credits
+Phonetic alphabet audio: “NATO Phonetic Alphabet reading” by valeatory, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NATO_Phonetic_Alphabet_reading.ogg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Cut into one clip per word in `audio/phonetic/` (see the LICENSE file there); the clips are shared under the same licence.

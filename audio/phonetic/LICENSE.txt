@@ -1,0 +1,11 @@
+Phonetic alphabet audio clips
+
+Source: "NATO Phonetic Alphabet reading" by valeatory, Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:NATO_Phonetic_Alphabet_reading.ogg
+
+Licence: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes: the recording was cut into one clip per word (Alfa to Zulu, Zero to Niner),
+converted to mono MP3 and given short fade-ins and fade-outs. These clips are shared
+under the same CC BY-SA 3.0 licence.
