@@ -330,6 +330,61 @@ LESSON_ANIMS.glide = (g, w, h, t) => {
   L.text(g, 'A Cessna 172 glides about 1.5 nautical miles for every 1,000 ft of height', 20, h - 18, 14, LC.muted, 'left', 500);
 };
 
+// ---------- PAPI: the pilot's view above, the light sectors seen from the side below
+LESSON_ANIMS.papi = (g, w, h, t) => {
+  const SET = [2.5, 2.83, 3.17, 3.5];                            // degrees, left to right; the light nearest the runway is set highest
+  const stops = [3, 3.34, 3.8, 3.34, 3, 2.66, 2.2, 2.66], per = 2.2, i = Math.floor(t/per), u = L.ease(L.clamp((t/per - i)*2.5 - 1.5, 0, 1));
+  const ang = stops[i % 8] + (stops[(i + 1) % 8] - stops[i % 8])*u, white = SET.filter(a => ang > a).length;
+  // the runway is drawn the same at every angle: only the lights and the side view show the height
+  const hy = 74, ry = 224, top = ry - 96, cx = w/2;
+  g.fillStyle = LC.sky; g.fillRect(0, 0, w, hy); g.fillStyle = LC.ground; g.fillRect(0, hy, w, 176);
+  g.fillStyle = '#3a3f47'; g.beginPath(); g.moveTo(cx - 74, ry); g.lineTo(cx + 74, ry); g.lineTo(cx + 24, top); g.lineTo(cx - 24, top); g.closePath(); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); L.line(g, cx, ry - 22, cx, top + 6, '#fff', 3, [12, 9]);
+  for (let k = -3; k <= 3; k++) if (k){ g.fillStyle = '#fff'; g.fillRect(cx + k*18 - 5, ry - 15, 10, 11); }
+  const py = ry - (ry - top)*.42;
+  SET.forEach((a, k) => { const x = cx - 212 + k*36, c = ang > a ? '#ffffff' : '#ff3b3b', r = g.createRadialGradient(x, py, 2, x, py, 24);
+    r.addColorStop(0, c); r.addColorStop(.35, ang > a ? 'rgba(255,255,255,.45)' : 'rgba(255,59,59,.5)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(x - 24, py - 24, 48, 48); g.fillStyle = c; g.beginPath(); g.arc(x, py, 8, 0, 7); g.fill(); });
+  L.text(g, 'PAPI', cx - 158, py + 34, 15, LC.white);
+  const [msg, col] = [['Too low: four red', LC.red], ['Slightly low: one white, three red', LC.orange], ['On the glide path: two white, two red', LC.green], ['Slightly high: three white, one red', LC.orange], ['Too high: four white', LC.red]][white];
+  g.fillStyle = '#0b1a2e'; g.fillRect(0, 250, w, 44); L.text(g, msg, cx, 273, 22, col, 'center', 700);
+  // side view: five sectors, angles exaggerated
+  const gx = w - 90, gy = h - 26, A = a => (a - 3)*9*Math.PI/180 + .2, R = 660;
+  const edges = [2.08, ...SET, 3.95], cols = ['rgba(255,59,59,.5)', 'rgba(255,140,90,.38)', 'rgba(126,224,129,.4)', 'rgba(255,210,170,.32)', 'rgba(255,255,255,.4)'];
+  g.save(); g.beginPath(); g.rect(0, 294, w, gy - 294); g.clip();
+  for (let k = 0; k < 5; k++){ g.fillStyle = cols[k]; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx - R*Math.cos(A(edges[k])), gy - R*Math.sin(A(edges[k]))); g.lineTo(gx - R*Math.cos(A(edges[k + 1])), gy - R*Math.sin(A(edges[k + 1]))); g.closePath(); g.fill(); }
+  L.line(g, gx, gy, gx - R*Math.cos(A(3)), gy - R*Math.sin(A(3)), LC.green, 2, [8, 6]); g.restore();
+  g.fillStyle = '#2e4a2c'; g.fillRect(0, gy, w, 26); g.fillStyle = '#5a616b'; g.fillRect(gx - 40, gy, 130, 6);
+  for (let k = 0; k < 4; k++){ g.fillStyle = '#e8eef5'; g.fillRect(gx - 12 + k*8, gy - 6, 6, 6); }
+  const D = 300; L.planeSide(g, gx - D*Math.cos(A(ang)), gy - D*Math.sin(A(ang)), -.08, 1.5, LC.yel);
+  L.text(g, `${ang.toFixed(1)}°`, gx - D*Math.cos(A(ang)) + 46, gy - D*Math.sin(A(ang)) - 14, 16, LC.yel);
+};
+
+// ---------- ILS glide slope: the radio beam from the side, and what the needle shows
+LESSON_ANIMS.glideslope = (g, w, h, t) => {
+  const gy = h - 46, gx = w - 120, SL = .27, k = (t % 16)/16, X0 = 46, len = gx - X0;
+  const beam = (a, b, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(gx, gy); g.lineTo(0, gy - gx*a); g.lineTo(0, gy - gx*b); g.closePath(); g.fill(); };
+  beam(SL, SL + .13, 'rgba(79,195,255,.28)'); beam(SL - .13, SL, 'rgba(255,179,71,.28)');
+  L.line(g, gx, gy, 0, gy - gx*SL, LC.green, 3, [10, 7]);
+  g.fillStyle = '#2e4a2c'; g.fillRect(0, gy, w, 46); g.fillStyle = '#5a616b'; g.fillRect(gx - 30, gy, 150, 8);
+  L.line(g, gx + 4, gy, gx + 4, gy - 30, LC.white, 4); for (const y of [12, 22]) L.line(g, gx - 5, gy - y, gx + 13, gy - y, LC.white, 3);
+  L.text(g, 'Glide slope antenna', gx + 22, gy - 46, 14, LC.white);
+  for (const [n, f] of [[1, .7], [2, .4], [3, .1]]){ const x = X0 + len*f, y = gy - (gx - x)*SL; L.line(g, x, gy, x, y, 'rgba(159,186,214,.45)', 1, [3, 4]);
+    L.text(g, `${n} NM`, x, gy + 16, 14, LC.muted); L.text(g, `about ${n*300} ft`, x, gy + 34, 14, LC.text); }
+  L.text(g, '90 Hz lobe', 62, gy - (gx - 62)*(SL + .065), 14, LC.blue); L.text(g, '150 Hz lobe', 66, gy - (gx - 66)*(SL - .075), 14, LC.orange);
+  // the aircraft drifts above the path, corrects, drifts below, then settles on it
+  const devAt = q => q < .85 ? Math.sin(q/.85*Math.PI*2)*(1 - q*.45) : 0;    // -1 to 1 = full needle deflection
+  const at = q => { const x = X0 + 30 + (len - 70)*q; return [x, gy - (gx - x)*(SL + .085*devAt(q))]; };
+  const [x, y] = at(k), [x2, y2] = at(Math.min(1, k + .01)), dev = devAt(k); L.planeSide(g, x, y - 4, -Math.atan2(y2 - y, Math.max(1, x2 - x))*.6, 1.5, LC.yel);
+  // instrument
+  const ix = w - 118, iy = 116, R = 92; g.fillStyle = '#121418'; g.beginPath(); g.arc(ix, iy, R, 0, 7); g.fill(); g.strokeStyle = '#555'; g.lineWidth = 6; g.stroke();
+  for (const d of [-2, -1, 1, 2]){ g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(ix, iy + d*28, 4, 0, 7); g.stroke(); }
+  L.line(g, ix - 14, iy, ix + 14, iy, LC.muted, 2); L.line(g, ix, iy - 70, ix, iy + 70, 'rgba(255,255,255,.35)', 2);
+  L.line(g, ix - 66, iy + dev*62, ix + 66, iy + dev*62, LC.yel, 5);
+  const [msg, col] = Math.abs(dev) < .15 ? ['On the glide slope', LC.green] : dev > 0 ? ['Too high: fly down', LC.orange] : ['Too low: fly up', LC.red];
+  L.text(g, msg, ix, iy + R + 24, 18, col, 'center', 700);
+};
+
 // ---------- DOM cycles: highlight one step at a time ("one") or fill up progressively ("fill")
 LESSON_ANIMS.cycle = (el, t) => {
   const steps = el.querySelectorAll('.step'), per = +(el.dataset.period || 1.5), mode = el.dataset.mode || 'one';

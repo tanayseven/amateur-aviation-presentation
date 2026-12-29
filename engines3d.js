@@ -1,4 +1,4 @@
-/* 3D cutaway models of eight aerospace engines for the engine slides.
+/* 3D cutaway models of nine aerospace engines for the engine slides.
    Each engine lies along the x axis (air enters on the left) with a quarter of its casing cut away so the inside shows.
    Rotors spin, combustion glows and flickers, and particles show the flow: blue while cold, orange once fuel has burned. */
 
@@ -109,11 +109,113 @@ function buildEngines(T){
   const lerp = (a, b, k) => a + (b - a)*Math.max(0, Math.min(1, k));
   const ramp = (x, x0, x1) => Math.max(0, Math.min(1, (x - x0)/(x1 - x0)));
 
-  // each builder returns {spools: [[group, rad/s]], flows, glows, plumes, tags: [[name, sub, x, y, z]]}
+  // each builder returns {spools: [[group, rad/s]], flows, glows, plumes, tags: [[name, sub, x, y, z, label lift in px (optional)]]}
   const make = (name, offsetX, build) => {
     const g = new T.Group(); g.position.x = offsetX; g.visible = false; root.add(g);
     engines[name] = Object.assign({group: g, spools: [], flows: [], glows: [], plumes: [], tags: []}, build(g));
   };
+
+  // ---------- PISTON: air-cooled horizontally opposed six, after the Continental O-470
+  // Built at 1 unit = 10 inches (bore 5 in, stroke 4 in), then scaled and tilted so both banks of cylinders show.
+  // Crank angle th runs 0-720 degrees per working cycle; cylinder n fires when th = FIRE[n].
+  make('piston', .3, g => {
+    const m = new T.Group(); g.add(m); m.scale.setScalar(1.28); m.position.set(3.1, .2, 0); m.rotation.set(.78, .42, 0);
+    const BORE = .25, R = .2, ROD = .66, CROWN = .14, HEAD = 1.07, D = Math.PI/180;
+    const FIRE = {1: 0, 6: 120, 3: 240, 2: 360, 5: 480, 4: 600};              // firing order 1-6-3-2-5-4, cylinder 1 at the rear right
+    const caseM = M('#7f8c7a', {side: T.DoubleSide, metalness: .45}), finM = M('#59616b', {side: T.DoubleSide, metalness: .6}), headM = M('#b9c1c9', {side: T.DoubleSide, metalness: .5});
+    const cutM = M('#c23b3b', {side: T.DoubleSide, metalness: .15, roughness: .6}), steelM = M('#dfe5ea', {metalness: .75, roughness: .25}), goldM = M('#d1a54a', {metalness: .7, roughness: .3});
+    const blackM = M('#23272e', {metalness: .3, roughness: .6}), pipeM = M('#a8775a', {metalness: .6}), inM = M('#c9d0d6', {metalness: .5});
+    // part of a surface of revolution about x with an opening at the top, and red faces where the metal is cut
+    const open = (pts, mat, parent, half) => {
+      const a = Math.PI*1.5 + half, len = Math.PI*2 - 2*half, o = mesh(new T.LatheGeometry(pts.map(([x, r]) => new T.Vector2(r, x)), 48, a, len), mat, parent); o.rotation.z = -Math.PI/2;
+      const sh = new T.Shape(pts.map(([x, r]) => new T.Vector2(x, r))), sg = new T.ShapeGeometry(sh);
+      for (const ph of [a, a + len]) mesh(sg, cutM, parent).rotation.x = ph + Math.PI/2;
+      return o;
+    };
+    const tube = (pts, r, mat) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), 40, r, 12), mat, m);
+    const cyl = (r, len, mat, parent, x, y, z, axis) => { const o = mesh(new T.CylinderGeometry(r, r, len, 24), mat, parent, x, y, z); if (axis === 'x') o.rotation.z = Math.PI/2; if (axis === 'z') o.rotation.x = Math.PI/2; return o; };
+
+    // crankcase, open at the top, with main bearing webs; sump, carburettor and accessories
+    open([[-1.32, .16], [-1.28, .34], [-1.12, .44], [1.2, .44], [1.24, .4], [1.24, .34], [1.14, .38], [-1.08, .38], [-1.2, .3], [-1.24, .16]], caseM, m, 1.35);
+    for (const x of [-1.05, -.45, .27, 1.1]) mesh(new T.CylinderGeometry(.38, .38, .05, 32, 1, false, 0, Math.PI), caseM, m, x, 0, 0).rotation.z = -Math.PI/2;
+    mesh(box(1.9, .34, .56), caseM, m, .1, -.56, 0); mesh(box(1.5, .08, .46), blackM, m, .1, -.76, 0);
+    mesh(box(.3, .26, .3), goldM, m, .1, -.92, 0); cyl(.13, .12, blackM, m, .1, -1.1, 0);                     // carburettor below the sump
+    mesh(box(.22, .74, .74), caseM, m, 1.36, -.06, 0);
+    for (const z of [.2, -.2]){ cyl(.13, .34, blackM, m, 1.62, .17, z, 'x'); mesh(box(.12, .2, .22), blackM, m, 1.84, .17, z);
+      for (let i = 0; i < 3; i++) cyl(.022, .1, goldM, m, 1.93, .1 + i*.07, z, 'x'); }                       // two magnetos
+    cyl(.11, .4, steelM, m, 1.64, -.22, .2, 'x'); cyl(.12, .3, goldM, m, 1.6, -.22, -.2, 'x');               // starter, oil filter
+
+    // crankshaft turning about x; the propeller bolts to its flange
+    const crank = new T.Group(); m.add(crank);
+    const X = n => 1.0 - (n - 1)*.38, side = n => n % 2 ? -1 : 1;                                           // odd cylinders on the right (-z), even on the left
+    cyl(.07, .36, steelM, crank, -1.4, 0, 0, 'x'); cyl(.24, .05, steelM, crank, -1.6, 0, 0, 'x'); cyl(.07, .3, steelM, crank, 1.2, 0, 0, 'x');
+    for (let i = 0; i < 6; i++) cyl(.025, .07, darkM, crank, -1.63, .17*Math.cos(i*Math.PI/3), .17*Math.sin(i*Math.PI/3), 'x');
+    // three-blade propeller, turning with the crankshaft; the real blades are about twice as long
+    const prop = new T.Group(); prop.position.x = -1.74; crank.add(prop);
+    const bladeM = M('#b4bec8', {side: T.DoubleSide, metalness: .35, roughness: .4}), tipM = M('#f3c94b', {side: T.DoubleSide, roughness: .5}), {loftRings} = airframeKit(T, x => x);
+    const section = (r, c, th, pitch) => Array.from({length: 18}, (_, k) => { const a = k/18*Math.PI*2, u = c/2*Math.cos(a), v = th/2*Math.sin(a); return [u*Math.sin(pitch) + v*Math.cos(pitch), r, u*Math.cos(pitch) - v*Math.sin(pitch)]; });
+    const BL = [[.12, .14, .13, .95], [.3, .17, .11, .85], [.55, .3, .08, .72], [.95, .36, .06, .55], [1.4, .33, .045, .42], [1.8, .28, .035, .33]], TIP = [[1.8, .28, .035, .33], [1.98, .22, .028, .3], [2.08, .09, .018, .29]];
+    for (let i = 0; i < 3; i++){ const b = new T.Group(); b.rotation.x = i*Math.PI*2/3; prop.add(b);
+      mesh(loftRings(BL.map(q => section(...q))), bladeM, b); mesh(loftRings(TIP.map(q => section(...q))), tipM, b); }
+    cyl(.2, .22, steelM, prop, 0, 0, 0, 'x');
+    mesh(new T.LatheGeometry([[0, .42], [.07, .39], [.15, .27], [.21, .1], [.235, -.08]].map(q => new T.Vector2(...q)), 32), M('#e9edf1', {side: T.DoubleSide, metalness: .3, roughness: .35}), prop, -.02, 0, 0).rotation.z = Math.PI/2;   // spinner
+    const pinAt = n => [-side(n)*R*Math.sin(FIRE[n]*D), side(n)*R*Math.cos(FIRE[n]*D)];
+    for (let n = 1; n <= 6; n++){
+      const [y, z] = pinAt(n), x = X(n); cyl(.062, .2, steelM, crank, x, y, z, 'x');
+      for (const dx of [-.12, .12]){ const w = mesh(box(.05, R + .2, .17), steelM, crank, x + dx, y/2, z/2); w.rotation.x = Math.atan2(z, y); }
+    }
+    for (const x of [-1.05, -.45, .27]) cyl(.08, .16, steelM, crank, x, 0, 0, 'x');
+
+    // six cylinders; inside each group +x points outward from the crankshaft
+    const units = [];
+    const finned = (x0, x1, n, r0, r1) => { const p = []; for (let i = 0; i < n; i++){ const a = x0 + (x1 - x0)*i/n, w = (x1 - x0)/n; p.push([a, r0], [a + w*.5, r0], [a + w*.5, r1], [a + w*.8, r1], [a + w*.8, r0]); } return p; };
+    for (let n = 1; n <= 6; n++){
+      const s = side(n), c = new T.Group(); c.position.x = X(n); c.rotation.y = -s*Math.PI/2; m.add(c);
+      open([[.4, .28], [.42, .33], [.46, .33], ...finned(.47, 1.0, 9, .285, .345), [1.0, .285], [1.0, BORE], [.4, BORE]], finM, c, .95);           // steel barrel
+      open([[1.0, BORE], [1.0, .3], ...finned(1.01, 1.42, 6, .3, .355), [1.44, .3], [1.44, .05], [HEAD + .06, .05], [HEAD + .04, .18], [HEAD, BORE]], headM, c, .95);   // aluminium head
+      const piston = new T.Group(); c.add(piston);
+      cyl(BORE - .008, .2, steelM, piston, CROWN - .1, 0, 0, 'x'); for (const dx of [.03, .06, .09]) cyl(BORE - .003, .012, blackM, piston, CROWN - dx, 0, 0, 'x');
+      const rod = new T.Group(); m.add(rod); mesh(box(.055, ROD, .09), goldM, rod, 0, ROD/2, 0); cyl(.095, .08, goldM, rod, 0, 0, 0, 'x'); cyl(.06, .08, goldM, rod, 0, ROD, 0, 'x');
+      const gasM = new T.MeshBasicMaterial({color: '#4fc3ff', transparent: true, opacity: .5, depthWrite: false}), gas = new T.Mesh(new T.CylinderGeometry(BORE - .012, BORE - .012, 1, 28), gasM); gas.rotation.z = Math.PI/2; c.add(gas);
+      const valves = [-1, 1].map(k => { const v = new T.Group(); v.position.z = k*.115; c.add(v); cyl(.09, .02, k < 0 ? inM : pipeM, v, HEAD + .005, .02, 0, 'x'); cyl(.018, .5, steelM, v, HEAD + .25, .02, 0, 'x');
+        const sp = cyl(.045, .14, goldM, v, 1.5, .02, 0, 'x'); sp.material = goldM; return v; });
+      for (const k of [-1, 1]){ mesh(box(.1, .2, .17), blackM, c, 1.62, -.06, k*.115); cyl(.028, 1.06, steelM, c, .98, -.36, k*.09, 'x'); }       // rocker covers, pushrod tubes
+      for (const y of [.3, -.36]) cyl(.03, .16, y > 0 ? steelM : goldM, c, HEAD + .1, y, 0);                                                  // two spark plugs
+      units.push({n, s, piston, rod, gas, gasM, valves});
+      tube([[X(n) - .1*s, -.3, s*1.25], [X(n) - .1*s, -.5, s*1.15], [.1 + (X(n) - .1)*.55, -.56, s*.6], [.1 + (X(n) - .1)*.5, -.56, s*.25]], .055, inM);   // intake pipe from the sump
+      tube([[X(n) + .1*s, -.3, s*1.32], [X(n) + .1*s, -.5, s*1.4], [X(n) + .1*s + .12, -.62, s*1.42]], .055, pipeM);
+    }
+    for (const s of [1, -1]) tube([[-1.05, -.62, s*1.42], [0, -.63, s*1.42], [1.2, -.63, s*1.42], [1.75, -.7, s*1.3]], .075, pipeM);          // exhaust collectors
+    const pl = smoke(m, 1.75, .11, 1.3, 26); pl.position.set(1.78, -.7, 1.3);
+
+    // propeller slipstream: drawn in ahead of the blades, pushed back between the cylinders, slightly warmer once it has cooled them
+    const slip = flow(m, {x0: -3.1, x1: 3.6, n: 1500, size: .062, cold: '#7fd4ff', hotColor: '#ffb27a',
+      rIn: x => x < -1.75 ? .25 : lerp(.3, .55, ramp(x, -1.75, -1.2)),
+      rOut: x => x < -1.75 ? 2.15 : 2.0 - .06*(x + 1.75),
+      speed: x => x < -1.75 ? 1.5 : 2.4, hot: x => .7*ramp(x, -.6, 1.4), swirl: x => x > -1.75 ? -.7 : 0});
+
+    const CHARGE = new T.Color('#4fc3ff'), SQUEEZED = new T.Color('#2b6cff'), FIRED = new T.Color('#ff7a1a'), FLASH = new T.Color('#fff0b0'), SPENT = new T.Color('#8f979f');
+    let th = 40;                                         // slowed down greatly: about 25 rpm instead of 2,600
+    const turn = dt => {
+      th = (th + 150*dt) % 720; crank.rotation.x = -th*D;
+      for (const u of units){
+        const ph = ((th - FIRE[u.n]) % 720 + 720) % 720, a = ph*D, lat = R*Math.sin(a), pin = R*Math.cos(a) + Math.sqrt(ROD*ROD - lat*lat), top = pin + CROWN;
+        u.piston.position.x = pin; u.rod.position.set(X(u.n), u.s*lat, u.s*R*Math.cos(a)); u.rod.rotation.x = Math.atan2(u.s*(pin - R*Math.cos(a)), -u.s*lat);
+        u.gas.scale.y = Math.max(.01, HEAD - top); u.gas.position.x = (HEAD + top)/2;
+        const f = (ph % 180)/180, k = Math.floor(ph/180);   // 0 power, 1 exhaust, 2 intake, 3 compression
+        if (k === 0){ u.gasM.color.copy(FLASH).lerp(FIRED, Math.min(1, f*2.5)); u.gasM.opacity = .95 - .3*f; }
+        else if (k === 1){ u.gasM.color.copy(FIRED).lerp(SPENT, Math.min(1, f*2)); u.gasM.opacity = .6 - .25*f; }
+        else if (k === 2){ u.gasM.color.copy(CHARGE); u.gasM.opacity = .4; }
+        else { u.gasM.color.copy(CHARGE).lerp(SQUEEZED, f); u.gasM.opacity = .4 + .45*f; }
+        u.valves[0].position.x = k === 2 ? -.05*Math.sin(f*Math.PI) : 0; u.valves[1].position.x = k === 1 ? -.05*Math.sin(f*Math.PI) : 0;
+      }
+    };
+    turn(0); m.updateMatrix();
+    const at = (x, y, z) => { const v = new T.Vector3(x, y, z).applyMatrix4(m.matrix); return [v.x, v.y, v.z]; };
+    return {spools: [], flows: [turn, slip], glows: [], plumes: [pl],
+      tags: [['Propeller', 'bolted to the crankshaft', ...at(-1.9, .25, 0)], ['Cooling fins', '', ...at(X(5) - .15, .3, -1.35)], ['Crankshaft', '', ...at(.95, .12, 0)],
+             ['Piston', '', ...at(X(3), .2, -.75)], ['Valves', '', ...at(X(1), .05, -1.45)], ['Magnetos', 'two, for the spark plugs', ...at(1.75, .3, 0)], ['Slipstream', 'thrust, and cools the cylinders', ...at(2.7, 0, 1.0), 24]]};
+  });
 
   // ---------- TURBOJET
   make('turbojet', -.2, g => {
@@ -286,31 +388,35 @@ function buildEngines(T){
              ['Turbopump', '', 1.45, .3, 0], ['Combustion chamber', '', 2.0, .4, 0], ['Bell nozzle', '', 3.05, .65, 0]]};
   });
 
-  // ---------- GAS TURBINE (stationary power plant)
-  make('gasturbine', .75, g => {
-    g.scale.setScalar(.85);
-    mesh(box(8.4, .22, 2.0), darkM, g, -.8, -1.28, 0);
-    const gen = mesh(new T.CylinderGeometry(.78, .78, 1.7, 40), M('#5c7a6a', {metalness:.4}), g, -4.0); gen.rotation.z = Math.PI/2;
-    mesh(box(1.6, .4, 1.4), M('#4b6658'), g, -4.0, -.95, 0);
-    const rot = new T.Group(); g.add(rot);
-    shaft(rot, -3.15, 1.95, .12);
-    for (let i = 0; i < 4; i++){ const piv = new T.Group(); piv.rotation.x = i/4*Math.PI*2; rot.add(piv); mesh(box(.08, .12, .05), M('#f2c230'), piv, -2.85, .16, 0); }
-    lathe([[-2.55, 1.05], [-2.25, .88], [-1.9, .74]], casingM, g);
-    lathe([[-1.9, .74], [-.2, .6], [.05, .9], [1.1, .9], [1.3, .82], [2.0, .86], [3.0, 1.22]], casingM, g);
-    stages(rot, -1.85, -.25, 10, .25, .32, .72, .56, 26, bladeCold, .06);
-    stages(rot, 1.3, 1.85, 4, .32, .32, .76, .84, 30, bladeHot, .08, -.5);
-    const glows = [];
-    for (let i = 0; i < 8; i++){ const piv = new T.Group(); piv.rotation.x = i/8*Math.PI*2 + .2; g.add(piv);
-      const m = glowMat(); glows.push(m); const can = mesh(new T.CylinderGeometry(.1, .12, .75, 16), m, piv, .58, .62, 0); can.rotation.z = Math.PI/2 + .2; }
-    for (const y of [-1.1]) mesh(box(.2, .3, .3), darkM, g, -1.5, y, 0);
-    const pl = smoke(g, 3.0, .7, 1.5);
-    const fl = flow(g, {x0: -2.8, x1: 4.2, n: 600, smokeFrom: 3.0,
-      rIn: x => x < -1.9 ? .15 : x < 2.0 ? .3 : .3,
-      rOut: x => x < -1.9 ? lerp(1.0, .74, ramp(x, -2.6, -1.9)) : x < -.2 ? lerp(.72, .58, ramp(x, -1.9, -.2)) : x < 2.0 ? .8 : lerp(.85, 1.2, ramp(x, 2.0, 3.0)),
-      speed: x => x < 0 ? 1.8 : 1.5, hot: x => ramp(x, .1, .9) - .3*ramp(x, 1.4, 2.2)});
-    return {spools: [[rot, 9]], flows: [fl], glows, plumes: [pl],
-      tags: [['Generator', 'electric power out', -4.0, 1.0, 0], ['Air inlet plenum', '', -2.35, 1.15, 0], ['Multi-stage compressor', '', -1.1, .9, 0],
-             ['Can-annular combustors', '', .55, 1.15, 0], ['Turbine', 'powers compressor + generator', 1.55, 1.0, 0], ['Exhaust diffuser', 'to stack or heat recovery', 2.6, 1.3, 0]]};
+  // ---------- GAS TURBINE as an aircraft auxiliary power unit (APU): shaft power for a generator and an air pump, no thrust
+  make('gasturbine', .9, g => {
+    const gen = mesh(new T.CylinderGeometry(.5, .5, 1.1, 40), M('#5c7a6a', {metalness:.4}), g, -3.55, 0, 0); gen.rotation.z = Math.PI/2;
+    for (let i = 0; i < 6; i++) mesh(new T.CylinderGeometry(.515, .515, .04, 40), darkM, g, -3.95 + i*.16, 0, 0).rotation.z = Math.PI/2;
+    mesh(box(.5, 1.25, 1.1), M('#8c96a0'), g, -2.72, -.08, 0); mesh(box(.42, .3, .8), darkM, g, -2.72, -.82, 0);        // gearbox and oil sump
+    const rot = new T.Group(); g.add(rot); shaft(rot, -2.5, 1.55, .09);
+    // centrifugal compressor wheel: air enters along the shaft and is flung outward
+    const impeller = (x, R) => {
+      lathe([[x - .02, .1], [x + .12, .16], [x + .28, .3], [x + .4, R*.75], [x + .44, R], [x + .5, R], [x + .5, .1]], shaftM, rot, true);
+      const sh = new T.Shape([[0, .14], [0, R*.55], [.16, R*.62], [.3, R*.8], [.36, R], [.44, R], [.4, R*.75], [.28, .3], [.12, .16]].map(([a, r]) => new T.Vector2(x + a, r)));
+      const bg = new T.ExtrudeGeometry(sh, {depth: .018, bevelEnabled: false}); bg.translate(0, 0, -.009);
+      for (let i = 0; i < 16; i++) mesh(bg, bladeCold, rot).rotation.x = i/16*Math.PI*2;
+    };
+    impeller(-1.75, .72); impeller(-.65, .66);
+    lathe([[-2.45, .9], [-2.3, .98], [-2.1, .9], [-1.95, .5], [-1.65, .5], [-1.4, .78], [-1.3, 1.0], [-1.05, 1.0], [-1.0, .5], [-.6, .46], [-.32, .7], [-.2, .92], [1.0, .92], [1.15, .74], [1.6, .66], [2.9, .7]], casingM, g);
+    // bleed-air duct leaving the load compressor
+    const duct = new T.TubeGeometry(new T.CatmullRomCurve3([[-1.18, -.8, .3], [-1.18, -1.15, .5], [-.8, -1.42, .6], [0, -1.45, .6], [1.1, -1.45, .6]].map(p => new T.Vector3(...p))), 40, .17, 18); mesh(duct, M('#4f8fc0', {metalness:.5}), g);
+    stages(rot, 1.12, 1.4, 2, .26, .26, .56, .6, 24, bladeHot, .08, -.5);
+    const glow = combustor(g, 0, .95, .34, .74);
+    const pl = smoke(g, 2.9, .6, 1.5);
+    const fl = flow(g, {x0: -2.4, x1: 4.2, n: 520, smokeFrom: 2.9,
+      rIn: x => x < -1.7 ? .16 : x < -1.3 ? lerp(.16, .6, ramp(x, -1.7, -1.3)) : x < -.65 ? .16 : x < -.2 ? lerp(.16, .6, ramp(x, -.65, -.2)) : x < 1.0 ? .4 : .28,
+      rOut: x => x < -1.95 ? .85 : x < -1.65 ? .46 : x < -1.3 ? lerp(.46, .9, ramp(x, -1.65, -1.3)) : x < -1.0 ? .8 : x < -.6 ? .42 : x < -.2 ? lerp(.42, .85, ramp(x, -.6, -.2)) : x < 1.0 ? .85 : .6,
+      speed: x => x < 0 ? 1.7 : x < 1.4 ? 1.4 : 2, hot: x => ramp(x, 0, .8) - .35*ramp(x, 1.2, 1.6)});
+    const bleed = flow(g, {x0: 1.1, x1: 2.6, n: 120, rIn: () => 0, rOut: () => 0, planar: (x, f) => -1.45 + (f - .5)*(.24 + (x - 1.1)*.25), speed: () => 1.6, hot: () => 0});
+    return {spools: [[rot, 13]], flows: [fl, bleed], glows: [glow], plumes: [pl],
+      tags: [['Generator', 'electricity for the aircraft', -3.55, .55, 0], ['Gearbox', '', -2.72, .58, 0], ['Load compressor', '', -1.4, 1.02, 0],
+             ['Compressor', '', -.45, .75, 0], ['Combustion chamber', '', .5, .95, 0], ['Turbine', '', 1.3, .75, 0], ['Exhaust', 'little thrust', 2.7, .75, 0],
+             ['Bleed air', 'cabin air and engine starting', 1.7, -1.2, .6]]};
   });
 
   // ---------- WHERE EACH ENGINE IS USED: a small model below the engine, with its engine glowing
@@ -323,6 +429,17 @@ function buildEngines(T){
   const flameX = (e, r, len, x, y = 0, z = 0) => { const f = new T.Mesh(new T.ConeGeometry(r, len, 16, 1, true), exFlameM); f.rotation.z = Math.PI/2; f.position.set(x + len/2, y, z); e.add(f); f.userData.owner = building; flames.push(f); return f; };
   const flatShape = (pts, depth) => { const sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) sh.lineTo(q[0], q[1]); const g = new T.ExtrudeGeometry(sh, {depth, bevelEnabled: false}); g.translate(0, 0, -depth/2); return g; };
   const wingXZ = (e, pts, mat, y) => { const m = mesh(flatShape(pts.map(([x, z]) => [x, -z]), .03), mat, e, 0, y, 0); m.rotation.x = -Math.PI/2; return m; };  // planform in the x-z plane
+  const airliner = (e, engineM) => {                     // twin-engine jet airliner
+    cylX(e, .2, .2, 3.0, exM.white, 0);
+    mesh(new T.SphereGeometry(.2, 18, 12), exM.white, e, -1.5, 0, 0).scale.x = 1.6;
+    mesh(new T.ConeGeometry(.2, .55, 18), exM.white, e, 1.77, .05, 0).rotation.z = -Math.PI/2;
+    for (const sz of [-1, 1]){
+      wingXZ(e, [[-.45, .15*sz], [.35, 1.55*sz], [.55, 1.55*sz], [.25, .15*sz]], exM.white, -.08);
+      cylX(e, .11, .1, .5, engineM, -.1, -.2, .6*sz);       // turbofan engines under the wings
+      wingXZ(e, [[1.25, .1*sz], [1.6, .55*sz], [1.7, .55*sz], [1.55, .1*sz]], exM.white, .08);
+    }
+    mesh(flatShape([[1.1, .15], [1.55, .7], [1.72, .7], [1.7, .15]], .03), exM.grey, e);
+  };
   const EXAMPLES = {
     turboshaft: e => {                                   // helicopter
       mesh(new T.SphereGeometry(.45, 24, 16), exM.red, e).scale.set(1.5, .9, .9);
@@ -336,37 +453,42 @@ function buildEngines(T){
       const rot = new T.Group(); rot.position.set(0, .77, 0); e.add(rot); spinners.push([rot, 'y', 14, building]);
       for (let i = 0; i < 4; i++){ const piv = new T.Group(); piv.rotation.y = i*Math.PI/2; rot.add(piv); mesh(box(1.15, .02, .09), exM.dark, piv, .6, 0, 0); }
     },
-    turboprop: e => {                                    // twin-turboprop regional airliner
-      cylX(e, .19, .19, 2.6, exM.white, 0);
-      mesh(new T.SphereGeometry(.19, 18, 12), exM.white, e, -1.3, 0, 0).scale.x = 1.6;
-      mesh(new T.ConeGeometry(.19, .5, 18), exM.white, e, 1.55, .04, 0).rotation.z = -Math.PI/2;
-      mesh(box(.5, .045, 2.8), exM.white, e, -.15, .2, 0);
-      for (const z of [-.6, .6]){
-        cylX(e, .085, .07, .6, hiM, -.25, .12, z);       // turboprop engines
-        const pr = new T.Group(); pr.position.set(-.57, .12, z); e.add(pr); spinners.push([pr, 'x', 22, building]);
-        for (let i = 0; i < 4; i++){ const piv = new T.Group(); piv.rotation.x = i*Math.PI/2; pr.add(piv); mesh(box(.02, .32, .07), exM.dark, piv, 0, .17, 0); }
-      }
-      mesh(box(.38, .45, .03), exM.white, e, 1.3, .4, 0); mesh(box(.28, .03, .85), exM.white, e, 1.38, .62, 0);
+    piston: e => {                                       // Cessna 182 Skylane
+      const p = buildSkylane(T, {engineMat: hiM}); p.root.rotation.y = Math.PI - .5; p.root.scale.setScalar(.36); p.root.position.set(-1.5, -.5, 0); e.add(p.root); spinners.push([p.prop, 'x', 22, building]);
     },
-    turbofan: e => {                                     // twin-engine airliner
-      cylX(e, .2, .2, 3.0, exM.white, 0);
-      mesh(new T.SphereGeometry(.2, 18, 12), exM.white, e, -1.5, 0, 0).scale.x = 1.6;
-      mesh(new T.ConeGeometry(.2, .55, 18), exM.white, e, 1.77, .05, 0).rotation.z = -Math.PI/2;
+    turboprop: e => {                                    // ATR 72 regional airliner
+      const p = buildATR72(T, {engineMat: hiM}); p.root.rotation.y = Math.PI - .45; p.root.scale.setScalar(.18); p.root.position.set(.5, -.65, 0); e.add(p.root); for (const pr of p.props) spinners.push([pr, 'x', 22, building]);
+    },
+    turbofan: e => airliner(e, hiM),
+    turbojet: e => {                                     // MiG-21 and Concorde, each at its own scale; both rolled a little to show the wing shape
+      const mig = new T.Group(); mig.position.set(-1.1, 0, 0); mig.rotation.x = .5; e.add(mig);
+      const silver = M('#c6ced6', {metalness: .45, roughness: .4, side: T.DoubleSide});
+      lathe([[-1.42, .08], [-1.36, .092], [-1.0, .122], [.9, .13], [1.3, .115]], silver, mig, true);
+      cylX(mig, .078, .078, .02, exM.dark, -1.36);       // nose air intake with its shock cone
+      mesh(new T.ConeGeometry(.055, .24, 18), exM.green, mig, -1.46, 0, 0).rotation.z = Math.PI/2;
+      cylX(mig, .008, .012, .5, exM.dark, -1.6, .09);    // air data boom
+      mesh(new T.SphereGeometry(.09, 18, 12), exM.glass, mig, -.8, .11, 0).scale.set(2.3, .9, .8);
+      cylX(mig, .068, .05, 1.5, silver, .1, .1);         // spine behind the canopy
+      const star = (x, y, z, r, flat) => { const p = []; for (let k = 0; k < 10; k++){ const a = Math.PI/2 + k*Math.PI/5, q = k % 2 ? r*.4 : r; p.push([q*Math.cos(a), q*Math.sin(a)]); }
+        const o = mesh(flatShape(p, .036), exM.red, mig, x, y, z); if (flat) o.rotation.x = -Math.PI/2; };
       for (const sz of [-1, 1]){
-        wingXZ(e, [[-.45, .15*sz], [.35, 1.55*sz], [.55, 1.55*sz], [.25, .15*sz]], exM.white, -.08);
-        cylX(e, .11, .1, .5, hiM, -.1, -.2, .6*sz);       // turbofan engines under the wings
-        wingXZ(e, [[1.25, .1*sz], [1.6, .55*sz], [1.7, .55*sz], [1.55, .1*sz]], exM.white, .08);
+        wingXZ(mig, [[-.45, .1*sz], [.47, .73*sz], [.56, .73*sz], [.56, .1*sz]], silver, 0);
+        wingXZ(mig, [[.92, .1*sz], [1.3, .38*sz], [1.42, .38*sz], [1.24, .1*sz]], silver, -.01); star(.36, 0, .47*sz, .085, true);
       }
-      mesh(flatShape([[1.1, .15], [1.55, .7], [1.72, .7], [1.7, .15]], .03), exM.grey, e);
-    },
-    turbojet: e => {                                     // jet fighter
-      cylX(e, .15, .13, 1.9, exM.grey, .15);
-      mesh(new T.ConeGeometry(.15, .75, 18), exM.grey, e, -1.17, 0, 0).rotation.z = Math.PI/2;
-      mesh(new T.SphereGeometry(.12, 14, 10), exM.glass, e, -.55, .12, 0).scale.set(2, .8, .8);
-      for (const sz of [-1, 1]) wingXZ(e, [[-.35, .1*sz], [.75, .95*sz], [.85, .95*sz], [.85, .1*sz]], exM.grey, 0);
-      mesh(flatShape([[.5, .1], [.95, .65], [1.05, .65], [1.05, .1]], .03), exM.grey, e);
-      cylX(e, .13, .12, .35, hiM, 1.25);                 // the turbojet: nozzle at the tail
-      flameX(e, .1, .5, 1.42);
+      mesh(flatShape([[.55, .1], [1.13, .56], [1.4, .56], [1.27, .1]], .03), silver, mig); star(1.12, .36, 0, .08);
+      mesh(flatShape([[.65, -.1], [.8, -.22], [1.12, -.22], [1.2, -.1]], .02), silver, mig);
+      cylX(mig, .115, .105, .16, hiM, 1.37); flameX(mig, .085, .5, 1.45);
+
+      const con = new T.Group(); con.position.set(3.4, 0, 0); con.rotation.x = .5; e.add(con);
+      lathe([[-2.1, 0], [-1.95, .03], [-1.6, .078], [-1.3, .1], [1.0, .1], [1.7, .055], [2.1, .005]], exM.white, con, true);
+      mesh(box(.1, .03, .1), exM.dark, con, -1.62, .062, 0);
+      for (const sz of [-1, 1]){
+        wingXZ(con, [[-1.05, .07], [-.6, .17], [-.1, .31], [.35, .47], [.8, .75], [1.1, .87], [1.32, .87], [1.42, .5], [1.45, .07]].map(([x, z]) => [x, z*sz]), exM.white, -.05);   // slender ogee delta
+        mesh(box(.8, .11, .22), exM.grey, con, .95, -.12, .37*sz);
+        for (const dz of [-.055, .055]){ cylX(con, .05, .045, .2, hiM, 1.44, -.12, .37*sz + dz); flameX(con, .035, .28, 1.54, -.12, .37*sz + dz); }   // four turbojets in pairs
+      }
+      mesh(flatShape([[.75, .08], [1.3, .48], [1.48, .48], [1.8, .24], [1.85, .05]], .03), exM.white, con);
+      return [['MiG-21', 'one turbojet', -1.4, .22, 0], ['Concorde', 'four turbojets', 2.9, .16, 0]];
     },
     ramjet: e => {                                       // supersonic cruise missile
       cylX(e, .12, .12, 2.4, exM.white, -.1);
@@ -390,20 +512,15 @@ function buildEngines(T){
       for (const [x, z] of [[0, 0], [.09, .08], [-.09, .08], [0, -.1]]){ const b = mesh(new T.CylinderGeometry(.04, .07, .14, 12), hiM, r, x, -1.27, z); }
       const f = new T.Mesh(new T.ConeGeometry(.2, 1.0, 16, 1, true), exFlameM); f.rotation.z = Math.PI; f.position.y = -1.85; r.add(f); f.userData.owner = building; flames.push(f);
     },
-    gasturbine: e => {                                   // power station
-      mesh(box(3.2, .06, 1.4), exM.grey, e, 0, -.4, 0);
-      mesh(box(1.5, .62, .9), exM.white, e, -.4, -.06, 0);
-      mesh(box(1.3, .12, .92), hiM, e, -.4, .1, 0);      // the turbine hall (glowing band)
-      mesh(new T.CylinderGeometry(.11, .14, 1.5, 16), exM.grey, e, .65, .35, 0);
-      mesh(box(.4, .35, .35), exM.green, e, 1.1, -.2, .2);
-      const py = new T.Group(); py.position.set(1.4, -.37, -.3); e.add(py);
-      for (const [x, z] of [[-.1, -.1], [.1, -.1], [-.1, .1], [.1, .1]]){ const leg = mesh(box(.025, 1.0, .025), exM.dark, py, x*.5, .5, z*.5); leg.rotation.z = -x*.12; leg.rotation.x = z*.12; }
-      mesh(box(.5, .025, .025), exM.dark, py, 0, .85, 0);
+    gasturbine: e => {                                   // airliner with its auxiliary power unit in the tail cone
+      const p = new T.Group(); p.scale.setScalar(1.15); e.add(p); airliner(p, exM.grey);
+      mesh(new T.ConeGeometry(.125, .36, 18), hiM, p, 1.9, .05, 0).rotation.z = -Math.PI/2;
     },
   };
   for (const [name, build] of Object.entries(EXAMPLES)){
     building = name; const eng = engines[name], e = new T.Group(), sc = eng.group.scale.y;
-    e.position.set(.3/sc - eng.group.position.x/sc, -2.55/sc, 0); e.scale.setScalar(.85/sc); eng.group.add(e); build(e);
+    e.position.set(.3/sc - eng.group.position.x/sc, -2.55/sc, 0); e.scale.setScalar(.85/sc); eng.group.add(e); const named = build(e);
+    e.updateMatrix(); if (Array.isArray(named)) for (const [n, sub, ...p] of named) eng.tags.push([n, sub, ...new T.Vector3(...p).applyMatrix4(e.matrix).toArray(), 24]);   // examples may name their aircraft
     eng.example = e;
   }
 

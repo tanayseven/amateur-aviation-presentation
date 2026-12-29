@@ -49,6 +49,8 @@ html,body{margin:0;height:100%;background:#071524;overflow:hidden}
 .reveal section[data-scene=engine] h2{font-size:56px;margin-bottom:10px}
 .eng-ex{position:absolute;left:0;bottom:70px;width:330px;font-size:21px!important;line-height:1.35!important;color:#d4e0ec!important;background:rgba(7,21,36,.8);border-left:4px solid #ffb347;border-radius:12px;padding:14px 18px}
 .eng-ex b{color:#ffb347;display:block;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.eng-key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin:0 7px 0 14px}.eng-key i:first-child{margin-left:0}
+.reveal section[data-scene=engine] .box .eng-key{font-size:19px}
 .eng-ex span{display:block;font-size:15px;color:#9fbad6;margin-top:6px}
 .reveal section[data-scene=engine] .box p{font-size:24px;margin-bottom:8px}
 .reveal section.center[data-scene=engine] .box{top:auto;bottom:24px;left:50%;transform:translateX(-50%);width:980px;text-align:center}
@@ -151,7 +153,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
 <div class="reveal"><div class="slides">
 
-  <section class="center" data-part="" data-view="hero" data-rotate="1" data-explode="0" data-offset="0">
+  <section class="center" data-part="" data-plane="skylane" data-view="hero" data-rotate="1" data-explode="0" data-offset="0">
     <div class="box">
       <h1>Amateur Aviation</h1>
       <p>Every pilot started by looking up</p>
@@ -163,14 +165,25 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
   <section class="center" data-scene="engine" data-engine="turbofan" data-tags="0" data-view="eng-hero" data-part="" data-rotate="1" data-explode="0" data-offset="0">
     <div class="box">
       <h1>Aerospace engines</h1>
-      <p>Eight ways to make thrust or shaft power: turboshaft, turboprop, turbofan, turbojet, ramjet, scramjet, rocket and gas turbine</p>
+      <p>Nine ways to make thrust or shaft power: piston, turboshaft, turboprop, turbofan, turbojet, ramjet, scramjet, rocket and APU gas turbine</p>
     </div>
-    <aside class="notes">Before the airframe, a tour of the engine types: five air-breathing turbine engines, two ram engines with no compressor, and the rocket.</aside>
+    <aside class="notes">Before the airframe, a tour of the engine types: the piston engine, five air-breathing turbine engines, two ram engines with no compressor, and the rocket.</aside>
+  </section>
+
+  <section data-scene="engine" data-engine="piston" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Engine 1 of 9</p>
+      <h2>Piston engine</h2>
+      <p>Six air-cooled cylinders lie flat, three each side, and turn the propeller directly.</p>
+      <p class="eng-key"><i style="background:#4fc3ff"></i>Intake <i style="background:#2b6cff"></i>Compression <i style="background:#ff7a1a"></i>Power <i style="background:#8f979f"></i>Exhaust</p>
+    </div>
+    <p class="eng-ex"><b>Used in</b> light aircraft, such as the Cessna 182 Skylane shown here<span>Its engine glows on the model.</span></p>
+    <aside class="notes">Modelled on the Continental O-470: a horizontally opposed, air-cooled six with a 5 inch bore and 4 inch stroke, 471 cubic inches (7.7 litres) and about 230 horsepower in the Skylane. The propeller bolts straight to the crankshaft, so both turn at the same speed; its blades are drawn at about half their real length to fit the slide. The moving dots are air: the propeller pushes it back for thrust, and it cools the finned cylinders on the way past. Opposite pistons move in and out together, so their forces largely cancel. Each cylinder fires once every two turns of the crankshaft. The animation is slowed down greatly: the real engine turns at up to about 2,600 rpm.</aside>
   </section>
 
   <section data-scene="engine" data-engine="turboshaft" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 1 of 8</p>
+      <p class="kicker">Engine 2 of 9</p>
       <h2>Turboshaft</h2>
       <p>Almost all the energy is taken out as shaft power, not thrust.</p>
     </div>
@@ -180,17 +193,17 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="engine" data-engine="turboprop" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 2 of 8</p>
+      <p class="kicker">Engine 3 of 9</p>
       <h2>Turboprop</h2>
       <p>A gas turbine geared down to turn a propeller.</p>
     </div>
-    <p class="eng-ex"><b>Used in</b> regional airliners and transport aircraft, such as the ATR 72 and C-130 Hercules<span>Its engine glows on the model.</span></p>
+    <p class="eng-ex"><b>Used in</b> regional airliners and transport aircraft, such as the ATR 72 shown here<span>Its engines glow on the model.</span></p>
     <aside class="notes">The propeller pushes a big stream of air back around the engine: about 90% of the thrust. A gas turbine geared down to turn a propeller; the propeller gives about 90% of the thrust.</aside>
   </section>
 
   <section data-scene="engine" data-engine="turbofan" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 3 of 8</p>
+      <p class="kicker">Engine 4 of 9</p>
       <h2>Turbofan</h2>
       <p>A ducted fan pushes a big cold stream around a small hot core.</p>
     </div>
@@ -200,17 +213,17 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="engine" data-engine="turbojet" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 4 of 8</p>
+      <p class="kicker">Engine 5 of 9</p>
       <h2>Turbojet</h2>
       <p>All thrust comes from the hot jet leaving the nozzle.</p>
     </div>
-    <p class="eng-ex"><b>Used in</b> early jet fighters and Concorde<span>Its engine glows on the model.</span></p>
-    <aside class="notes">The simplest jet engine: one shaft, compressor to turbine. All the thrust comes from the hot jet leaving the nozzle. The simplest jet engine.</aside>
+    <p class="eng-ex"><b>Used in</b> Concorde and fighters such as the MiG-21<span>Their engines glow on the models, which are not to the same scale.</span></p>
+    <aside class="notes">The simplest jet engine: one shaft, compressor to turbine. All the thrust comes from the hot jet leaving the nozzle. The MiG-21 has one Tumansky turbojet fed by the intake in its nose; Concorde had four Rolls-Royce/Snecma Olympus 593s. Both could add an afterburner for more thrust.</aside>
   </section>
 
   <section data-scene="engine" data-engine="ramjet" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 5 of 8</p>
+      <p class="kicker">Engine 6 of 9</p>
       <h2>Ramjet</h2>
       <p>Forward speed alone compresses the air.</p>
     </div>
@@ -220,7 +233,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="engine" data-engine="scramjet" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 6 of 8</p>
+      <p class="kicker">Engine 7 of 9</p>
       <h2>Scramjet</h2>
       <p>Supersonic-combustion ramjet: air stays supersonic through the combustor.</p>
     </div>
@@ -230,7 +243,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="engine" data-engine="rocket" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 7 of 8</p>
+      <p class="kicker">Engine 8 of 9</p>
       <h2>Rocket</h2>
       <p>A pure reaction engine with no air intake at all.</p>
     </div>
@@ -240,12 +253,12 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="engine" data-engine="gasturbine" data-view="eng" data-part="" data-rotate="0" data-explode="0" data-offset="0">
     <div class="box">
-      <p class="kicker">Engine 8 of 8</p>
-      <h2>Gas turbine</h2>
-      <p>A stationary power-plant turbine driving an electric generator.</p>
+      <p class="kicker">Engine 9 of 9</p>
+      <h2>Gas turbine (APU)</h2>
+      <p>An auxiliary power unit: a small gas turbine that makes electricity and compressed air, not thrust.</p>
     </div>
-    <p class="eng-ex"><b>Used in</b> power stations, and also in ships and gas pipelines<span>Its engine glows on the model.</span></p>
-    <aside class="notes">One heavy rotor turns compressor, turbine and generator. A ground-based gas turbine that drives an electric generator in a power station.</aside>
+    <p class="eng-ex"><b>Used in</b> airliners: the APU in the tail cone runs lights and air conditioning at the gate and starts the main engines<span>It glows on the model.</span></p>
+    <aside class="notes">Every turbine engine in this section is a gas turbine; here all the useful power leaves through the shaft and as bleed air. The APU lets an airliner manage without ground power, and it can be a backup supply in flight. The same idea, much larger, drives generators in power stations and ships.</aside>
   </section>
 
   <section class="center" data-part="" data-view="hero" data-rotate="1" data-explode="0" data-offset="0">
@@ -465,12 +478,12 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
     <aside class="notes">Three primary controls, plus flaps and an elevator trim tab. No slats or spoilers on this aircraft.</aside>
   </section>
 
-  <section class="center ck" data-scene="cockpit" data-view="ck-hero" data-part="" data-rotate="0" data-explode="0" data-offset="0">
+  <section class="ck" data-scene="cockpit" data-view="ck-hero" data-ckanim="yokes" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <h1>Inside the cockpit</h1>
-      <p>The Cessna 172 panel: instruments, engine controls, switches, radios and autopilot</p>
+      <p>The Cessna 182 Skylane: flight instruments, radios, engine controls, switches, yokes, and the pedestal with trim and fuel</p>
     </div>
-    <aside class="notes">The flight instruments and controls of the Cessna 172. Figures are for the 172SP, the fuel-injected model with an autopilot. Based on the Aerofly FS C172 cockpit tutorial.</aside>
+    <aside class="notes">The model follows a photograph of a 1961 Cessna 182D. The yokes are hidden on the next slides so the instruments behind them can be seen. Speeds and limits in this section are from the handbook of the later Cessna 182T; always use the handbook for the aircraft you fly.</aside>
   </section>
 
   <section class="ck" data-scene="cockpit" data-view="ck-panel" data-part="" data-rotate="0" data-explode="0" data-offset="1">
@@ -489,14 +502,14 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
       <h2>Airspeed indicator</h2>
       <p>Compares pitot and static pressure to show indicated airspeed in knots.</p>
       <table class="sum vs"><tr><th>Speed</th><th>Meaning</th><th>KIAS</th><th>Marking</th></tr>
-        <tr><td>V<sub>S0</sub></td><td>Stall, flaps down</td><td>40</td><td>White arc starts</td></tr>
-        <tr><td>V<sub>S1</sub></td><td>Stall, clean</td><td>48</td><td>Green arc starts</td></tr>
-        <tr><td>V<sub>R</sub> · V<sub>X</sub> · V<sub>Y</sub></td><td>Rotate · best angle · best rate</td><td>55 · 62 · 74</td><td>—</td></tr>
-        <tr><td>V<sub>FE</sub></td><td>Max with flaps over 10°</td><td>85</td><td>White arc ends</td></tr>
-        <tr><td>V<sub>NO</sub></td><td>Max structural cruise</td><td>129</td><td>Yellow arc starts</td></tr>
-        <tr><td>V<sub>NE</sub></td><td>Never exceed</td><td>163</td><td>Red line</td></tr></table>
+        <tr><td>V<sub>S0</sub></td><td>Stall, flaps full</td><td>41</td><td>White arc starts</td></tr>
+        <tr><td>V<sub>S1</sub></td><td>Stall, clean</td><td>51</td><td>Green arc starts</td></tr>
+        <tr><td>V<sub>R</sub> · V<sub>X</sub> · V<sub>Y</sub></td><td>Rotate · best angle · best rate</td><td>50–60 · 65 · 80</td><td>—</td></tr>
+        <tr><td>V<sub>FE</sub></td><td>Max with flaps over 20°</td><td>100</td><td>White arc ends</td></tr>
+        <tr><td>V<sub>NO</sub></td><td>Max structural cruise</td><td>140</td><td>Yellow arc starts</td></tr>
+        <tr><td>V<sub>NE</sub></td><td>Never exceed</td><td>175</td><td>Red line</td></tr></table>
     </div>
-    <aside class="notes">Typical cruise is 90 to 120 knots, maneuvering speed is 105, and flaps up to 10 degrees are allowed to 110 knots. Airspeed alone does not prevent a stall: the wing stalls at too high an angle of attack.</aside>
+    <aside class="notes">Maneuvering speed is 110 knots at 3,100 pounds. Flaps up to 10 degrees are allowed to 140 knots, and up to 20 degrees to 120 knots. Airspeed alone does not prevent a stall: the wing stalls at too high an angle of attack.</aside>
   </section>
 
   <section class="ck" data-scene="cockpit" data-view="ck-ai" data-part="" data-rotate="0" data-explode="0" data-offset="1">
@@ -553,31 +566,25 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
     <div class="box">
       <p class="kicker">Engine</p>
       <h2>Engine controls</h2>
-      <ul><li><b>Tachometer:</b> red line at 2,700 RPM; keep above 1,000 on the ground</li><li><b>Throttle</b> (black): push in for power</li><li><b>Mixture</b> (red): push in for rich, pull to lean or stop the engine</li><li><b>Magnetos:</b> OFF, R, L, BOTH, START. Fly on BOTH</li></ul>
+      <ul><li><b>Throttle</b> (large, black): sets <b>manifold pressure</b>. Push in for power</li><li><b>Propeller</b> (ridged, black): sets <b>RPM</b> by changing blade angle; maximum 2,400</li><li><b>Mixture</b> (red): push in for rich, pull to lean or stop the engine</li><li><b>Magnetos:</b> OFF, R, L, BOTH, START. Fly on BOTH</li></ul>
     </div>
-    <aside class="notes">A fixed-pitch two-blade propeller is bolted to the engine, so RPM shows power. Shut down by pulling the mixture first, then magnetos OFF. The two magnetos are independent, so one can fail and the engine keeps running.</aside>
+    <aside class="notes">The propeller is constant speed: a governor changes the blade angle to hold the RPM you choose, so power is read from manifold pressure and RPM together. Normal cruise is 15 to 23 inches at 2,000 to 2,400 RPM. Many newer aircraft colour the propeller control blue. A 172 has a fixed-pitch propeller and no propeller control. Shut down by pulling the mixture first, then magnetos OFF. The two magnetos are independent, so one can fail and the engine keeps running.</aside>
   </section>
 
-  <section class="ck" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
-    <div class="box wide">
+  <section class="ck" data-scene="cockpit" data-view="ck-ctl" data-ckanim="controls" data-part="" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
       <p class="kicker">Controls</p>
-      <h2>Flaps, trim, brakes and fuel</h2>
-      <table class="sum"><tr><th>Control</th><th>What it does</th></tr>
-        <tr><td>Flap lever</td><td>Up, 10°, 20°, 30°. More flap: slower, more drag</td></tr>
-        <tr><td>Trim wheel</td><td>Roll it the way you want the nose to go</td></tr>
-        <tr><td>Parking brake</td><td>Lever under the panel; holds the aircraft parked</td></tr>
-        <tr><td>Fuel pump</td><td>On for take-off and landing</td></tr>
-        <tr><td>Fuel selector</td><td>LEFT, BOTH or RIGHT tank. Normally BOTH</td></tr>
-        <tr><td>Fuel shut-off</td><td>Pull out to stop fuel to the engine</td></tr></table>
+      <h2>Flaps, trim and fuel</h2>
+      <ul><li><b>Flap lever:</b> UP, 10°, 20°, FULL. More flap: slower, more drag</li><li><b>Trim wheel:</b> up for nose down, down for nose up; it holds the pitch for you</li><li><b>Fuel selector:</b> LEFT, BOTH, RIGHT or OFF. BOTH for take-off and landing</li><li><b>Cowl flaps:</b> open to cool the engine in a climb, closed in cruise</li></ul>
     </div>
-    <aside class="notes">Re-trim after every change of speed or power. Unused fuel returns to the right tank only, so the left tank empties faster; select one tank briefly to even them out.</aside>
+    <aside class="notes">Re-trim after every change of speed or power. The small horizontal wheel is rudder trim: it takes the load off your right foot in a long climb. Push down and turn the fuel selector to OFF to stop fuel to the engine. The parking brake is the handle under the left side of the panel.</aside>
   </section>
 
   <section class="ck" data-scene="cockpit" data-view="ck-sw" data-ckanim="switches" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Electrics</p>
       <h2>Switches and lights</h2>
-      <ul><li><b>MASTER BAT / ALT:</b> battery and alternator</li><li><b>AVIONICS:</b> radios and autopilot</li><li><b>PITOT heat:</b> on in visible moisture below 10 °C</li><li><b>BCN</b> on before start; <b>STROBE</b> on when entering the runway</li></ul>
+      <ul><li><b>MASTER BAT / GEN:</b> battery and generator</li><li><b>AVIONICS:</b> the radios</li><li><b>PITOT heat:</b> on in visible moisture below 10 °C</li><li><b>BCN</b> on before start; <b>STROBE</b> on when entering the runway</li></ul>
     </div>
     <aside class="notes">The beacon warns that the propeller may turn. Nav lights are red on the left wing, green on the right and white on the tail. Taxi lights are dimmer than landing lights.</aside>
   </section>
@@ -585,10 +592,10 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
   <section class="ck" data-scene="cockpit" data-view="ck-avn" data-part="" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
       <p class="kicker">Avionics</p>
-      <h2>Radios and autopilot</h2>
-      <ul><li><b>COM / NAV:</b> dial standby, then swap to active</li><li><b>Transponder:</b> squawk code, <b>1200</b> or <b>7000</b> for VFR</li><li><b>Autopilot:</b> HDG, NAV, APR, ALT, plus vertical speed</li><li>Disconnects past 60° bank or 45° pitch</li></ul>
+      <h2>Radios and navigation</h2>
+      <ul><li><b>COM / NAV:</b> turn the knobs to set a frequency</li><li><b>Transponder:</b> squawk code, <b>1200</b> or <b>7000</b> for VFR</li><li><b>GPS:</b> moving map, route and distance to go</li><li><b>ADF:</b> its needle points at a ground beacon</li></ul>
     </div>
-    <aside class="notes">NAV1 and NAV2 receive VOR and ILS; DME gives distance and ADF gives bearing to a beacon. The autopilot also disconnects below 1.2 times stall speed and on the ground. APR follows both the localizer and the glide slope.</aside>
+    <aside class="notes">From the top: audio panel, COM radio, NAV radio, GPS, ADF receiver and transponder. NAV 1 and NAV 2 receive VOR, and NAV 1 also shows the ILS localizer and glide slope. Later aircraft add an autopilot that can hold heading and altitude and follow an ILS.</aside>
   </section>
 
   <section class="center" data-scene="airport" data-apart="" data-tags="runway taxiway apron terminal tower hangars freight fuel fire heli rail deck" data-view="ap-hero" data-rotate="1" data-explode="0" data-offset="0">
@@ -601,7 +608,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="runway" data-tags="runway designator threshold centreline rwyedge" data-view="ap-runway" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Airfield · 1 of 13</p>
+      <p class="kicker">Airfield · 1 of 15</p>
       <h2>Runway</h2>
       <p>The paved strip aircraft use to take off and land.</p>
       <ul><li><b>Designator:</b> the magnetic heading divided by ten, so 09 points east and 27 points west</li><li><b>Threshold:</b> striped bars marking where the landing runway begins</li><li><b>Centre line</b> and white <b>edge markings</b> guide the pilot</li></ul>
@@ -611,7 +618,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="runway" data-tags="tdz aiming prethr stopway threshold" data-view="ap-markings" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Airfield · 2 of 13</p>
+      <p class="kicker">Airfield · 2 of 15</p>
       <h2>Runway markings</h2>
       <p>Painted patterns tell pilots where they are along the runway.</p>
       <ul><li><b>Touchdown zone:</b> bars that count down distance from the threshold</li><li><b>Aiming point:</b> two large blocks the pilot aims for on approach</li><li><b>Pre-threshold area:</b> paving before the threshold, marked with arrows, not for landing</li><li><b>Stopway:</b> beyond the runway end, yellow chevrons, only for stopping</li></ul>
@@ -621,17 +628,17 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="rwylights" data-keep="runway" data-tags="approach edgelights papi thrlights" data-view="ap-lights" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Airfield · 3 of 13</p>
+      <p class="kicker">Airfield · 3 of 15</p>
       <h2>Runway lighting</h2>
       <p>Leads pilots in and outlines the runway at night.</p>
       <ul><li><b>Approach lights:</b> a flash runs toward the runway</li><li>White <b>edge</b>, green <b>threshold</b>, red <b>end</b> lights</li><li><b>PAPI:</b> two white, two red = on glide path</li></ul>
     </div>
-    <aside class="notes">Watch the flashing sequence run toward the threshold. More white on the PAPI means too high, more red means too low.</aside>
+    <aside class="notes">Watch the flashing sequence run toward the threshold. More white on the PAPI means too high, more red means too low. Approach and runway lights are by far the brightest on the airfield: a high-intensity edge light is around 10,000 candela, a blue taxiway edge light only about 2. The tower turns them up in fog and down on a clear night.</aside>
   </section>
 
-  <section data-scene="airport" data-apart="taxiways holding" data-keep="runway" data-tags="taxiway twyedge holding" data-view="ap-taxiways" data-rotate="0" data-explode="0" data-offset="1">
+  <section data-scene="airport" data-apart="taxiways holding" data-keep="runway signs rwylights" data-tags="taxiway twyedge holding" data-view="ap-taxiways" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Airfield · 4 of 13</p>
+      <p class="kicker">Airfield · 4 of 15</p>
       <h2>Taxiways and holding positions</h2>
       <p>Taxiways connect the runway with the apron, terminals and hangars.</p>
       <ul><li>Yellow centre line and <b>edge markings</b>; blue edge lights, green centre lights</li><li><b>Holding position:</b> solid and dashed yellow lines where aircraft stop before the runway</li><li>The solid lines face the waiting aircraft; red stop-bar lights back them up</li></ul>
@@ -639,9 +646,27 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
     <aside class="notes">Aircraft wait on the solid-line side of the holding position until cleared onto the runway.</aside>
   </section>
 
-  <section data-scene="airport" data-apart="hst" data-keep="runway taxiways" data-tags="hst" data-view="ap-hst" data-rotate="0" data-explode="0" data-offset="1">
+  <section data-scene="airport" data-apart="signs" data-keep="runway taxiways holding rwylights" data-tags="sg_loc sg_dir sg_dest sg_info sg_paint" data-view="ap-signs" data-rotate="0" data-explode="0" data-offset="1.2">
     <div class="box">
-      <p class="kicker">Airfield · 5 of 13</p>
+      <p class="kicker">Airfield · 5 of 15</p>
+      <h2>Taxiway signs</h2>
+      <ul><li><b>Location:</b> yellow on black, the taxiway you are on</li><li><b>Direction, destination:</b> black on yellow with an arrow, to a taxiway, RAMP, APRON, FUEL or a runway</li><li><b>Information:</b> black on yellow: noise rules, frequencies, VOR checks</li><li>No taxiway is called <b>I</b>, <b>O</b> or <b>X</b>: they look like 1, 0 and a “closed” cross</li></ul>
+    </div>
+    <aside class="notes">Memory aid: black square, you're there; yellow array, points the way. We are taxiing east on Alfa. Delta is the next turn on the right and leads to the apron. The frequency and the climb height on the information signs are made-up examples.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="signs" data-keep="runway taxiways holding rwylights" data-tags="sg_vac sg_ils sg_way sg_paint2" data-view="ap-exit" data-rotate="0" data-explode="0" data-offset="1.2">
+    <div class="box">
+      <p class="kicker">Airfield · 6 of 15</p>
+      <h2>Boundary and painted signs</h2>
+      <ul><li><b>Boundary:</b> black pattern on yellow. You are leaving a protected zone: the runway or the <b>ILS critical area</b></li><li>Stop only when the whole aircraft is past it</li><li><b>Painted signs</b> lie flat where upright ones would be hard to see or block wings</li></ul>
+    </div>
+    <aside class="notes">The runway-vacated sign repeats the holding position pattern on the ground. The ILS critical area is kept clear so aircraft do not disturb the landing radio beam. The view is from the runway, looking down exit Alfa Two.</aside>
+  </section>
+
+  <section data-scene="airport" data-apart="hst" data-keep="runway taxiways rwylights" data-tags="hst" data-view="ap-hst" data-rotate="0" data-explode="0" data-offset="1">
+    <div class="box">
+      <p class="kicker">Airfield · 7 of 15</p>
       <h2>High-speed taxiway</h2>
       <p>An angled exit that lets landing aircraft leave the runway without slowing right down.</p>
       <ul><li>Also called a rapid exit taxiway</li><li>Joins the runway at a shallow angle</li><li>Frees the runway sooner, so more aircraft can land each hour</li></ul>
@@ -651,7 +676,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="deice" data-tags="deice" data-view="ap-deice" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Airfield · 6 of 13</p>
+      <p class="kicker">Airfield · 8 of 15</p>
       <h2>De-icing area</h2>
       <p>A pad near the runway end where aircraft are sprayed before take-off in icy weather.</p>
       <ul><li>Trucks spray heated fluid to remove ice, frost and snow</li><li>Sited close to the runway so the fluid is still working at take-off</li><li>Fluid run-off is collected rather than left on the grass</li></ul>
@@ -661,7 +686,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="apron stands ga" data-tags="apron ramp stands" data-view="ap-apron" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Airside · 7 of 13</p>
+      <p class="kicker">Airside · 9 of 15</p>
       <h2>Apron, ramp and aircraft stands</h2>
       <p>Where aircraft park to board, refuel and be serviced.</p>
       <ul><li><b>Aircraft stands:</b> marked parking spots, each with a yellow lead-in line</li><li><b>Contact stands</b> at the terminal use jet bridges; <b>remote stands</b> on the ramp use buses and stairs</li><li>Separate stands for cargo aircraft and small general aviation aircraft</li></ul>
@@ -671,7 +696,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="terminal ga airline" data-tags="terminal ga airline" data-view="ap-terminal" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Buildings · 8 of 13</p>
+      <p class="kicker">Buildings · 10 of 15</p>
       <h2>Terminal buildings</h2>
       <p>Where passengers meet the air transport system.</p>
       <ul><li><b>Terminal:</b> check-in, security, gates and arrivals for airline passengers</li><li><b>General aviation terminal:</b> a small building for private and business flights</li><li><b>Airline service:</b> offices and support for the airlines operating there</li></ul>
@@ -681,7 +706,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="tower" data-tags="tower" data-view="ap-tower" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Buildings · 9 of 13</p>
+      <p class="kicker">Buildings · 11 of 15</p>
       <h2>Control tower</h2>
       <p>Raised high for a clear view of the runway, taxiways and apron.</p>
       <ul><li>Controllers give taxi, take-off and landing clearances by radio</li><li>Ground and surface radar track traffic in all weather</li><li>A rotating radar antenna sits on the tower roof</li></ul>
@@ -691,7 +716,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="hangars maint" data-tags="hangars maint" data-view="ap-hangars" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Buildings · 10 of 13</p>
+      <p class="kicker">Buildings · 12 of 15</p>
       <h2>Hangars and maintenance</h2>
       <p>Where aircraft are sheltered, inspected and repaired.</p>
       <ul><li><b>Hangars:</b> large-span buildings with wide doors facing the ramp</li><li><b>Maintenance:</b> workshops, parts stores and engineering offices</li><li>An aircraft is being towed into the hangar</li></ul>
@@ -701,7 +726,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="freight fuel" data-tags="freight fuel" data-view="ap-freight" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Buildings · 11 of 13</p>
+      <p class="kicker">Buildings · 13 of 15</p>
       <h2>Freight and fuel depot</h2>
       <p>Cargo handling and aircraft fuel storage.</p>
       <ul><li><b>Freight:</b> a cargo terminal with loading docks, ULD containers and its own aircraft stands</li><li>Trucks collect and deliver cargo on the landside</li><li><b>Fuel depot:</b> storage tanks inside a protective berm; fuel trucks supply the apron</li></ul>
@@ -711,7 +736,7 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="fire heli" data-tags="fire heli" data-view="ap-fire" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Services · 12 of 13</p>
+      <p class="kicker">Services · 14 of 15</p>
       <h2>Fire station and helicopter stand</h2>
       <p>Emergency cover and a place for helicopters to land.</p>
       <ul><li><b>Fire station:</b> crash tenders with a direct link to the taxiway, placed to reach the runway fast</li><li><b>Helicopter stand:</b> a marked pad with an H, kept clear of aeroplane traffic</li></ul>
@@ -721,13 +746,35 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 
   <section data-scene="airport" data-apart="parking deck rail bus taxi airline" data-tags="parking deck rail bus taxistand" data-view="ap-landside" data-rotate="0" data-explode="0" data-offset="1">
     <div class="box">
-      <p class="kicker">Landside · 13 of 13</p>
+      <p class="kicker">Landside · 15 of 15</p>
       <h2>Getting to the airport</h2>
       <p>Ground transport links on the landside.</p>
       <ul><li><b>Parking</b> and a multi-level <b>parking deck</b></li><li><b>Railway station</b> on a line passing the airport</li><li><b>Bus stop</b> and <b>taxi stands</b> beside the station forecourt</li></ul>
     </div>
     <aside class="notes">Good landside links matter as much as runways; passengers arrive by car, train, bus and taxi.</aside>
   </section>
+  <section class="lesson" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Approach · 1 of 2</p>
+      <h2>PAPI</h2>
+      <p>Precision Approach Path Indicator: four lights beside the runway that show your height on the approach.</p>
+      <ul><li><b>Two white, two red:</b> on the glide path</li><li><b>More white:</b> too high</li><li><b>More red:</b> too low</li><li>Each light is white from above its set angle and red from below</li></ul>
+    </div>
+    <div class="fig"><canvas data-anim="papi" data-w="720" data-h="460"></canvas></div>
+    <aside class="notes">A memory aid: white over white, high as a kite; red over red, you're dead. The usual path is 3 degrees, with the four lights set about a third of a degree apart. Angles in the side view are exaggerated.</aside>
+  </section>
+
+  <section class="lesson" data-hide="1" data-part="" data-view="three" data-rotate="0" data-explode="0" data-offset="0">
+    <div class="box">
+      <p class="kicker">Approach · 2 of 2</p>
+      <h2>Glide slope</h2>
+      <p>The part of the instrument landing system (ILS) that guides you down by radio, even in cloud.</p>
+      <ul><li>A beam rises from beside the touchdown zone at about <b>3°</b></li><li>That is roughly <b>300 ft</b> of height per nautical mile</li><li><b>Fly to the needle:</b> needle low means you are high, so descend</li></ul>
+    </div>
+    <div class="fig"><canvas data-anim="glideslope" data-w="720" data-h="460"></canvas></div>
+    <aside class="notes">The ground station sends two overlapping lobes, 90 hertz above and 150 hertz below. Where they are equal is the glide slope. The localizer does the same job left and right. PAPI shows the same path by eye. The angle is exaggerated in the drawing.</aside>
+  </section>
+
   <section class="center" data-part="" data-view="hero" data-rotate="1" data-explode="0" data-offset="0">
     <div class="box">
       <h1>Learning to fly</h1>
@@ -989,7 +1036,9 @@ button.listen:disabled{opacity:.4;cursor:not-allowed}
 <script src="lib/notes.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
+<script src="aircraft.js"></script>
 <script src="cockpit.js"></script>
+<script src="signs.js"></script>
 <script src="traffic.js"></script>
 <script src="engines3d.js"></script>
 <script src="lessons.js"></script>
@@ -1027,61 +1076,7 @@ function buildPlane(T){
     o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(V3(0,1,0), B.clone().sub(A).normalize()); o.scale.x = flat; return o;
   };
 
-  // ---------- lofting helpers ------------------------------------------------
-  const geoFrom = (pos, idx) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
-  function loftRings(rings, capStart=true, capEnd=true, flip=true){
-    const M = rings[0].length, pos = [], idx = [];
-    rings.forEach(r => r.forEach(p => pos.push(p[0], p[1], p[2])));
-    for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < M; j++){
-      const a = i*M + j, b = i*M + (j+1)%M, c = (i+1)*M + j, d = (i+1)*M + (j+1)%M;
-      flip ? idx.push(a, b, c, b, d, c) : idx.push(a, c, b, b, c, d);
-    }
-    const cap = (i, fl) => {
-      const r = rings[i], cx = r.reduce((s,p)=>s+p[0],0)/M, cy = r.reduce((s,p)=>s+p[1],0)/M, cz = r.reduce((s,p)=>s+p[2],0)/M;
-      const ci = pos.length/3; pos.push(cx, cy, cz);
-      for (let j = 0; j < M; j++){ const a = i*M + j, b = i*M + (j+1)%M; (fl !== flip) ? idx.push(ci, b, a) : idx.push(ci, a, b); }
-    };
-    if (capStart) cap(0, true); if (capEnd) cap(rings.length - 1, false);
-    return geoFrom(pos, idx);
-  }
-  // fuselage cross-section: superellipse between bottom b and top t, half-width w, squareness n
-  const RN = 40;
-  const ring = (x, b, t, w, n, phi0=0, phi1=360, steps=RN) => {
-    const yc = (b+t)/2, hh = (t-b)/2, out = [];
-    for (let k = 0; k < steps; k++){
-      const f = (phi0 + (phi1-phi0)*k/(phi1 === 360 && phi0 === 0 ? steps : steps-1))*Math.PI/180, c = Math.cos(f), s = Math.sin(f);
-      out.push([x, yc + hh*Math.sign(s)*Math.abs(s)**(2/n), w*Math.sign(c)*Math.abs(c)**(2/n)]);
-    }
-    return out;
-  };
-  const lerpKeys = (keys, s) => {        // keys: [s, b, t, w, n]
-    for (let i = 0; i < keys.length - 1; i++){ const A = keys[i], B = keys[i+1];
-      if (s >= A[0] && s <= B[0]){ const f = (s - A[0])/(B[0] - A[0]); return A.map((v,k) => v + (B[k]-v)*f); } }
-    return keys[keys.length-1];
-  };
-  // a skin patch laid just outside the fuselage between stations s0..s1 and angles phi0..phi1 (degrees)
-  const skinPatch = (keys, s0, s1, phi0, phi1, off) => {
-    const rings = [];
-    for (let s = s0; s <= s1 + 1e-6; s += (s1 - s0)/10){
-      const [, b, t, w, n] = lerpKeys(keys, s);
-      rings.push(ring(X(s), b - off, t + off, w + off, n, phi0, phi1, 9));
-    }
-    const pos = [], idx = [], M = 9;
-    rings.forEach(r => r.forEach(p => pos.push(...p)));
-    for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < M - 1; j++){ const a = i*M+j, b = a+1, c = a+M, d = c+1; idx.push(a, b, c, b, d, c); }
-    return geoFrom(pos, idx);
-  };
-  // NACA 4-digit section between chord fractions u0..u1 -> closed loop of [u, v]
-  const naca = (u0, u1, t, m=0, p=.4, K=14) => {
-    const pt = u => { const yt = 5*t*(0.2969*Math.sqrt(u) - 0.126*u - 0.3516*u*u + 0.2843*u**3 - 0.1036*u**4);
-      const yc = m ? (u < p ? m/(p*p)*(2*p*u - u*u) : m/((1-p)**2)*((1-2*p) + 2*p*u - u*u)) : 0; return [yc + yt, yc - yt]; };
-    const us = []; for (let k = 0; k <= K; k++) us.push(u0 + (u1-u0)*(1 - Math.cos(Math.PI*k/K))/2);
-    const up = us.map(u => [u, pt(u)[0]]), lo = us.slice(1, -1).reverse().map(u => [u, pt(u)[1]]);
-    return up.concat(lo);
-  };
-  // loft lifting-surface sections. axis 'z': span along z (wing, stabilizer). axis 'y': span along y (fin).
-  const surface = (secs, axis, cap=true) => loftRings(secs.map(S => naca(S.u0 ?? 0, S.u1 ?? 1, S.t, S.m || 0).map(([u, v]) =>
-    axis === 'z' ? [S.le[0] - u*S.c, S.le[1] + v*S.c, S.le[2]] : [S.le[0] - u*S.c, S.le[1], S.le[2] + v*S.c])), cap, cap, axis === 'z');
+  const {geoFrom, loftRings, ring, lerpKeys, skinPatch, naca, surface} = airframeKit(T, X);   // shape helpers shared with the models in aircraft.js
   // hinged control surface: geometry is built in world space, then moved into a pivot whose local axis runs along the hinge
   const hinged = (id, parent, geo, A, B, axis, m, side=1) => {
     const outer = new T.Group(), inner = new T.Group(), dir = B.clone().sub(A).normalize();
@@ -1251,7 +1246,7 @@ const AGROUPS = [
   {id:'hangars',  color:'#b08cff'}, {id:'maint',     color:'#d0a8ff'}, {id:'freight',  color:'#ffa94d'},
   {id:'fuel',     color:'#ffd166'}, {id:'fire',      color:'#ff4d4d'}, {id:'heli',     color:'#ffe066'},
   {id:'parking',  color:'#c3e88d'}, {id:'deck',      color:'#a5d6a7'}, {id:'rail',     color:'#f78fb3'},
-  {id:'bus',      color:'#f6c177'}, {id:'taxi',      color:'#ffe14d'},
+  {id:'bus',      color:'#f6c177'}, {id:'taxi',      color:'#ffe14d'}, {id:'signs',    color:'#ffd800'},
 ];
 const ATAGS = [
   {id:'c_up',      name:'Upwind: climb out',       group:'runway', anchor:[3, 1.4, -8]},
@@ -1275,6 +1270,15 @@ const ATAGS = [
   {id:'taxiway',   name:'Taxiway',             group:'taxiways',  anchor:[-8, .1, -5]},
   {id:'twyedge',   name:'Edge marking',        group:'taxiways',  anchor:[3, .1, -4.63]},
   {id:'holding',   name:'Holding position',    group:'holding',   anchor:[-6, .1, -6.6]},
+  {id:'sg_loc',    name:'Location',        group:'signs', anchor:[-2.5, .24, -5.95]},
+  {id:'sg_dir',    name:'Direction',  group:'signs', anchor:[-2.5, .24, -5.45]},
+  {id:'sg_dest',   name:'Destination',                   group:'signs', anchor:[-2.5, .24, -4.2]},
+  {id:'sg_info',   name:'Information',                   group:'signs', anchor:[-3.45, .26, -6.1]},
+  {id:'sg_paint',  name:'Painted on the surface',        group:'signs', anchor:[-3.1, .04, -5.0]},
+  {id:'sg_vac',    name:'Runway vacated',      group:'signs', anchor:[-5.26, .24, -6.48]},
+  {id:'sg_ils',    name:'ILS critical area',   group:'signs', anchor:[-5.24, .24, -5.95]},
+  {id:'sg_way',    name:'Directions',group:'signs', anchor:[-6.86, .24, -5.92]},
+  {id:'sg_paint2', name:'Painted on the surface',        group:'signs', anchor:[-6.0, .04, -5.95]},
   {id:'hst',       name:'High-speed taxiway',  group:'hst',       anchor:[4, .1, -6.25]},
   {id:'deice',     name:'De-icing area',       group:'deice',     anchor:[-19.4, .3, -5]},
   {id:'apron',     name:'Apron',               group:'apron',     anchor:[2, .1, -0.2]},
@@ -1308,11 +1312,20 @@ function buildAirport(T, aniso){
   const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
     const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(cv); })();
+  // Glow width and strength per kind of light, brightest first. The order is real, the ratios are not: a real runway
+  // edge light is thousands of times brighter than a blue taxiway edge light.
+  // Approach and threshold lights stand close together and their glows add up, so each one is small.
+  // Each entry: glow width, strength by day, strength at night, and how strongly the lamp itself shines at night.
+  const GLOW = {approach: [.15, 1, 1.3, 3], runway: [.33, 1.7, 2.5, 3.2], threshold: [.11, .8, 1, 2], stopbar: [.16, .6, .5, 1.1],
+                twycentre: [.12, .4, .28, .6], twyedge: [.1, .3, .2, .5], other: [.15, .8, .6, 1.2]};
+  const lamps = [];
   const glowMats = {}, halos = [];
   const glowFor = (id, m) => {
-    const k = id + m.emissive.getHexString();
-    if (!glowMats[k]){ const gm = new T.SpriteMaterial({map: glowTex, color: m.emissive, blending: T.AdditiveBlending, transparent: true, depthWrite: false});
-      gm.userData.keep = true; if (id) mats[id].push(gm); glowMats[k] = gm; }
+    const power = GLOW[m.userData.glow || 'other'], k = id + m.emissive.getHexString() + (m.userData.glow || '');
+    if (!glowMats[k]){ const gm = new T.SpriteMaterial({map: glowTex, color: m.emissive.clone().multiplyScalar(power[1]), blending: T.AdditiveBlending, transparent: true, depthWrite: false});
+      // draw the glow a little nearer the camera, at the same place on screen, so the ground does not cut it in half
+      gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('gl_Position = projectionMatrix * mvPosition;', 'mvPosition.xyz *= 1.0 - min(.5, 2.2*scale.x/length(mvPosition.xyz)); gl_Position = projectionMatrix * mvPosition;'); };
+      gm.userData.keep = true; if (id) mats[id].push(gm); glowMats[k] = gm; gm.userData.night = [m.emissive.clone().multiplyScalar(power[1]), m.emissive.clone().multiplyScalar(power[2])]; }
     return glowMats[k];
   };
   const add = (id, geo, m, x, y, z, parent) => {
@@ -1320,7 +1333,7 @@ function buildAirport(T, aniso){
     const into = parent || (id ? groups[id] : root); into.add(mesh);
     if ((geo === dot || geo === tdot) && m.userData.keep && m.emissive){
       mesh.castShadow = false;
-      const halo = new T.Sprite(glowFor(id, m)); halo.userData.base = geo === dot ? .26 : .18; halo.scale.setScalar(halo.userData.base); halo.position.set(x, y, z); into.add(halo); halos.push(halo);
+      const halo = new T.Sprite(glowFor(id, m)); halo.userData.base = GLOW[m.userData.glow || 'other'][0]; halo.scale.setScalar(halo.userData.base); halo.position.set(x, y, z); into.add(halo); halos.push(halo);
     }
     return mesh;
   };
@@ -1328,7 +1341,7 @@ function buildAirport(T, aniso){
   const slab = (id, m, x0, x1, z0, z1, y, h) => add(id, box(x1-x0, h, z1-z0), m, (x0+x1)/2, y - h/2, (z0+z1)/2);
   const dot = new T.SphereGeometry(0.045, 16, 12);
   const tdot = new T.SphereGeometry(0.026, 14, 10);           // taxiway lights are smaller than runway lights
-  const light = (id, color, i=1.6) => mat(id, color, {emissive: color, emissiveIntensity: i, roughness:.3}, true);
+  const light = (id, color, i=1.6, glow) => { const m = mat(id, color, {emissive: color, emissiveIntensity: i, roughness:.3}, true); m.userData.glow = glow; lamps.push([m, i, glow ? GLOW[glow][3] : i]); return m; };   // glow: a GLOW key
   const canvasTex = (w, h, draw) => {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h);
     const t = new T.CanvasTexture(cv); t.anisotropy = aniso || 1; return t;
@@ -1386,7 +1399,7 @@ function buildAirport(T, aniso){
   topTex('runway', stop, '#2f3237', 18, 19.8, RZ - RW/2, RZ + RW/2, .043, .043);
 
   // ---------- RUNWAY LIGHTING: edge, threshold/end, approach lighting with sequenced flashers, PAPI
-  const wl = light('rwylights', '#fff6d8'), gl = light('rwylights', '#38e070'), rl = light('rwylights', '#ff3b3b'), post = mat('rwylights', '#8a8f96');
+  const wl = light('rwylights', '#fff6d8', 2.2, 'runway'), al = light('rwylights', '#fff6d8', 2.2, 'approach'), gl = light('rwylights', '#38e070', 2, 'threshold'), rl = light('rwylights', '#ff3b3b', 2, 'threshold'), post = mat('rwylights', '#8a8f96');
   for (let x = -17.4; x <= 17.4; x += 1.2) for (const z of [RZ - .86, RZ + .86]) add('rwylights', dot, wl, x, .08, z);
   for (let z = RZ - .7; z <= RZ + .71; z += .2){ add('rwylights', dot, gl, -18.06, .08, z); add('rwylights', dot, rl, -17.96, .08, z);
                                                   add('rwylights', dot, gl, 18.06, .08, z);  add('rwylights', dot, rl, 17.96, .08, z); }
@@ -1396,7 +1409,7 @@ function buildAirport(T, aniso){
       const x = s * (20.1 + i*0.55), n = i === 3 ? 11 : 5, hgt = 0.12 + i*0.025;
       add('rwylights', new T.CylinderGeometry(.02,.02,hgt,5), post, x, hgt/2, RZ);
       add('rwylights', box(.03, .03, (n-1)*.1 + .06), post, x, hgt, RZ);
-      for (let k = 0; k < n; k++) add('rwylights', dot, wl, x, hgt + .03, RZ - (n-1)*.05 + k*.1);
+      for (let k = 0; k < n; k++) add('rwylights', dot, al, x, hgt + .03, RZ - (n-1)*.05 + k*.1);
       const fm = new T.MeshStandardMaterial({color:'#ffffff', emissive:'#ffffff', emissiveIntensity:0}); fm.userData.keep = true; mats.rwylights.push(fm);
       const f = add('rwylights', new T.SphereGeometry(.07, 10, 8), fm, x, hgt + .08, RZ); flashers.push({mesh:f, m:fm, i, s});
     }
@@ -1411,7 +1424,7 @@ function buildAirport(T, aniso){
 
   // ---------- TAXIWAYS: parallel A, inner B, links, edge markings, lights
   const tw = mat('taxiways', '#4a4f57'), yl = mat('taxiways', '#f2c230', {roughness:.6});
-  const bl = light('taxiways', '#3d7bff'), gc = light('taxiways', '#38e070');
+  const bl = light('taxiways', '#3d7bff', .9, 'twyedge'), gc = light('taxiways', '#38e070', 1, 'twycentre');
   // Junctions: pavement fillets fill the corners, yellow edge lines and centrelines follow quarter-circle curves.
   const HW = .4, EO = .37, FIL = .9;   // half width, edge-line offset, fillet radius
   const twF = mat('taxiways', '#4a4f57', {side: T.DoubleSide});
@@ -1499,17 +1512,16 @@ function buildAirport(T, aniso){
   }
 
   // ---------- HOLDING POSITIONS (solid lines on the holding side, dashed on the runway side) + stop bars
-  const hy = mat('holding', '#ffd23f', {roughness:.5}), stopL = light('holding', '#ff3b3b', 1.6);
+  const hy = mat('holding', '#ffd23f', {roughness:.5}), stopL = light('holding', '#ff3b3b', 1.6, 'stopbar');
   for (const x of [-17, -6, 17]){
     for (const dz of [0, .06]) add('holding', box(.8, .006, .025), hy, x, .036, -6.45 - dz);
     for (const dz of [.16, .22]) for (let k = -3; k <= 3; k += 2) add('holding', box(.09, .006, .025), hy, x + k*.055, .036, -6.45 - dz);
     for (let k = -3; k <= 3; k++) add('holding', tdot, stopL, x + k*.11, .046, -6.3);
-    const sign = add('holding', box(.28, .14, .03), mat('holding', '#c8202a'), x - .62, .14, -6.45);
-    add('holding', new T.CylinderGeometry(.012,.012,.08,5), mat('holding', '#555'), x - .62, .04, -6.45);
   }
+  if (typeof buildSigns === 'function') buildSigns(T, {group: groups.signs, mat, canvasTex});   // signs.js
 
   // ---------- HIGH-SPEED (rapid exit) TAXIWAY
-  const hstM = mat('hst', '#4a4f57'), hstY = mat('hst', '#f2c230', {roughness:.6}), hstG = light('hst', '#38e070');
+  const hstM = mat('hst', '#4a4f57'), hstY = mat('hst', '#f2c230', {roughness:.6}), hstG = light('hst', '#38e070', 1, 'twycentre');
   {
     const a = new T.Vector3(1.0, 0, -7.25), b = new T.Vector3(6.6, 0, -5.15), len = a.distanceTo(b), ang = -Math.atan2(b.z - a.z, b.x - a.x);
     const p = add('hst', box(len, .03, .8), hstM, (a.x+b.x)/2, .016, (a.z+b.z)/2); p.rotation.y = ang;
@@ -1760,7 +1772,9 @@ function buildAirport(T, aniso){
   const nightMats = [tGl, tg];
   const setNight = on => {
     for (const h of halos) h.scale.setScalar(h.userData.base*(on ? 2.4 : 1));
-    for (const m of nightMats){ m.userData.keep = on; m.emissive.set(on ? '#ffc96b' : '#000000'); m.emissiveIntensity = on ? .85 : 1; }
+    for (const k in glowMats) glowMats[k].color.copy(glowMats[k].userData.night[on ? 1 : 0]);
+    for (const [m, day, dark] of lamps) m.emissiveIntensity = on ? dark : day;
+    for (const m of nightMats){ m.userData.keep = on; m.emissive.set(on ? '#ffc96b' : '#000000'); m.emissiveIntensity = on ? .6 : 1; }
   };
   return {root, groups, mats, radar, rotor, flashers, traffic, setNight, props, circuit, updateCircuit};
 }
@@ -1791,6 +1805,8 @@ const VIEWS = {            // camera position, look-at target
   'ap-markings': [[-24.5, 3.6, -8.4],[-14.5, 0, -8]],
   'ap-lights': [[-31, 7.5, 1.5],[-18.5, 0, -8.4]],
   'ap-taxiways': [[-4, 7, 1.5],   [-8, 0, -5.2]],
+  'ap-signs':    [[-7.1, 1.7, -5.0], [-2.9, 0.05, -5.0]],
+  'ap-exit':     [[-6, 1.75, -10.0], [-6, 0.05, -6.0]],
   'ap-hst':      [[8, 6, -0.5],   [4, 0, -6]],
   'ap-deice':    [[-15.5, 4.5, -0.5],[-19.2, 0, -5]],
   'ap-apron': [[-2, 20, -14],[-2, 0, 2]],
@@ -1840,6 +1856,7 @@ else {
   ring.rotation.x = -Math.PI/2; ring.position.y = -1.51; scene.add(ring);
 
   const plane = buildPlane(T); scene.add(plane.root);
+  const skylane = buildSkylane(T); skylane.root.position.y = -1.52; skylane.root.visible = false; scene.add(skylane.root);   // title slide
   // ---------- lesson overlays on the 3D aircraft: the four forces and the three axes of rotation
   const lesson = (() => {
     const g = new T.Group(); g.visible = false; scene.add(g);
@@ -1896,10 +1913,10 @@ else {
   const afade = {}, afadeGoal = {};
   for (const p of AGROUPS){ afade[p.id] = 1; afadeGoal[p.id] = 1; }
   const setShadow = mode => {
-    const c = sun.shadow.camera, s = mode === 'airport' ? 28 : mode === 'cockpit' ? 12 : 9;
+    const c = sun.shadow.camera, s = mode === 'airport' ? 28 : mode === 'cockpit' ? 20 : 9;
     Object.assign(c, {left:-s, right:s, top:s, bottom:-s, far: mode === 'airport' ? 110 : 40}); c.updateProjectionMatrix();
-    sun.position.set(...(mode === 'airport' ? [16, 34, 14] : mode === 'cockpit' ? [4, 9, 16] : [6, 12, 7]));
-    sun.target.position.set(mode === 'cockpit' ? 2 : 0, 0, 0); sun.target.updateMatrixWorld();
+    sun.position.set(...(mode === 'airport' ? [16, 34, 14] : mode === 'cockpit' ? [5, 7, 26] : [6, 12, 7]));
+    sun.target.position.set(mode === 'cockpit' ? 9.6 : 0, mode === 'cockpit' ? -6 : 0, 0); sun.target.updateMatrixWorld();
   };
   const controls = new T.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.minDistance = 5; controls.maxDistance = 28; controls.target.set(...VIEWS.hero[1]);
@@ -1918,11 +1935,12 @@ else {
     sceneName = d.scene || (d.hide === '1' ? 'none' : 'plane');
     const isPlane = sceneName === 'plane', isAp = sceneName === 'airport', isCk = sceneName === 'cockpit', isEng = sceneName === 'engine' && !!engines;
     if (engines){ engines.root.visible = isEng; engines.show(isEng ? d.engine : null);
-      const lifts = engines.tags().map(t => t[2]).map((x, i, xs) => xs.filter(v => v < x).length % 2 ? 78 : 24);   // alternate label heights left to right
+      const eTags = engines.tags(), lifts = eTags.map(t => t[5] ?? (eTags.filter(o => o[5] === undefined && o[2] < t[2]).length % 2 ? 78 : 24));   // alternate label heights left to right, unless a tag sets its own
       engTagLayer.innerHTML = isEng && d.tags !== '0' ? engines.tags().map(([n, sub], i) => `<div class="aptag" style="--lift:${lifts[i]}px"><i style="background:#f3c94b"></i><span>${n}${sub ? `<small>${sub}</small>` : ''}</span></div>` ).join('') : '';
       engTags = [...engTagLayer.children]; engTagLayer.style.display = isEng ? '' : 'none'; }
-    plane.root.visible = isPlane; ground.visible = isPlane; ring.visible = isPlane; airport.root.visible = isAp; cockpit.root.visible = isCk;
-    controls.enabled = sceneName !== 'none'; controls.maxDistance = isAp ? 70 : isCk ? 30 : 28; controls.minDistance = isCk ? 2.5 : isEng ? 3 : 5;
+    const isSkylane = isPlane && d.plane === 'skylane';
+    plane.root.visible = isPlane && !isSkylane; skylane.root.visible = isSkylane; ground.visible = isPlane; ring.visible = isPlane; airport.root.visible = isAp; cockpit.root.visible = isCk;
+    controls.enabled = sceneName !== 'none'; controls.maxDistance = isAp ? 70 : isCk ? 75 : 28; controls.minDistance = isCk || isAp ? 2.5 : isEng ? 3 : 5;
     ckMode = d.ckanim || '';
     lesson.set(isPlane && d.lesson ? d.lesson : null, slide.querySelector('.lesson-phase'));
     airport.circuit.visible = isAp && d.circuit === '1';
@@ -1996,7 +2014,8 @@ else {
         afade[p.id] = Math.abs(a - afadeGoal[p.id]) < 0.002 ? afadeGoal[p.id] : a;
         const dim = afade[p.id] < 0.99, glow = !!focusAp && focusAp.has(p.id);
         for (const m of airport.mats[p.id]){
-          m.transparent = dim; m.opacity = afade[p.id]; m.depthWrite = !dim;
+          m.opacity = afade[p.id]; if (m.isSpriteMaterial) continue;   // glows always blend and never hide each other
+          m.transparent = dim; m.depthWrite = !dim;
           if (!m.userData.keep){ if (glow) m.emissive.set(p.color).multiplyScalar(pulse); else m.emissive.setRGB(0,0,0); }
         }
       }
@@ -2035,7 +2054,7 @@ else {
     offsetK += (offsetGoal - offsetK) * 0.08;
     const w = innerWidth, h = innerHeight;
     camera.setViewOffset(w, h, -w * 0.2 * offsetK, 0, w, h);
-    if (!reduce) plane.prop.rotation.x += dt * 22;
+    if (!reduce){ plane.prop.rotation.x += dt * 22; skylane.prop.rotation.x += dt * 22; }
     controls.update();
     renderer.render(scene, camera);
     if (lessonTagLayer.childElementCount !== lesson.tags.length || lesson.tags.some(([n], i) => lessonTagLayer.children[i].dataset.n !== n))
