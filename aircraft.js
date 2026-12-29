@@ -82,7 +82,8 @@ function airframeParts(T, root){
 }
 
 // Cessna 182 Skylane: length 8.84 m (29 ft), span 10.97 m (36 ft), height 2.84 m (9 ft 4 in).
-// Same wing planform as the 172, with a longer nose, a wider cabin and a three-blade constant-speed propeller.
+// High strutted wing, constant chord inboard and tapered outboard, and a three-blade constant-speed propeller.
+// The colour-coded version in five parts is buildPlane in index.html: change both together.
 // o.engineMat replaces the cowling paint, so an engine slide can make it glow.
 function buildSkylane(T, o = {}){
   const root = new T.Group(), X = s => 4.1 - s, {mat, mesh, rod, wheel, propeller} = airframeParts(T, root);

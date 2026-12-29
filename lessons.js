@@ -143,8 +143,8 @@ LESSON_ANIMS.phases = (g, w, h, t) => {
   let x = (w - total)/2;
   P.forEach(([n, a, b], i) => { L.chip(g, n, x + widths[i]/2, 30, u >= a && u < b); x += widths[i] + gap; });
   const cur = P.find(([, a, b]) => u >= a && u < b) || P[0];
-  const tip = {Taxi: 'Steer with the rudder pedals, keep speed low', 'Take-off': 'Full power; rotate at about 55 kt', Climb: 'Best rate of climb about 74 kt', Cruise: 'Level, trimmed, typically 90–120 kt',
-    Descent: 'Reduce power, keep the speed in the green arc', Approach: 'Flaps down, about 65 kt on final', Landing: 'Flare just above the runway, touch down on the main wheels'}[cur[0]];
+  const tip = {Taxi: 'Steer with the rudder pedals, keep speed low', 'Take-off': 'Full power; rotate at about 55 kt', Climb: 'Best rate of climb about 80 kt', Cruise: 'Level, trimmed, typically 130–145 kt',
+    Descent: 'Reduce power, keep the speed in the green arc', Approach: 'Flaps down, 60–70 kt on final', Landing: 'Flare just above the runway, touch down on the main wheels'}[cur[0]];
   L.text(g, tip, w/2, 70, 17, LC.text, 'center', 500);
 };
 
@@ -325,9 +325,9 @@ LESSON_ANIMS.glide = (g, w, h, t) => {
   const sx = 40, sy = 70, ex = w*.82 - 30, ey = gy - 6, x = sx + (ex - sx)*k, y = sy + (ey - sy)*L.clamp(k*1.05, 0, 1);
   L.line(g, sx, sy, ex, ey, 'rgba(243,201,75,.35)', 2, [6, 6]);
   L.planeSide(g, x, y, -.12, 1.5);
-  const steps = [['A', 'Airspeed: best glide, about 65 kt', 0], ['B', 'Best field: pick a landing area', .33], ['C', 'Checklist: fuel, mixture, magnetos; then Mayday', .66]];
+  const steps = [['A', 'Airspeed: best glide, about 76 kt', 0], ['B', 'Best field: pick a landing area', .33], ['C', 'Checklist: fuel, mixture, magnetos; then Mayday', .66]];
   steps.forEach(([l, s, a], i) => { const on = k >= a && (i === 2 || k < steps[i + 1][2]); L.chip(g, `${l}  ${s}`, w - 20 - 170, 34 + i*36, on); });
-  L.text(g, 'A Cessna 172 glides about 1.5 nautical miles for every 1,000 ft of height', 20, h - 18, 14, LC.muted, 'left', 500);
+  L.text(g, 'A light aircraft like the 182 glides about 1.5 nautical miles for every 1,000 ft of height', 20, h - 18, 14, LC.muted, 'left', 500);
 };
 
 // ---------- PAPI: the pilot's view above, the light sectors seen from the side below

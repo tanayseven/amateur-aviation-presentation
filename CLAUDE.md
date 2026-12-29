@@ -21,7 +21,7 @@ Each `<section>` in `index.html` describes its 3D state. `apply(slide)`, in the 
 - `data-scene`: `plane` (default), `engine`, `cockpit` or `airport`. `data-hide="1"` with no scene hides the canvas (2D slides).
 - `data-view`: a camera position and target, looked up in `VIEWS` (`index.html`), then `COCKPIT_VIEWS` (`cockpit.js`), then `ENGINE_VIEWS` (`engines3d.js`). An unknown name silently falls back to `three`.
 - `data-offset`: shifts the model right to clear the text column. `data-rotate`: auto-rotate.
-- Plane: `data-part` (highlight), `data-explode`, `data-cs` and `data-anim` (control surfaces), `data-ghost`, `data-lesson`, and `data-plane="skylane"` to show the Cessna 182 instead of the 172.
+- Plane: `data-part` (highlight), `data-explode`, `data-cs` and `data-anim` (control surfaces), `data-ghost`, `data-lesson`, and `data-plane="skylane"` to show the painted Cessna 182 instead of the colour-coded one.
 - Engine: `data-engine` is a `make(name, …)` key. Cockpit: `data-ckanim` is `yokes`, `engine`, `controls` or `switches`.
 - Airport: `data-apart` (highlighted groups) and `data-keep` (not dimmed) use `AGROUPS` ids; `data-tags` uses `ATAGS` ids.
 
@@ -29,7 +29,7 @@ Each `<section>` in `index.html` describes its 3D state. `apply(slide)`, in the 
 
 ### Models
 
-- `index.html`: `buildPlane` (the Cessna 172P, split into the five teaching parts) and `buildAirport`.
+- `index.html`: `buildPlane` (the Cessna 182 split into the five teaching parts, with hinged control surfaces; keep its shape in step with `buildSkylane`) and `buildAirport`.
 - `aircraft.js`: `airframeKit` (lofting and aerofoil helpers, also used by `buildPlane`), `buildSkylane`, `buildATR72`. Built in metres, nose towards +x, ground at y = 0.
 - `engines3d.js`: one `make(name, offsetX, build)` per cutaway engine, lying along x with the intake or propeller at the left. `build` returns `{spools, flows, glows, plumes, tags}`; `flows` are per-frame `dt` callbacks (the piston engine's crank mechanism is one). `EXAMPLES[name]` adds the small aircraft underneath, whose engine glows through `hiM`.
 - `cockpit.js`: a Cessna 182D panel laid out in the pixel coordinates of a reference photo (named in the file header), converted with `PX()` and `PY()`. The yokes hide the panel, so they only show when `data-ckanim="yokes"`. One scripted flight model drives all the instruments so that their readings agree.

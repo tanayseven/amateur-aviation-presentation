@@ -13,7 +13,7 @@ Live at: https://tanay.tech/amateur-aviation-presentation/
 [![pages-build-deployment](https://github.com/tanayseven/amateur-aviation-presentation/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/tanayseven/amateur-aviation-presentation/actions/workflows/pages/pages-build-deployment)
 [![Last commit](https://img.shields.io/github/last-commit/tanayseven/amateur-aviation-presentation?style=flat)](https://github.com/tanayseven/amateur-aviation-presentation/commits/main)
 
-83 slides: title (3D Cessna 182 Skylane), aerospace engines (3D cutaways), parts of an airplane (3D Cessna 172P), how a plane flies, flight control surfaces, the Cessna 182 cockpit (3D), parts of an airport (3D, with live traffic, airfield signs and a night view), the PAPI and glide slope, and learning to fly: a flight start to finish, radio, weather, navigation, airspace and rules, performance, emergencies, human factors and the licence path.
+83 slides: title (3D Cessna 182 Skylane), aerospace engines (3D cutaways), parts of an airplane (3D Cessna 182), how a plane flies, flight control surfaces, the Cessna 182 cockpit (3D), parts of an airport (3D, with live traffic, airfield signs and a night view), the PAPI and glide slope, and learning to fly: a flight start to finish, radio, weather, navigation, airspace and rules, performance, emergencies, human factors and the licence path.
 
 ## Run
 Open `index.html` through any local web server, for example:
